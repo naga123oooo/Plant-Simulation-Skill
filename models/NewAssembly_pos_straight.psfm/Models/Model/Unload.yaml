@@ -1,0 +1,13 @@
+InternalClassType: Station
+Name: Unload
+Coordinate3D: [35.05,-10.3,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 67eb18d7-5f60-41e4-a858-dfad8d1bef0a
+ProcTime: 5
+$SequenceNumber: 25
+$Successors:
+-
+ $Succ: 4cf0e852-7262-4f6a-b1ec-41a35307c933
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 76b64590-4482-44c6-99e8-c357df939cb0
+ $SequenceNumber: 125

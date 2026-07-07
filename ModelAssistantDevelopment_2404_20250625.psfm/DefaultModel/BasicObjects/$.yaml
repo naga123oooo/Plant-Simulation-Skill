@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: BasicObjects
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 894d4676-4581-403d-8bbd-b9c07abe9511
+$SequenceNumber: 2

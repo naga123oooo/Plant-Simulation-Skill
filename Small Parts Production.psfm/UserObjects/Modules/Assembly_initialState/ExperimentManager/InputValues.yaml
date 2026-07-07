@@ -1,0 +1,24 @@
+InternalClassType: DataTable
+Origin: 2f403e54-02ee-4611-9e8b-2cc6a7e858c9
+UUID: 134b2f54-347a-45a4-8ff3-3340ca6f75f6
+$SequenceNumber: 36
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 10
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 10
+  -
+   Index: 1
+   DataType: integer
+ ColumnIndex: [string,2,"Control value","root.Quantity"]
+ Columns:
+ - [0,string,11,"Exp 01","Exp 02","Exp 03","Exp 04","Exp 05","Exp 06","Exp 07","Exp 08","Exp 09","Exp 10","Exp 11"]

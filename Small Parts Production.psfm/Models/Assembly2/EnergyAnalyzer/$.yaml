@@ -1,0 +1,197 @@
+InternalClassType: Frame
+Coordinate3D: [10,13.5,0]
+Label: "Energy Analyzer"
+LockStructure: true
+Name: EnergyAnalyzer
+Origin: 96e9b8d4-3cf3-45a8-bff2-5da025bb6dab
+UUID: 6cdf2d50-4497-4990-a95a-7664cf09ca26
+ZoomFactor: 1
+$SequenceNumber: 109
+$Dashboard:
+ Active: true
+ Size: [163,69]
+ Elements:
+ -
+  Value: "Consumption"
+  Position: [160,4]
+  Type: "Text"
+  Alignment: "Right"
+  Color: 0x0
+  Transparent: false
+  DecimalPlaces: 1
+  DisplayAsPercentage: false
+ -
+  Value: "powerConsumption"
+  Position: [160,36]
+  Type: "Text"
+  Alignment: "Right"
+  Color: 0x0
+  Transparent: false
+  DecimalPlaces: 1
+  DisplayAsPercentage: false
+ -
+  Value: "maxPowerConsumption"
+  Position: [160,52]
+  Type: "Text"
+  Alignment: "Right"
+  Color: 0x0
+  Transparent: false
+  DecimalPlaces: 1
+  DisplayAsPercentage: false
+ -
+  Value: "Maximum [kW]:"
+  Position: [4,52]
+  Type: "Static Text"
+  Alignment: "Left"
+  Color: 0x0
+  Transparent: false
+ -
+  Value: "Power input [kW]:"
+  Position: [4,36]
+  Type: "Static Text"
+  Alignment: "Left"
+  Color: 0x0
+  Transparent: false
+ -
+  Value: "Energy [kWh]:"
+  Position: [4,4]
+  Type: "Static Text"
+  Alignment: "Left"
+  Color: 0x0
+  Transparent: false
+ -
+  Value: "Operational [kWh]:"
+  Position: [10,20]
+  Type: "Static Text"
+  Alignment: "Left"
+  Color: 0x0
+  Transparent: false
+ -
+  Value: "ConsumptionOperational"
+  Position: [160,20]
+  Type: "Text"
+  Alignment: "Right"
+  Color: 0x0
+  Transparent: false
+  DecimalPlaces: 1
+  DisplayAsPercentage: false
+$CustomAttributes:
+-
+ Name: Consumption
+ ID: 2
+ $DataType: real
+ Value: 0
+-
+ Name: OnOpen
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747428
+-
+ Name: maxPowerConsumption
+ ID: 4
+ $DataType: real
+ Value: 0
+-
+ Name: powerConsumption
+ ID: 5
+ $DataType: real
+ Value: 0
+-
+ Name: openTable
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073747427
+-
+ Name: openPlotter
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073747426
+-
+ Name: showChart
+ ID: 8
+ $DataType: method
+ RandomSeed: 1073747425
+-
+ Name: OnDragDrop
+ ID: 10
+ $DataType: method
+ RandomSeed: 1073747424
+-
+ Name: ObjectsWithObserver
+ ID: 12
+ $DataType: list
+ Value:
+  CommonFormat: false
+  Column: [object,30,168698c5-15bf-4dca-8865-d0861bd5d38e,16e5d7eb-f851-4816-8339-5c2f6cef25d3,9298df1b-c2f2-4615-be4a-526b2d6bae1c,8f70ec31-68fd-47eb-8fb1-065b448705c4,bb9c87e4-96bc-4324-96ca-623757402a38,73e1ef1a-7b03-4b38-bb51-b9f033ddfb12,44ac191a-706a-4b18-9088-ac8a005039ad,467398a7-0425-4430-aeb8-f78e6736c41f,cc32fbe7-fc37-402b-b5a5-ccb55afede7b,adb2eb21-873f-4ce4-9210-5d19f68a2e5c,87ce6137-ab86-4c05-ab53-4006f31ee86e,5eca8dff-e96b-43ef-ac46-5a658ae88f5b,3c03d900-1998-4ac4-bd70-20b3cc5d2800,6b52dc70-7101-48e9-ae1c-402df0a2be58,04a6279a-f6f7-4e18-8853-49a6b2f893ed,1974cb13-e6fa-4a99-979f-91bb04b7d81b,5979d50e-9abe-4ebc-adc4-a823afb4bb48,d0cc3b67-98c0-4784-8455-62a09a2cf58c,53443019-cb2d-4dff-b89c-7b02a62f5265,1c9b0b50-677e-44c3-b78b-2ce3af38f3cc,5a62492e-315b-4e41-912c-798d02762391,a7b32936-0326-49fb-9bdb-fe9375d7f332,edeb0912-477a-4213-b6dc-b8e56442bf51,a1773515-0b7d-48ed-b549-1246587b9825,bae0be51-a474-4495-8893-1ec2d28c1987,e3c2d782-2537-47c3-a452-a3e55f33fead,07e312be-1f18-4313-bc84-f37aecd7d8b5,7ea07f8c-ea5c-45a8-a1f2-aa140200f56d,786b64de-53dc-4f98-87e4-c996ada973d5,f39ba2ca-249c-4c62-9381-9735f2995051]
+-
+ Name: ConsumptionOperational
+ ID: 14
+ $DataType: real
+ Value: 0
+-
+ Name: OnDelete
+ ID: 15
+ $DataType: method
+ RandomSeed: 1073747423
+-
+ Name: OnCreate
+ ID: 16
+ $DataType: method
+ RandomSeed: 1073747422
+-
+ Name: PeakTime
+ ID: 17
+ $DataType: time
+ Value: 0
+-
+ Name: DisplayPanel_noMaximum
+ ID: 19
+ $DataType: table
+ Value:
+  CommonFormat: false
+  ColumnIndex: [string,14,~,"Value","X","Y","Type","Alignment","Color","Transparent","Length","Width","Direction","Max. Value","Percentage","Decimal Places"]
+  Columns:
+  - [1,string,6,"Consumption","powerConsumption","Power input [kW]:","Energy [kWh]:","Operational [kWh]:","ConsumptionOperational"]
+  - [2,integer,6,160,160,4,4,10,160]
+  - [3,integer,6,4,36,36,4,20,20]
+  - [4,string,6,"Text","Text","Static Text","Static Text","Static Text","Text"]
+  - [5,string,6,"Right","Right","Left","Left","Left","Right"]
+  - [6,integer,6,0,0,0,0,0,0]
+  - [7,boolean,6,0,0,0,0,0,0]
+  - [12,boolean,6,0,0,~3,0]
+  - [13,integer,6,1,1,~3,1]
+-
+ Name: DisplayPanel_withMaximum
+ ID: 20
+ $DataType: table
+ Value:
+  CommonFormat: false
+  ColumnIndex: [string,14,~,"Value","X","Y","Type","Alignment","Color","Transparent","Length","Width","Direction","Max. Value","Percentage","Decimal Places"]
+  Columns:
+  - [1,string,8,"Consumption","powerConsumption","maxPowerConsumption","Maximum [kW]:","Power input [kW]:","Energy [kWh]:","Operational [kWh]:","ConsumptionOperational"]
+  - [2,integer,8,160,160,160,4,4,4,10,160]
+  - [3,integer,8,4,36,52,52,36,4,20,20]
+  - [4,string,8,"Text","Text","Text","Static Text","Static Text","Static Text","Static Text","Text"]
+  - [5,string,8,"Right","Right","Right","Left","Left","Left","Left","Right"]
+  - [6,integer,8,0,0,0,0,0,0,0,0]
+  - [7,boolean,8,0,0,0,0,0,0,0,0]
+  - [12,boolean,8,0,0,0,~4,0]
+  - [13,integer,8,1,1,1,~4,1]
+-
+ Name: showVisualization
+ ID: 24
+ $DataType: method
+ RandomSeed: 1073747421
+-
+ Name: removeAllPowerInputObserver
+ ID: 25
+ $DataType: method
+ RandomSeed: 1073747420
+-
+ Name: refEnergy
+ ID: 26
+ $DataType: object
+ Value: "Energy"
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

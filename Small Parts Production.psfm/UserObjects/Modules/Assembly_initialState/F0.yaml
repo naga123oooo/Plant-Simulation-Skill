@@ -1,0 +1,41 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [-2,-1,0]
+Label: ""
+Length: 11.141592653589793
+Name: F0
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 111
+UUID: aab4c1ea-7338-43ca-81a8-8b3d8181ae67
+Width: 1
+$SequenceNumber: 4
+$Successors:
+-
+ $Succ: de0fbef6-d864-4dc5-80e5-1d3c71291694
+ Name: Connector7
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 2f62128d-a919-4f84-85e1-a14943b3df98
+ $SequenceNumber: 42
+$Predecessors:
+- b0b8bf63-0dfe-4454-b75d-396990f81549
+- b5757314-5182-47b8-9c34-de02a6c6ca3a
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 8.2
+ FromEnd: false
+ Control: "LoadStation.TargetSensorControl"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+$CurveSegments:
+- 0
+- [-90,5,0]
+- [0,90,2,0]
+- [0,3,0]

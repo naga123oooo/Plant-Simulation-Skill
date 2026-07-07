@@ -1,0 +1,8 @@
+InternalClassType: DataTable
+Origin: 753e18ef-2410-4ef5-b171-6709e16893bd
+UUID: acd0d431-bb6b-4e9b-8c40-3a533a7b385f
+$SequenceNumber: 52
+$Data:
+ ColumnIndex: [string,1,"Experiment"]
+ Columns:
+ - [0,string,11,"Exp 01","Exp 02","Exp 03","Exp 04","Exp 05","Exp 06","Exp 07","Exp 08","Exp 09","Exp 10","Exp 11"]

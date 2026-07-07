@@ -1,0 +1,156 @@
+InternalClassType: Dialog
+Coordinate3D: [8,-11,0]
+Label: "Encrypt & Decrypt"
+Name: DialogEncrypt
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: false
+UUID: e7bdd10b-bfa0-4ad0-ac16-95c26003aa9b
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746785
+ Value: |+1
+  param action: string
+  
+  var EditStr:string
+  var obj:object; var index:integer
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	self.~.setCaption("InsertPathEdit", "")
+  	
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  case "OpenObjects"
+  	current.Objects.openDialogBox(True)
+  case "ClearCandidate"
+  	current.Objects.deleteContents; current.TabCandidate.deleteContents
+  	self.~.setTable("ListView", current.TabCandidate)
+  case "Insert"
+  	EditStr := self.~.getValue("InsertPathEdit")
+  	obj :=  EditStr
+  	if obj /= void
+  		current.Objects.appendRow(EditStr)
+  		current.Objects.OnPlausibility
+  	else
+  		self.~.setCaption("InsertPathEdit", "")
+  	end
+  case "Delete"
+  	index := self.~.getIndex("ListView")
+  	if index /= 0 
+  		current.Objects.setCursor(1,1)
+  		if current.Objects.find(current.TabCandidate[0, index])
+  			current.Objects.cutRow(current.Objects.cursorY)
+  		end
+  		--
+  		current.TabCandidate.cutRow(index)
+  		self.~.m_refreshList
+  	end
+  	
+  case "Encrypt"
+  	EditStr := self.~.getValue("PasswordEdit")
+  	if EditStr = self.~.getValue("ConfirmPasswordEdit")
+  		current.EncryptCandidate(EditStr, True)
+  	else
+  		messageBox("Please check if password is vaild", 1, 1)
+  	end
+  case "Decrypt"
+  	EditStr := self.~.getValue("PasswordEdit")
+  	current.EncryptCandidate(EditStr, False)
+  end
+-
+ Name: m_refreshList
+ ID: 2
+ DataType: method
+ RandomSeed: 1073746784
+ Value: "self.~.setTable(\"ListView\", current.TabCandidate)"
+$Elements:
+-
+ Type: StaticText
+ Name: "Password_txt"
+ Caption: "Password:"
+-
+ Type: EditText
+ Name: "PasswordEdit"
+ Rect: [18,0,37,0]
+ DataType: 1
+ Password: true
+-
+ Type: StaticText
+ Name: "ConfirmPassword_txt"
+ Caption: "Confirm Password:"
+ Rect: [0,1,0,0]
+-
+ Type: EditText
+ Name: "ConfirmPasswordEdit"
+ Rect: [18,1,37,0]
+ DataType: 1
+ Password: true
+-
+ Type: StaticText
+ Name: "EncryptObjects_txt"
+ Caption: "Encrypt Objects:"
+ Rect: [0,2,0,0]
+-
+ Type: Button
+ Name: "ClearCandidateBtn"
+ Caption: "Clear"
+ Rect: [24,2,15,0]
+ CallbackArgument: "ClearCandidate"
+-
+ Type: Button
+ Name: "OpenObjectsBtn"
+ Caption: "Edit All"
+ Rect: [40,2,15,0]
+ CallbackArgument: "OpenObjects"
+-
+ Type: EditText
+ Name: "InsertPathEdit"
+ Rect: [0,3,45,0]
+ DataType: 1
+ Password: false
+-
+ Type: Button
+ Name: "InsertBtn"
+ Caption: "Insert"
+ Rect: [46,3,9,0]
+ CallbackArgument: "Insert"
+-
+ Type: ListView
+ Name: "ListView"
+ Rect: [0,4,45,8]
+-
+ Type: Button
+ Name: "DeleteBtn"
+ Caption: "Delete"
+ Rect: [46,4,9,0]
+ CallbackArgument: "Delete"
+-
+ Type: Button
+ Name: "DecryptBtn"
+ Caption: "Decrypt"
+ Rect: [46,10,9,0]
+ CallbackArgument: "Decrypt"
+-
+ Type: Button
+ Name: "EncryptBtn"
+ Caption: "Encrypt"
+ Rect: [46,11,9,0]
+ CallbackArgument: "Encrypt"
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,12,0,0]
+ Enable: false

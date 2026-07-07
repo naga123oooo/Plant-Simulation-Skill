@@ -1,0 +1,229 @@
+# Building a Model From Scratch as `.psfm` YAML
+
+How to author a **working production line** directly as `.psfm` folder YAML — no
+GUI, no ModelAssistant, no copy/paste. Verified end-to-end on Plant Sim 24.4 by
+building a 13-object small-parts assembly line that loads, wires itself, and
+simulates (see `scripts/test_examplemodel.ps1` in the project that produced this).
+
+> **Why YAML and not COM `derive`/`connect`?** RemoteControl `SaveModel` always
+> writes a **packed single file** (`.spp`) regardless of extension — it cannot
+> produce the `.psfm` **folder** format. So to populate a folder model you author
+> the YAML. (COM is still how you *validate* — see `com-testing.md`.)
+
+## The two-layer pattern (the key idea)
+
+Split what you bake into YAML from what you set in SimTalk:
+
+1. **Structure → YAML** (persistent, visible on open): object identity, position,
+   and the connection graph. *Plain structural fields only.*
+2. **Operational params → an `Init` method** (run on reset via `InitCtrl`):
+   interval, cycle times, capacities, assembly config — anything typed/computed.
+
+**Why the split:** baking a typed or object-reference attribute (e.g. a Source's
+`MU`) into object YAML can make **`LoadModel` hard-crash** the engine
+(`RPC_E_SERVERFAULT`). Plain scalars sometimes load, but the robust, always-safe
+rule is: structure in YAML, parameters in `Init`. Control-method attributes are an
+exception — they store as **strings** (`InitCtrl: "Init"`, `OpenCtrl: "self.OnOpen"`)
+and are safe to bake.
+
+## Object YAML (structure only)
+
+```yaml
+InternalClassType: Station          # Source | Conveyor | Station | Buffer | AssemblyStation | Drain | ...
+Name: MS1                            # WITHOUT this the object takes the class default name (filename is NOT the name)
+Coordinate3D: [8,-3,0]              # X, Y(neg=down), Z
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904   # the model's OWN library class UUID (see below)
+UUID: 8b765712-c2da-4472-9d11-c4dbeef275f8     # unique per object (generate with [guid]::NewGuid())
+$SequenceNumber: 4                  # unique small int within the frame
+$Successors:                        # outgoing links (omit if none)
+-
+ $Succ: a39e6400-...                #   target object's UUID
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26   #   the Connector library class UUID
+ UUID: a7d9e208-...                 #   a fresh UUID for THIS connector
+ $SequenceNumber: 103
+$Predecessors:                      # incoming links (omit if none)
+- 4dc3c253-...                      #   the connector UUID from the predecessor's $Successors entry
+```
+
+A connection A→B is encoded in **two places** and Plant auto-creates the `NwArc`:
+- `A.$Successors` gets an entry `{$Succ: B.UUID, Origin: <Connector class UUID>, UUID: <connUUID>}`.
+- `B.$Predecessors` lists that same `<connUUID>`.
+
+An object with **multiple inputs** (e.g. an AssemblyStation fed by two lines) just
+lists multiple connector UUIDs under `$Predecessors`.
+
+## Getting the class `Origin` UUIDs
+
+An instance's `Origin` = the **library class object's UUID in the same model**.
+Read them from the model's library folders, e.g.:
+`<model>.psfm/MaterialFlow/Station.yaml` → its `UUID:` is the `Origin` to stamp on
+every Station instance. The **Connector** class UUID lives in
+`<model>.psfm/MaterialFlow/Connector.yaml`. These differ per model — never reuse
+UUIDs from another model file.
+
+## The `Init` method + `InitCtrl`
+
+Author one Method YAML in the frame:
+
+```yaml
+InternalClassType: Method
+Name: Init
+Coordinate3D: [2,-1,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09   # the model's Method class UUID (InformationFlow/Method.yaml)
+UUID: 4e743ba1-...
+$SequenceNumber: 15
+Program: |+1
+ ------------------------------------------------------------
+ --| Function : configure operational parameters on init
+ ------------------------------------------------------------
+ current.Source_Parts.Interval := 20
+ current.MS1.ProcTime := 12
+ current.Assembly.ProcTime := 18
+```
+
+Then wire it in the frame `$.yaml` (a string — safe):
+
+```yaml
+InitCtrl: "Init"
+```
+
+`InitCtrl` fires when the simulation initializes (on a run / reset), so the model
+**self-configures** every time. `current` inside the method = the frame.
+
+**Golden-rule hazard:** one bad assignment voids the *entire* method silently
+(see `gotchas.md`). So inside `Init`, use **only attributes you've verified are
+settable**, and put any uncertain one **last** (a runtime "cannot assign" aborts
+the rest from that point). Verified settable: `Source.Interval`, `Station.ProcTime`,
+`AssemblyStation.ProcTime`. Verified NOT directly settable: `Source.MU` ("cannot
+assign to LHS" — `MU` is read-only; a Source emits a default MU without it, and
+`MUSelection` is a *mode* enum, not the MU).
+
+## The build → validate loop
+
+1. Generate UUIDs (`1..N | %% { [guid]::NewGuid().ToString() }`).
+2. Author object YAML + connection graph; set `InitCtrl: "Init"`; author `Init`.
+3. `com_validate.ps1` — does it load? (folder loads by scanning; a malformed object
+   is silently skipped, a fatal field **crashes** LoadModel — bisect by removing files.)
+4. Probe topology: walk `obj.succ(1)` from the source; check `obj.NumPred`.
+5. Run a simulation headless and assert throughput (`Drain.StatNumIn > 0`) — this
+   proves the wiring AND that `Init` fired. (`StartSimulation` is async — poll
+   `IsSimulationRunning()`; set `EventController.Realtime := false` and `.End`.)
+
+## Engineering features (verified building an Assembly line from scratch)
+
+Beyond a bare topology, a realistic line needs geometry, sensors, control logic, and
+output monitoring. What works headless and what doesn't:
+
+- **Conveyor geometry — length/speed YES, drawn curve NO.** `Conveyor.Length` and
+  `Speed` are settable (in `Init` or baked as YAML scalars alongside `Width`,
+  `AutomaticStop`, `TransferLengthToObject`). The *visual curved path* (弧顶/arc) is
+  drawn-polyline data not exposed to SimTalk/YAML (`CornerPointsArray` is unknown on
+  a plain Conveyor; a source curved conveyor's length like `11.14` comes from its
+  drawn geometry, which has no authorable YAML key). Set `Length` to the functional
+  value; the on-screen curve can't be reproduced headless.
+- **Bake settings ON the objects, not in `Init`.** Scalars (`ProcTime`, `Interval`,
+  conveyor `Length`/`Speed`/`Width`, `Capacity`), enum strings (`AssemblyMode:
+  "Delete MUs"`), `integer`s (`MainMU: 1`), AND control-method references
+  (`ExitCtrl: ".Models.Model.QualityCheck"`, `EntranceCtrl: ".Models.Model.OnEnter"`)
+  all bake directly into the object's YAML and read back correctly *before any Init
+  runs* — so the object genuinely shows the setting (open its dialog and it's there).
+  Prefer this to an `Init` method, which is a runtime workaround that leaves the
+  persisted object at defaults. Reserve `Init`/`InitCtrl` for genuinely runtime
+  things: resetting counters, scheduling a monitor (`executeIn`). (Object-reference
+  attrs like a Source's `MU` still can't be baked — those stay in `Init` if needed;
+  but a chart's `DataTable: ".Models.Model.UtilData"` path string DOES bake.)
+- **Control methods between objects.** `EntranceCtrl`/`ExitCtrl`/`ProcCtrl`/`FailCtrl`
+  reference a method by path string (bake on the object, or assign
+  `obj.ExitCtrl := current.&M`). Inside the control method, `@` = the MU,
+  `current` = the frame. A counter control (`current.Count := current.Count + 1`)
+  is the simplest verifiable one.
+- **AssemblyStation config.** `ProcTime`, `MainMU` (which predecessor is the carrier),
+  `AssemblyMode` (`"Delete MUs"` = consume inputs + create a product MU, the robust
+  default; `"Attach MUs"` mounts onto the main MU but **deadlocks unless the
+  `AssemblyList` booking table is populated** — and that table is string-typed and
+  awkward to author, so prefer `"Delete MUs"`). Empty `AssemblyList` defaults to 1
+  MU from each predecessor.
+- **Exit routing — route EVERY MU explicitly or the line deadlocks.** If a station
+  has TWO successors AND an `ExitCtrl`, the control must move *every* part:
+  `if reject then @.move(current.Scrap) else @.move(current.GoodConv) end`. Omitting
+  the good-path `@.move` leaves good parts unrouted and the whole line jams (sim ends
+  early with ~3 parts through). `@.move(target)` is the routing primitive.
+- **Conveyor sensor — `EntranceCtrl` is the headless-friendly entry sensor.** A
+  literal `$Sensors` block only materializes for a conveyor with drawn geometry
+  (a from-scratch conveyor gives `NumSensors=0`); `createSensor(pos, ctrl)` is
+  *blocked during `InitCtrl`* (structural change mid-sim) and its control-string arg
+  won't resolve a method path. Use `Conv.EntranceCtrl := current.&OnEnter` to fire a
+  control as each part reaches the conveyor — the functional equivalent of an
+  entry sensor.
+- **Output chart — bind a Chart to a DataTable, fill it live.** `Chart.DataTable :=
+  someTable`, `Chart.ChartType := "Bars"`, `Chart.Title := "..."`. A self-rescheduling
+  method fills the table during the run: write cells, then
+  `current.&UpdateChart.executeIn(3600)` to repeat. **Use the method's absolute path
+  for the reschedule, NOT `&self`** — `&self` in a plain (non-control) method
+  compile-voids the whole method (nothing runs, no error).
+- **Run length:** `EventController.End := str_to_time("24:00:00")` for one day; a bare
+  integer (`86400`) silently fails to apply.
+
+## Gotchas specific to model authoring
+
+- **A `DataTable` object MUST have a `$Data:` key** (even empty) in its YAML, or
+  `LoadModel` hard-crashes (`RPC_E_SERVERFAULT`). A bare DataTable without it is fatal.
+
+- **Object name** comes from the `Name:` field, NOT the filename. Omit it and you
+  get duplicate class-default names ("Source", "Drain", ...).
+- **Baking typed/ref attributes** (`MU`, table/list values) into object YAML can
+  crash `LoadModel` — keep them out, set in `Init`.
+- A crashed run leaves a **zombie `PlantSimulation.exe`** holding the folder lock;
+  the next `LoadModel` then fails with `0x800706BE`. Kill stray processes first.
+- `SaveModel` can't write the folder format — don't expect COM edits to persist to
+  `.psfm`; author the YAML for anything that must survive a reopen.
+
+## The vibe-coding procedure (NL request → working model)
+
+Follow this verbatim to turn a natural-language description into a validated model.
+Object schemas are in [object-yaml-catalog.md](object-yaml-catalog.md); the `Origin`
+UUID table is in [psfm-yaml-format.md](psfm-yaml-format.md).
+
+1. **Scaffold a model folder.** `scripts/scaffold_model.ps1 -Dest <New.psfm> -Uuids N`.
+   It clones the known-good skeleton and prints (a) the per-model class UUIDs to stamp
+   as each object's `Origin`, and (b) N fresh instance UUIDs to hand out.
+2. **Parse the request into an object list + wiring graph.** Name each station/source/
+   buffer/drain; decide the directed links (who feeds whom); note multi-input joins
+   (AssemblyStation) and multi-output splits (a reject/scrap branch).
+3. **Assign IDs.** Give every object a fresh `UUID` and a unique `$SequenceNumber`;
+   give every link a fresh connector `UUID`. Stamp the matching class UUID on `Origin`.
+4. **Emit object YAML (structure)** under `<New.psfm>\Models\Model\`, one file per
+   object, copying the catalog blocks. Encode each link in **both** places
+   (`$Successors` on the source, the same connector UUID in the target's
+   `$Predecessors`). Bake plain scalars (`Interval`, `ProcTime`, conveyor
+   `Length`/`Speed`/`Width`, `MainMU`, `AssemblyMode`) and control-method **path
+   strings** (`EntranceCtrl`/`ExitCtrl`) directly on the objects.
+5. **Author control methods + `Init`** for runtime-only things: counters, exit
+   routing, a chart monitor. Wire `InitCtrl: "Init"` on the frame `$.yaml` only if you
+   add an `Init` method. Keep typed/object-ref params (not plain scalars) in `Init`.
+6. **Validate load:** `scripts/com_validate.ps1 -Model "<New.psfm>\`$.spp"`. A
+   `RPC_E_SERVERFAULT` (`-2147417851`) ⇒ bad YAML (wrong `Origin`, missing DataTable
+   `$Data:`, baked ref attr) — bisect by moving files out.
+7. **Probe topology + functionally test** each method (`run_simtalk.ps1`): walk
+   `obj.succ(1)` from the source, check `obj.NumPred`, call each control method and
+   assert its return (remember the golden rule — a void return = a silent break).
+8. **Simulate and assert throughput:** set `EventController.Realtime := false` and
+   `.End := str_to_time("24:00:00")`, `StartSimulation`, poll `IsSimulationRunning()`,
+   then assert `Drain.StatNumIn > 0`. Non-zero throughput proves wiring AND that
+   `Init`/controls fired. Pin it with `scripts/test_vibe_e2e.ps1`.
+
+### Success checklist (clear before declaring done)
+
+- [ ] Every object has a `Name:` and the correct per-model `Origin:` UUID.
+- [ ] Every `$Successors` link is mirrored by the same connector UUID in the target's
+      `$Predecessors` (and vice-versa) — no dangling half-links.
+- [ ] `$SequenceNumber`s are unique within the frame; every `UUID` is unique.
+- [ ] Every `DataTable` has a `$Data:` key (even if empty).
+- [ ] No object-reference/typed attribute (`MU`, list/table values) is baked into
+      object YAML — those live in `Init`.
+- [ ] Any Station/object with **multiple `$Successors`** has an `ExitCtrl` that
+      `@.move(...)`s **every** MU down some path (no unrouted parts → no jam).
+- [ ] `EventController.End` is set as a **time string** (`str_to_time("24:00:00")`),
+      not a bare integer.
+- [ ] `com_validate.ps1` PASSes, every method returns a non-void value when probed,
+      and a simulated day yields `Drain.StatNumIn > 0`.

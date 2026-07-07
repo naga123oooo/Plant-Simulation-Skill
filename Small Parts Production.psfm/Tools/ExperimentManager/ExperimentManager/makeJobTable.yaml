@@ -1,0 +1,72 @@
+InternalClassType: Method
+Coordinate3D: [28.55,-13,0]
+Name: makeJobTable
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- called by method 'Start', 'M_NewJobId_' (if Rules are used)
+ param ExpNo:integer
+ 
+ var a:any
+ var t:time
+ var j,k,row:integer
+ 
+ JobsTable.delete
+ ProgressTable.setBackgroundColorCells({0,0}..{*,*},white)
+ ProgressTable.delete({0,0}..{*,*})
+ 
+ if UsingRules
+ 	if ExpTable[1, k]
+ 		if ExpTable[0,ExpNo] /= ""
+ 			ProgressTable[0,ExpNo] := ExpTable[0,ExpNo]
+ 		else
+ 			ProgressTable[0,ExpNo] := "Exp "+to_str(ExpNo)
+ 		end
+ 	end
+ 	for j := 1 to numRuns
+ 		JobsTable.writeRow(1,j,     ExpNo, j, "open")
+ 		ProgressTable[j,0] := to_str(j)
+ 		ProgressTable.refillDialog
+ 	next
+ 
+ 	currExpNo := JobsTable[1,1]
+ 
+ else -- no rules
+ 
+ 	if UsingTables
+ 		for k := 1 to ExpTable.yDim
+ 			if ExpTable[1, k]
+ 				if ExpTable[0,k] /= ""
+ 					ProgressTable[0,k] := ExpTable[0,k]
+ 				else
+ 					ProgressTable[0,k] := "Exp "+to_str(k)
+ 				end
+ 			end
+ 			if ExpTable[1, k] AND (NOT DetailedResults.ExperimentExecuted[1,k])  -- if active experiment
+ 				for j := 1 to numRuns
+ 					row := row + 1
+ 					JobsTable.writeRow(1,row,  k, j, "open")
+ 					ProgressTable[j,0] := to_str(j)
+ 					ProgressTable.refillDialog
+ 				next
+ 			end -- if active
+ 		next-- k
+ 	else -- a single experiment
+ 		k := 1
+ 		if ExpTable[1, k]
+ 			if ExpTable[0,k] /= ""
+ 				ProgressTable[0,k] := ExpTable[0,k]
+ 			else
+ 				ProgressTable[0,k] := "Exp "+to_str(k)
+ 			end
+ 		end
+ 		for j := 1 to numRuns
+ 			row := row + 1
+ 			JobsTable.writeRow(1,row, k, j, "open")
+ 			ProgressTable[j,0] := to_str(j)
+ 			ProgressTable.refillDialog
+ 		next
+ 	end
+ end
+RandomSeed: 184
+UUID: 065dcf13-6e4d-4776-a873-e8d1d2443952
+$SequenceNumber: 95

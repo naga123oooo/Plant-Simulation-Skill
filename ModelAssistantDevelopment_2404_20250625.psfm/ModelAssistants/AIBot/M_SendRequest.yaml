@@ -1,0 +1,24 @@
+InternalClassType: Method
+Coordinate3D: [8,-15,0]
+Name: M_SendRequest
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   :
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2024.12.31
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ var j:json
+ 
+ 
+ current.Output := current.Py_SendRequest.call("llm_request_to_string", current.InputText)
+ 
+ JsOutput := j.parse(current.Output)
+ current.M_Response
+RandomSeed: 1073747477
+UUID: 057fbee2-8f52-4d80-8a35-bba8a923817e
+$SequenceNumber: 5

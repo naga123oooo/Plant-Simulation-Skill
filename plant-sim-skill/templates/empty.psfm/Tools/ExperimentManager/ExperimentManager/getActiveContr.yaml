@@ -1,0 +1,27 @@
+InternalClassType: Method
+Coordinate3D: [17.5,-24.1,0]
+Name: getActiveContr
+Origin: fed7ab31-047a-4a54-af6f-c7c0051dc6eb
+Program: |+1
+ -- called by: resetWizard_, Start_
+ param contrObj:object->object
+ 
+ var rootObj:object := contrObj.rootframe
+ for var j := 1 to rootObj.numNodes
+ 	var obj:object := rootObj.node(j)
+ 	if obj.InternalClassType ="Frame" AND
+ 	    obj.getAttrNo("objType")>0 AND
+ 	    obj.objType ="Experiment" AND
+ 	    contrObj /= obj AND
+ 	    obj.State /= "ready"
+ 	 --"There is another active Experimentmanager"
+ 		messageBox(to_str(rootfolder.Localization.getText(120)," '",obj.name,"'"),1,4) -- info
+ 		result := obj
+ 	end
+ next
+RandomSeed: 242
+UUID: fb3a17b6-57e6-4b8a-9748-ec340e5b12dc
+$SequenceNumber: 47
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

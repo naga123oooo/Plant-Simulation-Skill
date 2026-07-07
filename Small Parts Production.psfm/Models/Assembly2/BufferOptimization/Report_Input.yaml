@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: 28baf9c3-9c94-438e-b345-c89c4ed720a3
+UUID: f1a2597a-b0ee-4844-a204-659b18bc4db1
+$SequenceNumber: 87
+$Data:
+ ColumnIndex: [string,4,"Input values","set by","Original Value","Technical Notation"]
+ Columns:
+ - [0,string,1,"Capacity of buffer"]
+ - [1,string,1,"Tab"]
+ - [2,string,1,"6"]
+ - [3,string,1,"root.Buffer1.capacity"]

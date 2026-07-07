@@ -1,0 +1,9 @@
+InternalClassType: Variable
+Coordinate3D: [17.5,-4.2999999999999989,0]
+DataType: boolean
+Name: Production
+Origin: 1c071839-70fa-4cd6-9036-bfa5983b2120
+ShowDataType: false
+UUID: 625dc73f-5ed8-4be1-a9af-816582b0e451
+$SequenceNumber: 7
+Value: true

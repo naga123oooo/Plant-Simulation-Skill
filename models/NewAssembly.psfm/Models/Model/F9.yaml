@@ -1,0 +1,20 @@
+InternalClassType: Conveyor
+Name: F9
+Coordinate3D: [23.0,-12.0,0]
+Width: 1
+Length: 4.5
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: acd77443-1ddc-4fb0-ade7-3bb3a9ed17f6
+$SequenceNumber: 14
+$Successors:
+-
+ $Succ: ad7b7796-c843-4d1f-854b-20fd307766dd
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: c4459cc7-ce45-4dc0-9636-b596c47588aa
+ $SequenceNumber: 113
+$Predecessors:
+- c547051e-af33-4391-ad15-839048fc3c32
+$CurveSegments:
+- 0
+- [180,4.5,0]

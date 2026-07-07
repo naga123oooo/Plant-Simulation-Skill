@@ -1,0 +1,12 @@
+InternalClassType: Buffer
+Origin: 610802ff-a1e4-4938-8c0a-ae51c27c0105
+RandomSeed: 154
+UUID: 442cd662-83b4-496d-bdef-e6165e1a38b8
+$SequenceNumber: 18
+$Successors:
+-
+ $Succ: a9e1083b-f66b-46ab-b016-9441a6d4ebc3
+ Origin: e1ca3dcf-177c-4b0a-9648-69a81193b86a
+ UUID: 771136d2-3dde-4cb8-803f-722e1ec330a4
+ $SequenceNumber: 19
+InheritEntranceExitLockedOnReset: false

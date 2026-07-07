@@ -1,0 +1,21 @@
+InternalClassType: Frame
+Coordinate3D: [30.150000000000002,-1,0]
+Origin: e5b24adf-22af-46b9-9a42-93133d4f9408
+UUID: cda94d0e-a859-4b97-a2ef-243a9ea56999
+ZoomFactor: 1
+$SequenceNumber: 70
+$IconAttributes:
+ CurrIconNo: 2
+$GraphicObjects:
+- [R,0,0xff80ff,0,-8,-1,540,80,-1,0]
+- [T,0,0x0,0,200,20,"Preproduction 1",16]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true
+$BlockedOrigins:
+- 019207d0-a8bf-420d-9d5d-77fe3e82d905
+- 0837183b-8604-433d-89d4-a42355ecdaa7
+- 1f05dc8c-a342-43ae-8ed3-a409b610bc43
+- 39287771-89db-4be3-812d-2cb97f85f250
+- 7b4097a8-285b-4585-acce-4eb28cab1e46
+- 8bf4b378-dc31-4547-b19c-36bea9c62be3

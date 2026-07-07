@@ -1,0 +1,11 @@
+InternalClassType: Variable
+Coordinate3D: [40,-32,0]
+DataType: string
+Font: 2
+HasInitValue: false
+Name: factorDesignValue
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+ShowDataType: false
+UUID: 3b90e056-aba2-4662-97a4-de6222949471
+$SequenceNumber: 26
+Value: ""

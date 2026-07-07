@@ -1,0 +1,7 @@
+InternalClassType: DataTable
+Origin: e0911056-71a9-4602-bef4-7237b3670b94
+UUID: 086adb1f-cfb8-4bfa-aaca-1bb6d72cdc8b
+$SequenceNumber: 12
+$Data:
+ ColumnIndex: [string,7,"Computer","Operating system","Clock rate","Number of cores","Number of runs","Total simulation time","Mean running time of a simulation"]
+ Columns:

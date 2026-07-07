@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Coordinate3D: [7,-11,0]
+DataType: boolean
+Name: Bol_AttrChangeType
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: 50cf7d3c-4bdb-4cf2-963c-4cae002faf31
+$SequenceNumber: 7
+Value: true

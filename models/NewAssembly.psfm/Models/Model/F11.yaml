@@ -1,0 +1,52 @@
+InternalClassType: Conveyor
+Name: F11
+Coordinate3D: [10.0,-17.0,0]
+Width: 1
+Length: 8.1415926535897931
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 6642bf20-85c1-434c-be67-5574c2116ac6
+$SequenceNumber: 16
+$Successors:
+-
+ $Succ: 8a390eb2-000e-4f59-89dd-d77ea9f3d849
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: fc95083b-cc77-4624-ba2e-17d3bb981abd
+ $SequenceNumber: 115
+$Predecessors:
+- fc2ba093-cf91-4ced-b6a8-f79b2c40b96d
+$CustomAttributes:
+-
+ Name: nUnloaded
+ ID: 2
+ DataType: integer
+ Value: 0
+-
+ Name: unloadPart
+ ID: 1
+ DataType: method
+ Value: |+1
+  -- SimTalk 2.0: pallet (@) has finished the loop - take its part off to
+  -- Unload (-> Drain); the now-empty pallet returns to F0 to be reloaded
+  if @.NumMU > 0
+      @.MU(1).move(current.Unload)
+      ?.nUnloaded := ?.nUnloaded + 1
+  end
+ UsingNewSyntax: true
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ Position: 0.8
+ FromEnd: false
+ Control: "self.unloadPart"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+$CurveSegments:
+- 0
+- [180,90,1.9999999999999998,0]
+- [0,5,0]

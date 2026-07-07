@@ -1,0 +1,23 @@
+InternalClassType: AttributeExplorer
+Coordinate3D: [14.5,13.5,0]
+IncludeSubframes: true
+Label: "EnergyParameter"
+Origin: 4d42f082-53ca-4eac-b071-8a1bf822a8d9
+UUID: 6ccfae4b-3d38-4b91-9119-25eb9d885cc6
+$SequenceNumber: 108
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746605
+$Attributes:
+- ["PowerInputWorking"]
+- ["PowerInputsettingUp"]
+- ["PowerInputOperational"]
+- ["PowerInputFailed"]
+- ["PowerInputStandby"]
+- ["PowerInputOff"]
+$Query:
+- [null,"EnergyActive","=","true"]
+$ColumnWidths: [1,15]

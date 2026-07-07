@@ -1,0 +1,11 @@
+InternalClassType: Variable
+BackgroundColor: 16777215
+Color: 32768
+Coordinate3D: [-8.75,-0.75,0]
+Font: 2
+Name: Quantity
+Origin: b64d4182-111f-4f76-a0b9-d5565af61b77
+UUID: 12ba8709-56b7-4b16-8a78-6bfb53a63a49
+$SequenceNumber: 36
+$DataType: integer
+Value: 35

@@ -1,0 +1,33 @@
+InternalClassType: Station
+Name: MS3
+Coordinate3D: [60,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 4fadda68-3bed-419c-8ade-3a1683a81325
+ProcTime: 20
+ExitCtrl: ".Models.Model.QualityCheck"
+$SequenceNumber: 8
+$Successors:
+-
+ $Succ: 4ef85810-8b45-4a66-9371-a50259eeaecd
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: e85356c6-230f-4ab4-8df9-47ea38655a83
+ $SequenceNumber: 107
+-
+ $Succ: 0dd59f25-a057-49c7-9afd-2fff558642f3
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 66d1ef44-218a-4ce5-8f52-149164a3f5a6
+ $SequenceNumber: 108
+$Predecessors:
+- 9b4a57fd-2f6e-4a4f-acfb-a46d8bad9c53
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

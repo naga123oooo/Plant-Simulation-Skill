@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: cvTMS4
+Coordinate3D: [32,-4,0]
+Width: 1
+Length: 6
+Speed: 1
+ObjectAngle: 180
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: e9a23e77-5e37-40d8-b5af-ee877acc02cb
+$SequenceNumber: 16
+$Successors:
+-
+ $Succ: 797bfdfa-7448-4bdf-8fdb-cbf4d052a548
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: e3724bd6-1c76-4ea9-9d02-4cca96cef012
+ $SequenceNumber: 116
+$Predecessors:
+- 2f7c6a23-d124-4813-8049-38a7134353ed

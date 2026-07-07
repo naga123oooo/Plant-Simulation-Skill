@@ -1,0 +1,38 @@
+InternalClassType: Method
+Coordinate3D: [3,-3,0]
+Name: ExportIconToFile
+Origin: 4c6b27e1-2e33-4149-9353-d46730e37b55
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   :
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2023.02.14
+ --| Programmer :
+ ------------------------------------------------------------
+ param byref arr_internalName:string[], o_folder:object := void
+ 
+ if o_folder = void then o_folder := Basis; arr_internalName := []; end
+ 
+ for var i := 1 to o_folder.numNodes
+ 
+ 	var o_node:object := o_folder.node(i)
+ 
+ 	switch o_node.InternalClassType
+ 	case "Folder"
+ 		self.execute( arr_internalName,o_node)
+ 	else
+ 		if arr_internalName.contains(o_node.InternalClassType)
+ 			continue
+ 		else
+ 			arr_internalName.append(o_node.InternalClassType)
+ 			print executeSilent(to_str("->boolean; return ", o_node, ".saveIconToFile(\\"Default\\", \\"", o_node.InternalClassType, ".png\\"", ")"))
+ 		end
+ 
+ 	end
+ next
+RandomSeed: 1073746792
+UUID: ae7e4005-704e-422a-81ac-31f1bf4d5e62
+$SequenceNumber: 4

@@ -1,0 +1,33 @@
+InternalClassType: Source
+Coordinate3D: [-13.000000193715096,10.600000157952309,0]
+Interval: 6:00
+MUSelection: "Constant"
+Name: Source_Paletts
+Number: 5
+Origin: fbfa098c-71b5-49fa-af3c-7d2bb0995986
+Path: ".MUs.Pallet"
+RandomSeed: 47
+TimeOfGeneration: "Number Adjustable"
+UUID: 2d54df20-df31-49c0-a6fc-4b658138431a
+$SequenceNumber: 23
+$CustomAttributes:
+-
+ Name: init
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746580
+ Value: |+1
+  is
+  do
+  	self.~.number := Quantity;
+  end;
+
+ UsingNewSyntax: false
+$Successors:
+-
+ $Succ: 0bc39b5d-7cb3-4613-96c1-cac9087b8d4e
+ Name: Connector12
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 77a6d5d9-011d-48f4-85fa-e2bec708c78a
+ $SequenceNumber: 24
+InheritEntranceExitLockedOnReset: false

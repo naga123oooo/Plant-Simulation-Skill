@@ -1,0 +1,16 @@
+InternalClassType: AssemblyStation
+Origin: 8d771054-69bd-433c-ac39-6870a13f71bc
+RandomSeed: 124
+ShiftcalendarObject:
+UUID: 1102297c-cb3e-4116-b7cb-dc5e6d5783eb
+$SequenceNumber: 15
+$Successors:
+-
+ $Succ: ef236b70-79f1-462e-964c-09a8d2774e1e
+ Origin: 87ff7294-f184-442f-aabe-6f6e375d79f8
+ UUID: 47d8c6a0-d15d-4d37-a5ea-5a97eee5adb0
+ $SequenceNumber: 16
+$Predecessors:
+- 5f76a6a6-cbdd-4f73-9ef3-a03b8de9ffb6
+- 2556429a-6f5f-458f-929c-260313d31abd
+InheritEntranceExitLockedOnReset: false

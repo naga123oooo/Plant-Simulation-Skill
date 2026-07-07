@@ -1,0 +1,26 @@
+InternalClassType: DataTable
+Origin: f87c2687-4293-4ca9-b0e5-4ad86a7c1211
+UUID: 2070e84a-95fa-4301-9f2f-155685a643c2
+$SequenceNumber: 64
+$CustomAttributes:
+-
+ Name: get
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747212
+-
+ Name: reg
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747211
+-
+ Name: getOrig
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747210
+$Data:
+ ColumnIndex: [string,3,"Path of the Value","Description","Type of the value"]
+ Columns:
+ - [0,string,2,"root.Quantity","root.Drain.statDeleted"]
+ - [1,string,2,"Number of pallets","Throughput"]
+ - [2,string,2,"Input","Output"]

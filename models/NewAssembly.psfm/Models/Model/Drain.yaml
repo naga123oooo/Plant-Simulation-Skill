@@ -1,0 +1,8 @@
+InternalClassType: Drain
+Name: Drain
+Coordinate3D: [1.0,-13.0,0]
+Origin: 83ea6789-70da-420d-88f3-e81570cd4876
+UUID: 1f1e2d28-6159-4599-967c-1d3c17f9bf32
+$SequenceNumber: 4
+$Predecessors:
+- 48c36bfd-576c-4f57-986a-b62133a5527f

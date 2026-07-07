@@ -1,0 +1,25 @@
+InternalClassType: Method
+Coordinate3D: [2.45,-7.45,0]
+Name: ErrorHandler
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ param byref Text: string, MethodName: string, LineNumber: integer ->any
+ 
+ var machTab:object := ~.MachinesTable
+ -- display the last error
+ machTab.writeRow(11,MachineIndex, true, MethodName, LineNumber, Text)
+ machTab.addLogging(to_str("Method ",MethodName,"(line ",LineNumber,"): ",Text), JobId, MachineIndex, true)
+ 
+ -- resetting is necessary (catching the exception)
+ -- if not, the error is given to the calling method, therefore the calling method continues
+ Text := ""
+ 
+ var sema:object := ~.~.rootfolder.Internal.&sema
+ sema.value := false
+ return void
+RandomSeed: 354
+UUID: bceba311-fcd1-4395-8784-72149ead0ec2
+$SequenceNumber: 6
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

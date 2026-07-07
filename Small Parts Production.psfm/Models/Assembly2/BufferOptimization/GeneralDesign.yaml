@@ -1,0 +1,47 @@
+InternalClassType: DataTable
+Origin: f2738fd1-f851-4220-bc6c-6ed74c3efa5b
+UUID: f26f25e0-64a2-4e2f-a756-729585a1fce8
+$SequenceNumber: 10
+$CustomAttributes:
+-
+ Name: closeDesignTab
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747629
+-
+ Name: openDesignTab
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747628
+-
+ Name: generateDesign
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747627
+-
+ Name: prepDesignTab
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073747626
+$Data:
+ Comment: ~
+ ShowComment: true
+ ListFormat:
+  Alignment: "Right"
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Width: 12
+  -
+   Index: 1
+   DataType: integer
+   Width: 17
+ ColumnIndex: [string,2," Input value","Capacity of buffer"]
+ Columns:
+ - [0,string,3," Lower level"," Upper level"," Increment"]
+ - [1,integer,3,2,16,2]

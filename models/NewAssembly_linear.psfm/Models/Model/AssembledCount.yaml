@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: AssembledCount
+Coordinate3D: [24,-2,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: 1982778a-1a8a-4df0-bafb-45dad19f1109
+$SequenceNumber: 18
+$DataType: integer
+Value: 0

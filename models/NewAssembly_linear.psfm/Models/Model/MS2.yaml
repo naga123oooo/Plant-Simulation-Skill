@@ -1,0 +1,27 @@
+InternalClassType: Station
+Name: MS2
+Coordinate3D: [36,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: a18f989c-2189-4cfc-8515-83fa780645a8
+ProcTime: 30
+$SequenceNumber: 5
+$Successors:
+-
+ $Succ: efae5f9e-a6bf-4547-bab8-3002700d8e78
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 63387cc1-5884-4c6a-a804-67cb55544569
+ $SequenceNumber: 104
+$Predecessors:
+- eda9ac5e-f0a6-4bfc-86cf-ba0c057e812a
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Coordinate3D: [15.100000000000001,-11.75,0]
+DataType: boolean
+Name: bol_Automatic
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: 72780427-34d0-49c8-a691-dc52c54e7941
+$SequenceNumber: 4
+Value: true

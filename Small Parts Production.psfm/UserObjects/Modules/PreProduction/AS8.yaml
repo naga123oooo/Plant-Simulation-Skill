@@ -1,0 +1,21 @@
+InternalClassType: Station
+Coordinate3D: [-0.850000012665987,0.70000001043081284,0]
+Label: "AS8"
+Name: AS8
+Origin: 682dd7c7-6d7b-4233-b7d5-86c4aedbccd2
+RandomSeed: 55
+UUID: 28adccd6-7a27-4d72-9a92-00dad4378752
+$SequenceNumber: 5
+$IconAttributes:
+ Matrix: [-1,0,0,-1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: ea7cb5f6-ca50-4443-9df6-752fd148e316
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: a99c9f76-eae6-4797-87b2-e9b388f45f6f
+ $SequenceNumber: 32
+$Predecessors:
+- 37202485-6432-41ad-8585-23d9bf325e98
+InheritEntranceExitLockedOnReset: false

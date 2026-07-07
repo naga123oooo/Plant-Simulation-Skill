@@ -1,0 +1,99 @@
+InternalClassType: Method
+Coordinate3D: [7,-15,0]
+Name: ArrayObjects
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : FrameObj:object, classObj:object, startArr:real[3], distanceArr:real[3], numberArr:real[3]
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.21
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param FrameObj:object, classObj:object, startArr:real[3], distanceArr:real[3], numberArr:integer[3], seqList:list, bol_mention:boolean:=False -> boolean
+ 
+ -- x y z
+ if FrameObj = void then return False; end
+ if FrameObj.internalClassName /= "Network" then return False; end
+ if classObj = void then return False; end
+ if classObj.Class /= void then return False; end
+ if numberArr[1] = 0 and numberArr[2] = 0 and numberArr[3] = 0 then return False; end
+ if seqList.dim /=3 then return False; end
+ seqList.setCursor(1); if not seqList.find("X") then return False; end
+ seqList.setCursor(1); if not seqList.find("Y") then return False; end 
+ seqList.setCursor(1); if not seqList.find("Z") then return False; end 
+ 
+ var tabNum:table[integer, integer]; tabNum.create
+ for var i := 1 to 3
+ 	tabNum.appendRow(i, numberArr[i])
+ next
+ tabNum.sort(2, "Down")
+ 
+ var maxIndex, midIndex, minIndex:integer
+ var maxValue, midValue, minValue:real
+ maxValue := tabNum[2, 1]; maxIndex := tabNum[1, 1]
+ midValue := tabNum[2, 2]; midIndex := tabNum[1, 2]
+ minValue := tabNum[2, 3]; minIndex := tabNum[1, 3]
+ 
+ var maxPos, minPos, midPos:real
+ maxPos := startArr[maxIndex]; midPos := startArr[midIndex]; minPos := startArr[minIndex]
+ 
+ // sequence
+ var tabPos:table[integer, integer, real]; tabPos.create -- index, position value
+ var tabObj:table[length, length, length]; tabObj.create -- x, y, z
+ tabObj.ColumnIndex := True; tabObj.writeRow(1, 0, "X", "Y", "Z")
+ for var i := 1 to numberArr[maxIndex]
+ 	tabPos.deleteContents
+ 	midPos := startArr[midIndex]
+ 	tabPos.appendRow(1, maxIndex, maxPos); tabPos.appendRow(2, midIndex, midPos); tabPos.appendRow(3, minIndex, minPos)
+ 	if midValue = 0
+ 		tabPos.sort(2, "up")
+ 		tabObj.appendRow(tabPos[3,1], -tabPos[3,2], tabPos[3,3])
+ 		tabPos.sort(1, "up")
+ 	else
+ 		for var j := 1 to numberArr[midIndex]
+ 			tabPos[3, 2] := midPos
+ 			minPos := startArr[minIndex]
+ 			if minValue = 0
+ 				tabPos.sort(2, "up")
+ 				tabObj.appendRow(tabPos[3,1], -tabPos[3,2], tabPos[3,3])
+ 				tabPos.sort(1, "up")
+ 			else
+ 				for var k := 1 to numberArr[minIndex]
+ 					tabPos[3, 3] := minPos
+ 					
+ 					tabPos.sort(2, "up")
+ 					tabObj.appendRow(tabPos[3,1], -tabPos[3,2], tabPos[3,3])
+ 					tabPos.sort(1, "up")
+ 					
+ 					minPos += distanceArr[minIndex]
+ 				next
+ 			end
+ 			midPos += distanceArr[midIndex]
+ 		next
+ 	end
+ 	maxPos += distanceArr[maxIndex]
+ next
+ 
+ // sort
+ var methodStr:string := "tabObj.sort("
+ for var i := seqList.dim downto 1 
+ 	methodStr := methodStr + "\\"" + to_str(seqList[i]) + "\\"" + ","
+ next
+ methodStr := methodStr + "\\"" + "Up" + "\\"" + ")"
+ executeSilent(methodStr)
+ 
+ // create objects
+ for var i:= 1 to tabObj.ydim
+ 	var obj:object := ClassObj.derive(FrameObj)
+ 	obj.Coordinate3D := [tabObj[1, i], tabObj[2, i], tabObj[3, i]]
+ next
+ 
+ if bol_mention
+ 	messageBox(to_str("Geneate ", tabObj.ydim, " children of ", classObj, " in ", FrameObj, " successfully"),  1, 4)	
+ end
+RandomSeed: 1073746773
+UUID: bbe4c543-4b3e-4aed-b9c1-93ffe7f56278
+$SequenceNumber: 2

@@ -1,0 +1,21 @@
+InternalClassType: Source
+Coordinate3D: [-13.750000204890966,10.600000157952309,0]
+Number: 5
+Origin: 10f61c53-1269-459d-b4ca-4bfd3801da29
+RandomSeed: 122
+ShiftcalendarObject:
+UUID: 6f0646fa-1c6e-481e-91de-6a677e55442a
+$SequenceNumber: 21
+$CustomAttributes:
+-
+ Name: init
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747143
+$Successors:
+-
+ $Succ: f40d42e6-5edd-45c2-99d5-afbd4308b315
+ Origin: 976d0d3f-9370-44e1-a9a5-8a87d6f62b3e
+ UUID: 29632d2b-bbd9-4594-98c5-74991a67e053
+ $SequenceNumber: 22
+InheritEntranceExitLockedOnReset: false

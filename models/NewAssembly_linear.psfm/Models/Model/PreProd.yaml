@@ -1,0 +1,17 @@
+InternalClassType: ParallelStation
+Name: PreProd
+Coordinate3D: [12,-8,0]
+Origin: 300afeb6-bf59-441a-b6d6-48b7f61cb871
+UUID: 18d2e419-34b2-478f-8da1-fa642668e50c
+ProcTime: 60
+XDim: 2
+YDim: 2
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: 21c1be29-5dd4-48ef-b983-c243d34e976b
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: d1226ba3-9694-41d1-b279-a0ea8d27c386
+ $SequenceNumber: 102
+$Predecessors:
+- 9caa7509-6ee9-4502-ac02-eef10fcfcfcc

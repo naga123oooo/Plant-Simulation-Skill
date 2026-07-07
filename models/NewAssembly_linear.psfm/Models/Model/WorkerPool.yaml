@@ -1,0 +1,10 @@
+InternalClassType: WorkerPool
+Name: WorkerPool
+Coordinate3D: [12,-2,0]
+Origin: a4be7198-989f-4f5f-a7d3-016b4cc14cd7
+UUID: bd62876d-2800-4c04-a57a-95802de8d3d0
+BrokerPath: "Broker"
+WorkersTravelMode: "Beam to workplace"
+$SequenceNumber: 31
+$WorkersToCreate:
+- [7d6f0dd9-bed0-4296-8c2c-ac27288a38ac,2,~,-1,-1,"",[]]

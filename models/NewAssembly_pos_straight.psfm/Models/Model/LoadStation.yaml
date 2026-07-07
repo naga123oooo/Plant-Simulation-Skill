@@ -1,0 +1,16 @@
+InternalClassType: Station
+Name: LoadStation
+Coordinate3D: [9.0,-1.0,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 91fee82b-1858-4cba-925b-36768a9de541
+ProcTime: 5
+EntranceCtrl: ".Models.Model.LoadCtrl"
+$SequenceNumber: 2
+$Successors:
+-
+ $Succ: 17131ee8-c237-40b0-98ad-180bf228a916
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: b3aefcf8-d8e9-4521-a5b1-13906b460ceb
+ $SequenceNumber: 102
+$Predecessors:
+- 476b67ad-9528-4edf-94e5-4af749459320

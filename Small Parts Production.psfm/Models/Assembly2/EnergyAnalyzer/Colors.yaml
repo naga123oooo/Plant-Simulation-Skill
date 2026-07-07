@@ -1,0 +1,21 @@
+InternalClassType: DataTable
+Origin: 3d776c56-ffbd-4e8a-9976-6284029e687e
+UUID: ab89b6bd-7bc6-4113-a61b-6915e72a9e3a
+$SequenceNumber: 16
+$CustomAttributes:
+-
+ Name: openColors
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747437
+-
+ Name: setDefaultColors
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747436
+-
+ Name: OnPlausibility
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747435
+$Data:

@@ -1,0 +1,29 @@
+InternalClassType: Conveyor
+AutomaticStop: false
+ExitLocked: false
+Origin: a1a89386-eb5d-465b-b6b1-5837e9529caf
+RandomSeed: 158
+TransferLengthToObject: false
+UUID: 65767da9-75b8-4cfe-9be3-89b7922d8742
+Width: 1
+$SequenceNumber: 13
+$CustomAttributes:
+-
+ Name: waitingCarrier
+ ID: 1
+ $DataType: object
+ Value: ""
+-
+ Name: pickUpCarrier
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747399
+$Successors:
+-
+ $Succ: f75ab244-6a68-46c6-a80c-b0ef8ed52d37
+ Origin: 98334147-a0be-4042-9cad-1a9067c5f6e2
+ UUID: 123f3242-eb3a-4f6e-a43c-d4a11730cfdf
+ $SequenceNumber: 45
+$Predecessors:
+- f0f63fb8-86f5-4dba-bb54-39dd3dc2b8b0
+InheritEntranceExitLockedOnReset: false

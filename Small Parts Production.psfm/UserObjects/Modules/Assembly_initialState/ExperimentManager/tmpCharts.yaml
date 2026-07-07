@@ -1,0 +1,12 @@
+InternalClassType: DataTable
+Origin: 8bcc10d1-3423-49bd-94ed-2551d6fd0051
+UUID: 12d45d24-96be-483d-8f20-ea5490f81c7c
+$SequenceNumber: 82
+$CustomAttributes:
+-
+ Name: removeTmpCharts
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746772
+$Data:
+ Columns:

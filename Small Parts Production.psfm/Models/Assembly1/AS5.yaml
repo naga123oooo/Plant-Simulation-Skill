@@ -1,0 +1,28 @@
+InternalClassType: Station
+Coordinate3D: [1,-8,0]
+Origin: c6640247-551b-4091-a2ad-b1ae2d9124e6
+RandomSeed: 142
+ShiftcalendarObject:
+UUID: a880f1bd-e5d9-4a64-8532-c5d2b4fec981
+$SequenceNumber: 46
+$CustomAttributes:
+-
+ Name: waitingCarrier
+ ID: 1
+ $DataType: object
+ Value: ""
+-
+ Name: pickUpCarrier
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747325
+$Successors:
+-
+ $Succ: 00ad353f-578b-4662-94d2-2e4a855b80e0
+ Origin: 189f3ba2-b6b1-4c8d-9412-46346c128b76
+ UUID: 3118ee27-3c17-463b-8ec6-8f9f83ffcc49
+ $SequenceNumber: 56
+$Predecessors:
+- 53ca0719-e6ae-4de1-9c28-6daa2993b9d4
+- 1357792e-6657-4c37-8d1a-1db8ca5f2a41
+InheritEntranceExitLockedOnReset: false

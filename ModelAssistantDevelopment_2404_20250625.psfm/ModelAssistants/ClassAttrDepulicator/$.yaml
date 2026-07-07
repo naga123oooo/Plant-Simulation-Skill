@@ -1,0 +1,408 @@
+InternalClassType: Frame
+AxesOrigin: [0,0]
+BackgroundColor: 16777215
+ChangePathCtrl:
+CloseCtrl:
+ConnectCtrl:
+ConstructorCtrl:
+Coordinate3D: [-6,6,0]
+CreateIn3D: true
+DestructorCtrl:
+DragDropCtrl:
+FailCtrl:
+InitCtrl:
+Label: ""
+MoveInFrameCtrl:
+MoveToFolderCtrl:
+Name: ClassAttrDepulicator
+OpenCtrl: "self.OnOpen"
+PauseCtrl:
+PermitDeleteCtrl:
+RelabelCtrl:
+RenameCtrl:
+ReplacementMode: "merge"
+RepresentationMode: "Icon"
+RotateAroundRefPoint: true
+RotateMUs: true
+ScalingFactor: 0.05
+SelectCtrl:
+ShiftcalendarObject:
+ShowDisplayPanels: true
+ShowObjectLabels: false
+ShowObjectNames: true
+StatusWithIcons: false
+UnplannedCtrl:
+UUID: fad8d20e-92ed-4640-8a7e-ef5dfb338846
+ZoomFactor: 1
+$SequenceNumber: 8
+$IconAttributes:
+ CurrIconNo: 1
+ Matrix: [1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true
+$IconArray:
+-
+ Name: "Default"
+ Transparent: true
+ Size: [40,40]
+ Pixels:
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OzsgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+AQEBzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCAQEB/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+AQEBzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCAQEB/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+AQEBzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCAQEB/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/v7+/v7+/v7+AQEBiIiI7Ozs7Ozs7Ozs7Ozs7OzsgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIAQEBAQEBAQEBAQEBAQEBAQEBgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBiIiIAPAAAPAAAPAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIAPAAAPAAAPAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OzsAQEB7Ozs7Ozs/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB7OzsAA//AA//AA//AA//7Ozs7Ozs7Ozs7Ozs7Ozs/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+AA//AA//AA//AA//AQEBAQEBAQEBAQEBAQEB/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+AA//AA//AA//AA///v7+/v7+/v7+/v7+/v7+/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiI7Ozs7Ozs7Ozs7Ozs7OzsgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIAQEBAQEBAQEBAQEBAQEBAQEBgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBiIiI7Ozs7Ozs/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI7Ozs7Ozs/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB7Ozs7Ozs/wAA/wAA/wAA/wAA7Ozs7Ozs7Ozs7Ozs7Ozs/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB7Ozs7Ozs/wAA/wAA/wAA/v7+/v7+/v7+/v7+/v7+/v7+/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAA7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ NumAniEvents: 1
+-
+ Name: "Operational"
+ Transparent: true
+ Size: [41,41]
+ Pixels:
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OzsgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozsvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+7OzsAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+vr6+7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+7OzsAQEB/v7+/v7+/v7+AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/v7+/v7+/v7+AQEBiIiIvr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+7OzsAQEB/v7+/v7+/v7+AQEBzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCAQEB/v7+/v7+/v7+AQEBiIiIvr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+7OzsAQEB/v7+/v7+/v7+AQEBzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCAQEB/v7+/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+7OzsAQEB/v7+/v7+/v7+AQEBzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCzpKCAQEB/v7+/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+7OzsAQEB/v7+/v7+/v7+AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/v7+/v7+/v7+AQEBiIiI7Ozs7Ozs7Ozs7Ozs7Ozsvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIAQEBAQEBAQEBAQEBAQEBAQEBvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBiIiIAPAAAPAAAPAA/v7+/v7+AQEBiIiIvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIAPAAAPAAAPAA/v7+/v7+AQEBiIiIvr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+7OzsAQEB7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OzsAQEB7Ozs7Ozs/v7+/v7+/v7+AQEBiIiIvr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+7OzsAQEB7OzsAA//AA//AA//AA//7Ozs7Ozs7Ozs7Ozs7Ozs/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+7OzsAQEB/v7+AA//AA//AA//AA//AQEBAQEBAQEBAQEBAQEB/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+7OzsAQEB/v7+AA//AA//AA//AA///v7+/v7+/v7+/v7+/v7+/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiI7Ozs7Ozs7Ozs7Ozs7Ozsvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIAQEBAQEBAQEBAQEBAQEBAQEBvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBiIiI7Ozs7Ozs/v7+/v7+/v7+AQEBiIiIvr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI7Ozs7Ozs/v7+/v7+/v7+AQEBiIiIvr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+7OzsAQEB7Ozs7Ozs/wAA/wAA/wAA/wAA7Ozs7Ozs7Ozs7Ozs7Ozs/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIvr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+7OzsAQEB7Ozs7Ozs/wAA/wAA/wAA/v7+/v7+/v7+/v7+/v7+/v7+/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+7OzsAQEB/v7+/v7+/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+7OzsAQEB/v7+/v7+/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+7OzsAQEB/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+AQEBiIiIvr6+vr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBiIiIvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7Ozsvr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+vr6+QEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAA7OzsQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ NumAniEvents: 1
+-
+ Name: "Open Class Assistant/Open Class Assistant_32"
+ RefPoint: [0,0]
+ Transparent: true
+ Size: [32,32]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "Open Class Assistant \\nOpen Class Assistant_32"
+ RefPoint: [0,0]
+ Transparent: true
+ Size: [32,32]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "Open Class Assistant _32"
+ RefPoint: [0,0]
+ Transparent: true
+ Size: [32,32]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "Open Class Assistant\\Show the statistics report.\\nGenerates the statistics report of the selected object and shows it._"
+ RefPoint: [0,0]
+ Transparent: true
+ Size: [32,32]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "Open Class Assistant \\Show the statistics report.\\nGenerates the statistics report of the selected object and shows it."
+ RefPoint: [0,0]
+ Transparent: true
+ Size: [32,32]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////8trZ8trZ7cnG7cnG////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////+ero+ero13Zw13Zw2oF72oF7wy4kwy4k////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO4JKM4JKM7srI7srIzlxVzlxV////////////////////////////////////////////////////////////////////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO56un56un/Pv7/Pv7//j3//j37Pz/7Pz/4fj/4fj/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4/j/4vj/4vj/4vj/4vj/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qai5qai////////////////Stb/Stb/AMH/AMH/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AMP/AML/AML/AMb/AMb/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO5qmk5qmk////////////////7f//7f//4f//4f//4///4///4///4///4///4///4///4///4f//4f//3Pf/3Pf/////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////8tHO8tHO346J346J////////z1JKz1JKyTAlyTAlzDUpzDUpzDUpzDUpzDUpzDUpzDUpzDUpyy8jyy8j2WJY2WJY////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////+eno+eno1Wpj1Wpj9d7d9d7d0VtT0VtTxjUrxjUryDowyDowyDowyDowyDowyDowyDowyDowxjQqxjQq1GVd1GVd////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////7cC97cC9+bix+bix/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7uz/7mw/7mw/8vD/8vD////////////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////den/den/K9j/K9j/NNr/NNr/NNr/NNr/NNr/NNr/NNr/NNr/MNf/MNf/OdL/OdL/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////Ttf/Ttf/AML/AML/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/AMT/Bcf/Bcf/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////k+b/k+b/W9r/W9r/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/Ydv/X9v/X9v/Z93/Z93/////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "ClassAttrDepulicator"
+ RefPoint: [15,15]
+ Size: [32,32]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - /////////////////////////////////////////////////////////////////////////////////////////////////f///f///f///f///f//////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////ONH/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////8fz/0/X/0/X/0/X/0/X/0/X/N9H/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////0vX/GMr/GMr/GMr/GMr/GMr/GMr/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////0vX/GMr/o+r/y/P/y/P/y/P/Kc7/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////0vX/GMr/yfP/////////////ONH/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////0vX/GMr/yfP/////////////////8fz/8fz/8fz/8fz/8fz/////////
+ - ////////+ejn56ij56ij56ij56ij56ij56ij56ij89fV////////////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/8tHP////////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/zlBI8tLQ////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/2nly5qai5qai5qai5qai5qai5qaizEg/2HRt////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/342H+u3s+u3s+u3s+u3s+u3s+u3szEg/2HRt////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/2HRt////////////////////0vX/GMr/yfP/////////////b97/Xdr/Xdr/Xdr/Xdr/8fz/////////
+ - ////////9dvZzEg/3IF77Lq27Lq27Lq27Lq27Lq27Lq2zEg/2HRt////////////////////0vX/GMr/yfP/////////////ONH/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////9dvZzEg/3oqE+OXk+OXk+OXk+OXk+OXk+OXkzEg/2HRt////6Pr/NND/NND/NND/NND/GMr/Js3/NND/NND/NND/Js3/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/2HRt////8fz/feH/feH/feH/YNv/GMr/b97/feH/feH/feH/G8v/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////9dvZzEg/3oiC8czK8czK8czK8czK8czK8czKzEg/2HRt////////////////////0vX/GMr/yfP/////////////ONH/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////9dvZzEg/3IF789PQ89PQ89PQ89PQ89PQ89PQzEg/2HRt////////////////////0vX/GMr/yfP/////////////rez/nun/nun/nun/nun/8fz/////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/2HRt////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/2HRt////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/2HRt////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////9dvZzEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/zEg/2HRt////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////////+Ofl+Ofl+Ofl+Ofl+Ofl+Ofl+Ofl+Ofl+Ofl+Ofl////////////////////0vX/GMr/yfP/////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////0vX/GMr/yfP/////////////qOv/pur/pur/pur/pur/////////////
+ - ////////////////////////////////////////////////////////////////////////0vX/GMr/yfP/////////////ONH/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////0vX/GMr/Y9v/e+H/e+H/e+H/Js3/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////4Pj/Lc//Lc//Lc//Lc//Lc//GMr/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////ONH/GMr/GMr/GMr/GMr/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////dN//V9j/V9j/V9j/V9j/4vj/////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "ClassLibrary"
+ RefPoint: [7,7]
+ Transparent: true
+ Size: [16,16]
+ Pixels:
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA/f///f//gIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA4vj/4vj/4vj/Js3/GMr/feH/gIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAb97/b97/b97/GMr/GMr/feH/gIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAb97/5vn/gIAAi+T/geL/rOz/gIAA
+ - gIAA56ij2npz2npz2npz7Lq3gIAAgIAAgIAAb97/5vn/gIAAgIAAgIAAgIAAgIAA
+ - gIAA342H1m1m2nly2nly0l9X8tHPgIAAgIAAb97/5vn/gIAAgIAAgIAAgIAAgIAA
+ - gIAA342H2nt05J2Y5J2Y2XZv7Lq3gIAAgIAAb97/5vn/gIAAqOv/qOv/1PX/gIAA
+ - gIAA342H6Kyo8c7M8c7M3oqE7Lq3xfL/muj/Utf/geL/muj/Js3/GMr/feH/gIAA
+ - gIAA342H23x23oiC3oiC1GVe7Lq32vb/vfD/Utf/r+3/vfD/Js3/GMr/feH/gIAA
+ - gIAA342H2XZv342H342H1mpj7Lq3gIAAgIAAb97/5vn/gIAA1PX/1PX/1PX/gIAA
+ - gIAA342HzEg/zEg/zEg/zEg/7Lq3gIAAgIAAb97/5vn/gIAAgIAAgIAAgIAAgIAA
+ - gIAA78TB4peR4peR4peR4peR8tHPgIAAgIAAb97/5vn/gIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAb97/5vn/gIAAb97/YNv/qOv/gIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAfeH/R9X/Utf/GMr/GMr/feH/gIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAASdX/OtL/i+T/gIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ NumAniEvents: 1
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 926900623
+ DataType: method
+ RandomSeed: 1073746954
+ Value: |+1
+  -- param from3D, inLockedFolder: boolean
+  
+  -- @,?: the object to open
+  
+  self.~.DialogClassAttrDepulicator.Open
+$RepresentationArea: [0,0,0,0]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

@@ -1,0 +1,15 @@
+InternalClassType: Station
+Name: MS1
+Coordinate3D: [10,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 8b765712-c2da-4472-9d11-c4dbeef275f8
+ProcTime: 12
+$SequenceNumber: 4
+$Successors:
+-
+ $Succ: a39e6400-9e59-49d3-a7c0-50277d80a98f
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: a7d9e208-8420-4df6-b375-08aeaa84cd4d
+ $SequenceNumber: 103
+$Predecessors:
+- 4dc3c253-06ee-4548-86e8-f92f2b7b9f47

@@ -1,0 +1,27 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [20,6,0]
+Length: 9.1915926535897938
+Name: F4
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 107
+ResStatOn: true
+UUID: 21f332a0-1586-4821-8e61-5debb4f4eef5
+Width: 1
+$SequenceNumber: 8
+$Successors:
+-
+ $Succ: 81fb09f9-c490-4976-a223-f4ff4ac1427e
+ Name: Connector27
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 3aa0ccd9-d6f3-437a-b823-14ce30a4a904
+ $SequenceNumber: 68
+$Predecessors:
+- efb46b59-1988-433f-ad8a-445c34219cb9
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,2.0500000000000003,0]
+- [0,90,2,0]
+- [0,4,0]

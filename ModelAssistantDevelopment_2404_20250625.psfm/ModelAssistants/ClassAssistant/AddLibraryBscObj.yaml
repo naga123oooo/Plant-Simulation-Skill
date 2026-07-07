@@ -1,0 +1,33 @@
+InternalClassType: Method
+Coordinate3D: [12,-21,0]
+Name: AddLibraryBscObj
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : 
+ ------------------------------------------------------------
+ param BscFolder:object
+ 
+ var BscArr:string[]; BscArr.copyFromTableColumn(current.TabCandidate, 0)
+ 
+ //
+ for var i := 1 to current.TabLibraryBscObj.ydim
+ 	if BscArr.contains(current.TabLibraryBscObj[1, i])
+ 		var indx:string := current.TabLibraryBscObj[1, i]
+ 		-- get the new folder 
+ 		var folderObj:object := BscFolder.extendPath(current.TabCandidate[2, indx])
+ 		if folderObj = void then folderObj := BscFolder.createFolder; folderObj.Name := current.TabCandidate[2, indx]; end
+ 		-- create the object
+ 		var OriObj:object := str_to_Obj(current.TabCandidate[1, indx]).extendPath(indx)
+ 		if OriObj /= void then OriObj.duplicate(folderObj); end
+ 	end
+ next
+RandomSeed: 1073746736
+UUID: efd09d1e-14fb-4da4-a025-420cd30a677c
+$SequenceNumber: 8

@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: cvR
+Coordinate3D: [48,-24,0]
+Width: 1
+Length: 18
+Speed: 1
+ObjectAngle: 90
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 3517aa11-3516-4b93-ae29-c8b4e37f6a2b
+$SequenceNumber: 12
+$Successors:
+-
+ $Succ: 91052c89-b9a4-4ad3-a773-8fc183744f32
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: e3559386-b656-407b-bf33-ddf98ebd998c
+ $SequenceNumber: 112
+$Predecessors:
+- be52f567-5011-4f19-9d20-5de97b426c64

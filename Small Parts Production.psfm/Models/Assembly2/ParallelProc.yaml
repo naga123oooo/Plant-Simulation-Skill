@@ -1,0 +1,10 @@
+InternalClassType: ParallelStation
+Origin: ff2bedd9-be6f-446f-bdc5-210ef95cdcf4
+RandomSeed: 135
+SetupAfterNPartsMode: "Before Next Part"
+SetupAfterNumParts: 0
+UUID: dad1e44a-dc3a-4e00-a14d-846860e081c0
+$SequenceNumber: 64
+$Predecessors:
+- a745cbde-2f82-4506-a7e6-8b949d771510
+InheritEntranceExitLockedOnReset: false

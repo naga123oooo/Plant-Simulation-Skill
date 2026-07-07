@@ -1,0 +1,14 @@
+InternalClassType: Method
+Coordinate3D: [7.75,-39.55,0]
+Name: ShowResults
+Origin: fed7ab31-047a-4a54-af6f-c7c0051dc6eb
+Program: |+1
+ -- called by: context menu
+ Dialog.NumberRepresentation(Results)
+ Results.openDialog
+RandomSeed: 240
+UUID: fd9d72d8-0ac4-49f3-b25b-c3d3e1ab95f9
+$SequenceNumber: 49
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

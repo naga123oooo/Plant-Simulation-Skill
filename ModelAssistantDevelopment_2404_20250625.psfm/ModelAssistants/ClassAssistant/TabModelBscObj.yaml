@@ -1,0 +1,22 @@
+InternalClassType: DataTable
+Coordinate3D: [17,-25,0]
+Name: TabModelBscObj
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 02517beb-79bf-4714-9a83-f0adaffd5e82
+$SequenceNumber: 11
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ Columns:
+ - [1,string,11,"Connector","EventController","Frame","Source","Drain","Method","Variable","DataTable","Chart","Part","Container"]

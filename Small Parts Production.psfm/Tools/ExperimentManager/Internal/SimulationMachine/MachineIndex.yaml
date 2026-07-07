@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Comment: "Row in the MachinesTable"
+Coordinate3D: [11.850000000000001,-0.8,0]
+Font: 2
+Name: MachineIndex
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+UUID: ccaaea22-69a3-4ccb-ac1b-62c282c3cbcd
+$SequenceNumber: 1

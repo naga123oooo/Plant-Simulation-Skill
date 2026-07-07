@@ -1,0 +1,17 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: ModelAssistants
+PermitDeleteCtrl:
+RenameCtrl:
+RootFolder: true
+UUID: a1db96bf-377f-419e-a541-faa5e7ff28c7
+$SequenceNumber: 13
+LibInfo:
+ Name: "ModelAssistants"
+ Version: "1.1.1"
+ Description: "RC-CN DI DE CE&DS Zhu Yi"
+ Requires3D: false
+ ProhibitAccess: false

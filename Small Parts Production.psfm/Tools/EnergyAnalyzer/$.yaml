@@ -1,0 +1,30 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [1,-4,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: EnergyAnalyzer
+PermitDeleteCtrl:
+RenameCtrl:
+RootFolder: true
+UUID: b646e2b4-2f05-4e49-8e25-de3f7356afae
+$SequenceNumber: 2
+Password:
+LibInfo:
+ Name: "Energy Analyzer"
+ Version: "16.0.1"
+ Description: |+1
+  Evaluates energy usages.\r
+  $German$EnergieAnalyse\r
+  Wertet Energieverbräuche aus.\r
+  $Japanese$Energy Analyzer\r
+  エネルギ使用を評価します。\r
+  $Chinese$能耗分析仪\r
+  估算能量使用率。\r
+  $Russian$Анализ энергоэффективности\r
+  Оценивает использование энергии.\r
+  $Hungarian$Energia analízis\r
+  Energia felhasználás kiértékelése.
+ AlternativePaths: "$German$.Tools.Energieanalyse"
+ Requires3D: false
+ ProhibitAccess: true

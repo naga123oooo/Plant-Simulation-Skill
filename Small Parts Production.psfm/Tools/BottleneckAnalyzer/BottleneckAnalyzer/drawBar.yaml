@@ -1,0 +1,27 @@
+InternalClassType: Method
+Coordinate3D: [14.7,-5.5,0]
+Name: drawBar
+Origin: 6739bd2e-b152-44db-b67d-c0cd3aa5424f
+Program: |+1
+ param obj : object, typeStr:string, factor : real
+ 
+ var ZeropointX,ZeropointY,IconLen,IconHeight:integer
+ 
+ obj.getBoundingBox(ZeropointX,ZeropointY,IconLen,IconHeight)
+ ZeropointX := ZeropointX + IconLen/2 - 20
+ ZeropointY := ZeropointY - 10
+ 		
+ if ZeropointY - 40 < 10 
+ 	ZeropointY := ZeropointY + 70 + IconHeight
+ end
+  var color:integer := colors[1,typeStr]
+ var y_Null:integer := ZeropointY - 1
+  var x_Null:integer := ZeropointX + colors[6,typeStr]
+  
+ -- reduce the width of the bars from 6 to 4, 3
+ obj.~.drawRectangle(layer_of_chart - 1,x_Null,y_Null,3,-round(40*factor),color,-1)
+RandomSeed: 61
+UUID: 983d06e7-821a-4c0a-bec4-54099e249d6b
+$SequenceNumber: 17
+$IconAttributes:
+ CurrIconNo: 0

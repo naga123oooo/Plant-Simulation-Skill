@@ -1,0 +1,22 @@
+InternalClassType: Station
+Coordinate3D: [7.1500001065433025,8.7000001296401024,0]
+Label: "AS6"
+Name: AS6
+Origin: 682dd7c7-6d7b-4233-b7d5-86c4aedbccd2
+RandomSeed: 58
+UUID: 1f05dc8c-a342-43ae-8ed3-a409b610bc43
+$SequenceNumber: 2
+$IconAttributes:
+ Matrix: [0,-1,1,0]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: 82a7d711-ca40-44cd-b133-fe1d9997117f
+ Name: Connector7
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 8bf4b378-dc31-4547-b19c-36bea9c62be3
+ $SequenceNumber: 13
+$Predecessors:
+- 019207d0-a8bf-420d-9d5d-77fe3e82d905
+InheritEntranceExitLockedOnReset: false

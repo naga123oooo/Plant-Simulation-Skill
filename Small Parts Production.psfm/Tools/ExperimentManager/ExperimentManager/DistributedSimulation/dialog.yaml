@@ -1,0 +1,19 @@
+InternalClassType: Dialog
+Origin: 1b017684-443b-408f-ade9-d84d3c2ae3e9
+UUID: 82d2fb98-cc16-4a7d-af1d-6d5858c48f19
+$SequenceNumber: 6
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 263
+$Elements:
+-
+ Type: EditText
+ Name: "CompName_inp"
+ Caption: "localhost"
+-
+ Type: EditText
+ Name: "numParallelProc_Inp"
+ Caption: "8"

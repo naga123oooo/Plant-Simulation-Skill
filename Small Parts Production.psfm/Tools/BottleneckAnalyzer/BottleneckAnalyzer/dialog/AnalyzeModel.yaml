@@ -1,0 +1,15 @@
+InternalClassType: Method
+Coordinate3D: [-1,10,0]
+Name: AnalyzeModel
+Origin: 6739bd2e-b152-44db-b67d-c0cd3aa5424f
+Program: |+1
+ -- called by the context menu 'Show Analysis'
+ dialog.callback("analyze")
+ --~.markBottleneckObject
+RandomSeed: 68
+UUID: d496634f-b47f-4e78-b94f-bce3260b92a3
+$SequenceNumber: 8
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true

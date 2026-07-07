@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: F4
+Coordinate3D: [29.0,-3.3,0]
+Width: 1
+Length: 9.19
+Speed: 1
+ObjectAngle: 300
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 5cf645c8-af88-41c7-bf48-e7d61020f649
+$SequenceNumber: 7
+$Successors:
+-
+ $Succ: 5ef320ef-8693-4c16-8615-aebdc445ceb8
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: f97ce6e8-a163-4a93-a38e-37ca2888a818
+ $SequenceNumber: 107
+$Predecessors:
+- 9846bafe-e67f-4cb6-923b-3d5a1c2524e5

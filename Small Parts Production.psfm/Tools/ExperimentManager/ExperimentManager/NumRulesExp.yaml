@@ -1,0 +1,11 @@
+InternalClassType: Variable
+Comment: "Attention: only used when using rules!!!"
+Coordinate3D: [44.75,-39.85,0]
+DataType: integer
+Font: 2
+Name: NumRulesExp
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+ShowDataType: false
+UUID: 43bacc2c-404d-44b1-b9a5-761a63027f2b
+$SequenceNumber: 19
+Value: 1

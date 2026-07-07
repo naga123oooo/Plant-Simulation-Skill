@@ -1,0 +1,36 @@
+InternalClassType: Method
+Coordinate3D: [4,11,0]
+Name: NumberRepresentation
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- called by: open the tablefiles
+ -- Experiemntmanager: ExpTable, Results, DetailedResults
+ -- GAWizard: Fitness, IntermediateResults, bestIndividuals, StatisticalEvaluation, ProblemDefinition 
+ param Tab:any
+ 
+ var decSep:string := ~.decimalSeparator
+ 
+ switch decSep
+ case ".", "," 	
+ else -- non reasonable value
+ 	decSep := "."
+ 	~.decimalSeparator := decSep
+ end
+ 
+ Tab.decimalSeparator := decSep
+ 
+ for var j := 1 to Tab.xDim 
+ 	if Tab.getDataType(j) = "table" 
+ 		for var k := 1 to Tab.yDim 
+ 			if Tab[j,k] /= void 
+ 				NumberRepresentation(Tab[j,k])
+ 			end
+ 		next
+ 	end -- if column of type 'table'
+ next
+RandomSeed: 307
+UUID: 71fc5d95-b87f-4467-bc5e-f5b53b0eecc7
+$SequenceNumber: 18
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

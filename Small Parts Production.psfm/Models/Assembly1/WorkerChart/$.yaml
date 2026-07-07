@@ -1,0 +1,31 @@
+InternalClassType: Frame
+LockStructure: true
+Origin: 6abdcfc8-7b9d-44c1-a24d-68ce0bd37cc8
+UUID: 677c5920-3318-47e2-8616-1370e202b93a
+ZoomFactor: 1
+$SequenceNumber: 106
+$CustomAttributes:
+-
+ Name: renameWizard
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747055
+-
+ Name: viewChart
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747054
+$GraphicObjects:
+- [R,0,0x0,0,-280,-280,340,140,0,0]
+- [T,0,0x0,0,-260,-260,"Methods -- Controls",12]
+- [R,0,0x0,0,-280,-120,340,200,0,0]
+- [T,0,0x0,0,-260,-100,"Elements of the WorkerChart",12]
+- [R,0,0x0,0,80,-280,220,180,0,0]
+- [T,0,0x0,0,100,-260,"Configure the chart object",12]
+- [R,0,0x0,0,80,-80,220,160,0,0]
+- [T,0,0x0,0,100,-60,"Global Variables",12]
+- [R,0,0x0,0,320,-280,160,140,0,0]
+- [T,0,0x0,0,340,-260,"Data to display",12]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

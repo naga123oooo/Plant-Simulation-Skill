@@ -1,0 +1,108 @@
+InternalClassType: Dialog
+Coordinate3D: [4,-4,0]
+Label: "AutoSaver"
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: true
+UUID: 75b083f2-aa1d-4a56-a2fc-9cdc43ffd1ef
+$SequenceNumber: 3
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746750
+ Value: |+1
+  param action: string
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	self.~.setCaption("AutoSavePeriod", to_str(round(current.SavePeriod/60)))
+  	self.~.setCheckBox("OnAutoSave", current.IsContiuned)
+  	self.~.setCheckBox("IsStopMethodExecution", current.StopMethodExecution)
+  	self.~.setCheckBox("IsUseNewName", current.UseNewName)
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  	var EditInt:integer := str_to_num(self.~.getValue("AutoSavePeriod"))
+  	if EditInt > 0 then
+  		current.SavePeriod := EditInt*60
+  	else
+  		self.~.setCaption("AutoSavePeriod", to_str(round(current.SavePeriod/60)))
+  	end
+  	current.AutoSaveModel
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  case "OnAutoSave"
+  	current.IsContiuned := True
+  case "OffAutoSave"
+  	current.IsContiuned := False
+  case "IsStopMethodExecution"
+  	current.StopMethodExecution := self.~.getCheckBox("IsStopMethodExecution")
+  case "IsUseNewName"
+  	current.UseNewName := self.~.getCheckBox("IsUseNewName")
+  case "OpenLocation"
+  	if current.Class = void
+  		current.OpenDialog(False)
+  	else
+  		current.Dialog.Open
+  	end
+  end
+$Elements:
+-
+ Type: StaticText
+ Name: "AutoSave_txt"
+ Caption: "Switch of AutoSave"
+-
+ Type: RadioButton
+ Name: "OnAutoSave"
+ Caption: "On"
+ Rect: [20,0,0,0]
+ CallbackArgument: "OnAutoSave"
+ GroupID: 0
+-
+ Type: RadioButton
+ Name: "OffAutoSave"
+ Caption: "Off"
+ Rect: [30,0,0,0]
+ CallbackArgument: "OffAutoSave"
+ GroupID: 0
+ IsSelected: true
+-
+ Type: StaticText
+ Name: "AutoSavePeriod_txt"
+ Caption: "Period of AutoSave"
+ Rect: [0,1,0,0]
+-
+ Type: EditText
+ Name: "AutoSavePeriod"
+ Caption: "10"
+ Rect: [20,1,11,0]
+ DataType: 4
+ Password: false
+-
+ Type: StaticText
+ Name: "unit"
+ Caption: "min"
+ Rect: [32,1,0,0]
+-
+ Type: CheckBox
+ Name: "IsStopMethodExecution"
+ Caption: "StopMethodExecution"
+ Rect: [0,2,0,0]
+ CallbackArgument: "IsStopMethodExecution"
+-
+ Type: CheckBox
+ Name: "IsUseNewName"
+ Caption: "SaveAs"
+ Rect: [27,2,0,0]
+ CallbackArgument: "IsUseNewName"
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,3,0,0]
+ Enable: false

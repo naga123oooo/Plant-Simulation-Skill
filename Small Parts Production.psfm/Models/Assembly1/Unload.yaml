@@ -1,0 +1,20 @@
+InternalClassType: DismantleStation
+Origin: aacd5096-864f-44ca-8194-e630d4716471
+RandomSeed: 120
+ResourceType: "Transport"
+UUID: 9a90f0f5-d2d2-4956-b4ed-73ac9a1d7d04
+$SequenceNumber: 71
+$Successors:
+-
+ $Succ: 3ef59a4d-4b57-43a5-9527-44db138777f1
+ Origin: c7193ae1-f7fc-49f2-8ac1-d1baa57613ad
+ UUID: 8f873515-1718-4e09-8037-2a4151e6d028
+ $SequenceNumber: 75
+-
+ $Succ: c906afcb-2600-41ac-ab31-72e2e68c6a3d
+ Origin: c924354c-549a-46f4-a1be-232f64893f7b
+ UUID: e66046c2-e708-47bf-8aa2-09e90543326e
+ $SequenceNumber: 78
+$Predecessors:
+- 0b74583c-3b34-41cf-83e2-ffdc5f5578bc
+InheritEntranceExitLockedOnReset: false

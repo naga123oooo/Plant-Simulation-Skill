@@ -1,0 +1,60 @@
+InternalClassType: DataTable
+Origin: 19c5a730-b668-4ecf-8e4c-4e6886709146
+UUID: 488c5bff-573f-4da4-b8f7-625882f7f7e6
+$SequenceNumber: 76
+$CustomAttributes:
+-
+ Name: reg
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747198
+$Data:
+ Comment: "To open a subtable, select the cell and press F2."
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  EditorReadOnly: true
+  MaxXDim: 2
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Alignment: "Center"
+   Hidden: false
+   Width: 8
+  -
+   Index: 1
+   Color: 0xffffff
+   ReadOnly: false
+   Alignment: "Right"
+   DataType: integer
+   Width: 16
+  -
+   Index: 2
+   Color: 0xffffff
+   ReadOnly: false
+   Alignment: "Right"
+   DataType: real
+   Width: 10
+  RowFormat:
+  -
+   Index: 0
+   Alignment: "Center"
+  CellFormat:
+  -
+   Index: 1
+   Rows:
+   -
+    Index: 0
+    Color: 0xffffff
+  -
+   Index: 2
+   Rows:
+   -
+    Index: 0
+    Color: 0xffffff
+ ColumnIndex: [string,3,"Experiment","Number of pallets","Throughput"]
+ Columns:
+ - [0,string,8,"Exp 1","Exp 2","Exp 3","Requirement","Exp 5","Exp 6","Exp 7","Exp 8"]

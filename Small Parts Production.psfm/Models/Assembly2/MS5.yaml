@@ -1,0 +1,26 @@
+InternalClassType: Station
+Origin: 011bc88a-bc3c-4ec8-8c63-c7c23fe7f347
+RandomSeed: 146
+ShiftcalendarObject: "ShiftCalendar"
+TransitionTimeOffToStandby: 1:00
+TransitionTimeOperationalToStandby: 5
+TransitionTimeStandbyToOff: 20
+TransitionTimeStandbyToOperational: 10
+UUID: 87ce6137-ab86-4c05-ab53-4006f31ee86e
+$SequenceNumber: 36
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747918
+$Successors:
+-
+ $Succ: 1c9b0b50-677e-44c3-b78b-2ce3af38f3cc
+ Origin: 405286f9-c373-40bb-bbb3-e41157991728
+ UUID: da021808-a958-4674-8f22-31e96033ffe8
+ $SequenceNumber: 63
+$Predecessors:
+- bd1b02a9-0c2d-4dee-942d-a6dae9f3d22a
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true

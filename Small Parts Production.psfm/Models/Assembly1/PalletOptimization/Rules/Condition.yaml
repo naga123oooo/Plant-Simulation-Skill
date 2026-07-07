@@ -1,0 +1,7 @@
+InternalClassType: DataTable
+Origin: c9ad9256-aae1-460d-ad3f-0812b794b81e
+UUID: 02bd5c48-1480-446d-8155-6434d74cc7c1
+$SequenceNumber: 2
+$Data:
+ ColumnIndex: [string,10,~,"Boolean operation","Opening Parenthesis","Object","Attribute","Operator","Value","Object","Attribute","Closing Parenthesis"]
+ Columns:

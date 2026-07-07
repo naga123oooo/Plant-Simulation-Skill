@@ -1,0 +1,207 @@
+InternalClassType: Frame
+Label: "PalletOptimization"
+LockStructure: true
+Name: PalletOptimization
+Origin: b5ecbf9d-de07-4a8c-80ac-f09302a051c0
+UUID: b8511ed6-fa7f-4f8f-ac95-66067921b4fa
+ZoomFactor: 1
+$SequenceNumber: 61
+$IconAttributes:
+ CurrIconNo: 0
+$CustomAttributes:
+-
+ Name: Alpha
+ ID: 1
+ $DataType: real
+ Value: 0.099999999999999978
+-
+ Name: ConfLevel
+ ID: 2
+ $DataType: real
+ Value: 90
+-
+ Name: CurrRunNo
+ ID: 3
+ $DataType: integer
+ Value: 10
+-
+ Name: ModelDir
+ ID: 6
+ $DataType: string
+ Value: ""
+-
+ Name: NumRuns
+ ID: 7
+ $DataType: integer
+ Value: 10
+-
+ Name: Savefile
+ ID: 10
+ $DataType: string
+ Value: "SimulationRun"
+-
+ Name: DistrSimAvailable
+ ID: 12
+ $DataType: boolean
+ Value: true
+-
+ Name: startExp
+ ID: 13
+ $DataType: method
+ RandomSeed: 1073747155
+-
+ Name: UserSeedValueMethod
+ ID: 14
+ $DataType: string
+ Value: ""
+-
+ Name: UserConfigMethod
+ ID: 17
+ $DataType: string
+ Value: ""
+-
+ Name: RemoteLicType
+ ID: 19
+ $DataType: string
+ Value: "Professional"
+-
+ Name: RemoteLowerPrio
+ ID: 20
+ $DataType: boolean
+ Value: true
+-
+ Name: TotalRuns
+ ID: 21
+ $DataType: integer
+ Value: 0
+-
+ Name: recogDataType
+ ID: 22
+ $DataType: method
+ RandomSeed: 1073747154
+-
+ Name: OK_output
+ ID: 24
+ $DataType: boolean
+ Value: true
+-
+ Name: ShowHTMLatEnd
+ ID: 26
+ $DataType: boolean
+ Value: true
+-
+ Name: OnOpen
+ ID: 28
+ $DataType: method
+ RandomSeed: 1073747153
+-
+ Name: MailReceiver
+ ID: 29
+ $DataType: string
+ Value: ""
+-
+ Name: MailServer
+ ID: 30
+ $DataType: string
+ Value: ""
+-
+ Name: MailAtEnd
+ ID: 31
+ $DataType: boolean
+ Value: false
+-
+ Name: ApplyDialog
+ ID: 33
+ $DataType: method
+ RandomSeed: 1073747152
+-
+ Name: Restore_Inputvalues
+ ID: 34
+ $DataType: boolean
+ Value: true
+-
+ Name: compareWithDelta
+ ID: 36
+ $DataType: method
+ RandomSeed: 1073747151
+-
+ Name: RemoteLicTypeNo
+ ID: 41
+ $DataType: integer
+ Value: 1
+-
+ Name: RunningTime
+ ID: 42
+ $DataType: time
+ Value: 41.131999969482422
+-
+ Name: ReportCreationDate
+ ID: 43
+ $DataType: datetime
+ Value: 2018-7-31 14:40:24.477
+-
+ Name: FirstReset
+ ID: 46
+ $DataType: boolean
+ Value: true
+-
+ Name: ResultsPrecision
+ ID: 47
+ $DataType: integer
+ Value: -1
+-
+ Name: NumExp
+ ID: 49
+ $DataType: integer
+ Value: 8
+-
+ Name: OnCreate
+ ID: 52
+ $DataType: method
+ RandomSeed: 1073747150
+-
+ Name: UserConfigMethodTemplate
+ ID: 54
+ $DataType: method
+ RandomSeed: 1073747149
+-
+ Name: UserSeedValueMethodTemplate
+ ID: 55
+ $DataType: method
+ RandomSeed: 1073747148
+-
+ Name: UserEvalMethod
+ ID: 56
+ $DataType: string
+ Value: ""
+-
+ Name: UserEvalMethodTemplate
+ ID: 57
+ $DataType: method
+ RandomSeed: 1073747147
+-
+ Name: prepareReport
+ ID: 58
+ $DataType: method
+ RandomSeed: 1073747146
+-
+ Name: ResetIsInProgress
+ ID: 61
+ $DataType: boolean
+ Value: false
+-
+ Name: setNumberformat
+ ID: 70
+ $DataType: method
+ RandomSeed: 1073748311
+-
+ Name: QuitAfterTime
+ ID: 71
+ $DataType: time
+ Value: 5:00
+$GraphicObjects:
+- [R,0,0x0,0,360,340,0,0,0,0]
+- [R,0,0x0,0,360,320,400,220,2,0]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

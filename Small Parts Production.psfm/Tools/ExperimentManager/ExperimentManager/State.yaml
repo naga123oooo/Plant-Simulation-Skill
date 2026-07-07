@@ -1,0 +1,15 @@
+InternalClassType: Variable
+Comment: |+1
+ Values durng an experiment study which is not interrupted by the user\r
+ "ready", "running" \r
+ \r
+ Button 'Stop': "stopped", "SimStopped", "wait4stop"
+Coordinate3D: [4,-0.19999999999999929,0]
+DataType: string
+Font: 2
+Name: State
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+ShowDataType: false
+UUID: 29292e96-a0ae-4c6b-9ff8-1284aedca5ad
+$SequenceNumber: 20
+Value: "ready"

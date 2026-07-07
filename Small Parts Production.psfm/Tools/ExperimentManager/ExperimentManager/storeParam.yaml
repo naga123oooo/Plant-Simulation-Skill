@@ -1,0 +1,57 @@
+InternalClassType: Method
+Coordinate3D: [0.69999999999999929,-24.1,0]
+Name: storeParam
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- store the current values of all input values in column 2 of tablefile 'Kind_Input'
+ -- called by: menu 'Tools' of the dialog, Start (after the query)
+ var obj:object := Kind_input
+ var s,AttrName:string
+ var p:integer
+ var o:object
+ 
+ --print "Store the current values of ",obj.yDim," input values."
+ for var j := 1 to obj.yDim
+ 	var orgStr:string := obj[0,j] -- technical notation
+ 	obj[2,j] := to_str(readValue(orgStr))
+ 	if strLpos("[",orgStr) = 0 -- no DataTable or 1D-list
+ 		s := orgStr
+ 		while NOT existsObject(s)
+ 			p := strRpos(".",s)
+ 			AttrName := strCopy(s,p+1,strLen(s))
+ 			s := strCopy(s,1,p-1)
+ 		end
+ 
+ 		o := s
+ 		var CanInherit :boolean := false
+ 		var Inherited  :boolean := false
+ 		if strLpos("(",AttrName) > 0 -- creationTable(1) or erzeugungsTabelle(1)
+ 			if o.InternalClassType = "WorkerPool"
+ 				o.getCreationTable(void,Inherited) -- Determine the inheritance of the creation table of a WorkerPool
+ 				CanInherit := true
+ 			end
+ 
+ 		else
+ 			if o.InternalClassType = "Variable"
+ 				AttrName := "Value"
+ 			end
+ 			o.getAttribute(AttrName,Inherited,CanInherit) -- detect the inheritance of the attribute
+ 		end
+ 
+ 		if CanInherit
+ 			if Inherited
+ 				obj[3,j] := true
+ 			else
+ 				obj[3,j] := false
+ 			end
+ 		else
+ 			obj[3,j] := void
+ 		end
+ 	end -- no DataTable or 1D-list
+ next -- j input value
+RandomSeed: 219
+UUID: 0de9aba7-9bd1-47b9-997a-b5fce55c7d67
+$SequenceNumber: 63
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

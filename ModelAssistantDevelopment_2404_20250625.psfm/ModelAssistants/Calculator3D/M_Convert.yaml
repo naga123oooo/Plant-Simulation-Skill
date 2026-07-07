@@ -1,0 +1,63 @@
+InternalClassType: Method
+Coordinate3D: [16,-20,0]
+Name: M_Convert
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : convert Eular angle into Axis-angle
+ --| Parameter  : r_degree_x, r_degree_y, r_degree_z:real
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2025.02.15
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param r_degree_x, r_degree_y, r_degree_z:real, bol_applied:boolean := False
+ 
+ 
+ var r_ab_degree_x:real := abs(r_degree_x)
+ var r_ab_degree_y:real := abs(r_degree_y)
+ var r_ab_degree_z:real := abs(r_degree_z)
+ 
+ var r_minus_degree_x: real := when r_degree_x > 0 then 1 else -1
+ var r_minus_degree_y: real := when r_degree_y > 0 then 1 else -1
+ var r_minus_degree_z: real := when r_degree_z > 0 then 1 else -1
+ 
+ var arr_x:real[4] := [r_ab_degree_x, r_minus_degree_x, 0, 0]
+ var arr_y:real[4] := [r_ab_degree_y, 0, r_minus_degree_y, 0]
+ var arr_z:real[4] := [r_ab_degree_z, 0, 0, r_minus_degree_z]
+ 
+ var Rotation:any
+ switch current.TypeofRotation
+ case "XYZ"
+ 	Rotation := basis.~._3D.concatenateRotations(arr_x, arr_y)
+ 	Rotation := basis.~._3D.concatenateRotations(Rotation, arr_z)
+ case "XZY"
+ 	Rotation := basis.~._3D.concatenateRotations(arr_x, arr_z)
+ 	Rotation := basis.~._3D.concatenateRotations(Rotation, arr_y)
+ case "YXZ"
+ 	Rotation := basis.~._3D.concatenateRotations(arr_y, arr_x)
+ 	Rotation := basis.~._3D.concatenateRotations(Rotation, arr_z)
+ case "YZX"
+ 	Rotation := basis.~._3D.concatenateRotations(arr_y, arr_z)
+ 	Rotation := basis.~._3D.concatenateRotations(Rotation, arr_x)
+ case "ZXY"
+ 	Rotation := basis.~._3D.concatenateRotations(arr_z, arr_x)
+ 	Rotation := basis.~._3D.concatenateRotations(Rotation, arr_y)
+ case "ZYX"
+ 	Rotation := basis.~._3D.concatenateRotations(arr_z, arr_y)
+ 	Rotation := basis.~._3D.concatenateRotations(Rotation, arr_x)
+ else
+ 	debug
+ end
+ 
+ -- Refresh results
+ current.M_RefreshResults(Rotation)
+ 
+ if bol_applied
+ 	-- Rotate
+ 	current.M_AutomaticRotate(Rotation)
+ end
+RandomSeed: 1073747480
+UUID: 0c9e7fb8-f485-4f6c-b051-6a431fa7160e
+$SequenceNumber: 1

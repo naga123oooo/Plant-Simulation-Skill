@@ -1,0 +1,17 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: DefaultLibrary
+PermitDeleteCtrl:
+RenameCtrl:
+RootFolder: true
+UUID: ca5d51e2-c87e-4b5e-a16f-c8e467213b71
+$SequenceNumber: 12
+LibInfo:
+ Name: "Internal"
+ Version: "1.0.0"
+ Description: ~
+ Requires3D: false
+ ProhibitAccess: true

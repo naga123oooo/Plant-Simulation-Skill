@@ -1,0 +1,25 @@
+InternalClassType: DataTable
+Coordinate3D: [14,-23,0]
+Name: TabUserMenu
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: cd7cbe7d-a82e-4444-a0dd-3502fb186ec4
+$SequenceNumber: 3
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 3
+  ShowDataType: true
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,4,~,"Command","Control","ToolName"]
+ Columns:
+ - [1,string,12,"#Class Assistant","Open Class Assistant","#Auto Saver","Open Auto Saver","#Namer","Open Namer","#Frame Replacer","Open Frame Replacer","#Quick Array","Open Quick Array","#Frame Encrypt","Open Frame Encrypt"]
+ - [2,string,12,~,".ModelAssistants.ClassAssistant.OnOpen",~,".ModelAssistants.Autosave.OnOpen",~,".ModelAssistants.Namer.OnOpen",~,".ModelAssistants.FrameReplacer.OnOpen",~,".ModelAssistants.QuickArrayTool.OnOpen",~,".ModelAssistants.FrameEncrypt.OnOpen"]
+ - [3,string,12,~,"ClassAssistant",~,"Autosave",~,"Namer",~,"FrameReplacer",~,"QuickArrayTool",~,"FrameEncrypt"]

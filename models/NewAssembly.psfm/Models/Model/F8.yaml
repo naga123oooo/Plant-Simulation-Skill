@@ -1,0 +1,20 @@
+InternalClassType: Conveyor
+Name: F8
+Coordinate3D: [22.0,-17.0,0]
+Width: 1
+Length: 10
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 986c8e44-2dc0-4b6b-8c9c-e132ae6cf566
+$SequenceNumber: 13
+$Successors:
+-
+ $Succ: 8db6c97b-8e73-4954-9231-41e81511ff7b
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 708e3039-0a83-4ab1-b196-ef619ba11b75
+ $SequenceNumber: 112
+$Predecessors:
+- df7852e2-20a8-4fc4-a46d-9c2bdb8705ae
+$CurveSegments:
+- 0
+- [180,10,0]

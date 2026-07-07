@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: cvB4
+Coordinate3D: [40,-24,0]
+Width: 1
+Length: 6
+Speed: 1
+ObjectAngle: 0
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: b15fde75-11de-448c-af78-e8742c26e282
+$SequenceNumber: 10
+$Successors:
+-
+ $Succ: f49aa267-91e2-45c9-a720-e4b279accfd0
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 979a770b-cb73-4746-8716-820e8ca26e5a
+ $SequenceNumber: 110
+$Predecessors:
+- 376678c3-0cd7-4512-8fd4-86398c690e07

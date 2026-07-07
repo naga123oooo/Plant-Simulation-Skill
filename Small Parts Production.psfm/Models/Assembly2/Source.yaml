@@ -1,0 +1,13 @@
+InternalClassType: Source
+Origin: c186ae58-6bf0-4b34-92a0-8e9dfceb44ba
+RandomSeed: 167
+ShiftcalendarObject:
+UUID: db460fa9-37d5-4ea2-ad75-9ac945684866
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: dad1e44a-dc3a-4e00-a14d-846860e081c0
+ Origin: 137daa3f-b586-44fd-a45e-3ee4c0401873
+ UUID: a745cbde-2f82-4506-a7e6-8b949d771510
+ $SequenceNumber: 65
+InheritEntranceExitLockedOnReset: false

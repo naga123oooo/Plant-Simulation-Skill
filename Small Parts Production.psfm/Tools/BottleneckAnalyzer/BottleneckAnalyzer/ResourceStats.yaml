@@ -1,0 +1,80 @@
+InternalClassType: DataTable
+Coordinate3D: [26.15,-1,0]
+Name: ResourceStats
+Origin: 06b9b1db-ae06-4544-ace2-9d14f08142a8
+UUID: 9aa78d23-a229-44c2-971e-5b5a45ac16ab
+$SequenceNumber: 10
+$Data:
+ Comment: "Sorted according to the sum of working time and failure time"
+ ShowComment: true
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 10
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+   DataType: object
+   Width: 20
+  -
+   Index: 2
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 10
+  -
+   Index: 3
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 10
+  -
+   Index: 4
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 10
+  -
+   Index: 5
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 10
+  -
+   Index: 6
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 15
+  -
+   Index: 7
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 10
+  -
+   Index: 8
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 12
+  -
+   Index: 9
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 13
+  -
+   Index: 10
+   Alignment: "Right"
+   DataType: real
+   FormatString: "-15.2"
+   Width: 12
+  RowFormat:
+  -
+   Index: 0
+   Alignment: "Center"
+ ColumnIndex: [string,11,~,"resource","working","set-up","waiting","blocked","poweringUpDown","disrupted","stopped","pause","sortCriteria"]
+ Columns:

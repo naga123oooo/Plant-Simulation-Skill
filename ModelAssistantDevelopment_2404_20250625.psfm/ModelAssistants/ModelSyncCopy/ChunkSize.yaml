@@ -1,0 +1,9 @@
+InternalClassType: Variable
+Comment: "max chars per socket write; larger payloads are sent as MSCP chunks"
+Coordinate3D: [4,-42,0]
+DataType: integer
+Name: ChunkSize
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: a7c1e2d0-1111-4a01-9002-000000000010
+$SequenceNumber: 51
+Value: 100000

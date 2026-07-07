@@ -1,0 +1,25 @@
+InternalClassType: Comment
+BackgroundColor: 14483420
+ChangePathCtrl:
+Color: 0
+ConstructorCtrl:
+Cont: ""
+Coordinate3D: [-3,3,0]
+CreateIn3D: true
+DestructorCtrl:
+DragDropCtrl:
+Font: 1
+InitCtrl:
+MoveInFrameCtrl:
+MoveToFolderCtrl:
+Name: Comment
+OpenCtrl:
+PlausibilityCtrl:
+RenameCtrl:
+SaveAsRichedit: false
+SelectCtrl:
+Text: "Text"
+Transparent: false
+UUID: e3896835-0bbc-4003-8003-89d71fc1c4e1
+$BasicObject: true
+$SequenceNumber: 1

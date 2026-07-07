@@ -1,0 +1,35 @@
+InternalClassType: Dialog
+Label: "Bottleneck Analyzer"
+Origin: 49812a67-47b5-4b5e-9a38-4a6883f56e8e
+UUID: 0a37c8ea-1649-428d-97af-4a9d82552ce8
+$SequenceNumber: 5
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747043
+$Elements:
+-
+ Type: Menu
+ Name: "Navigate_Menu"
+-
+ Type: Menu
+ Name: "Help_men"
+-
+ Type: TabControl
+ Name: "Register"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Analyze"
+  $Elements:
+  -
+   Type: StaticText
+   Name: "Remove_txt"
+  -
+   Type: Button
+   Name: "remove_but"
+ -
+  Type: TabPage
+  Name: "Configuration"

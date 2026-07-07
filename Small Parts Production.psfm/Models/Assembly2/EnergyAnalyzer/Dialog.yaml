@@ -1,0 +1,64 @@
+InternalClassType: Dialog
+Label: "Energy Analyzer in the Frame 'Assembly2'"
+Origin: 659fa696-55ad-4ed7-865d-e3e46692c6b4
+UUID: c99af172-ef8b-4f07-8a09-ccf238b531e6
+$SequenceNumber: 7
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747447
+-
+ Name: setObjectTable
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747446
+-
+ Name: VisualizationON
+ ID: 3
+ $DataType: boolean
+ Value: false
+-
+ Name: PlotterON
+ ID: 4
+ $DataType: boolean
+ Value: false
+-
+ Name: translateDisplayPanel
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073747445
+$Elements:
+-
+ Type: Menu
+ Name: "Navigate_Menu"
+-
+ Type: Menu
+ Name: "ToolsMenu"
+-
+ Type: Menu
+ Name: "Help_men"
+-
+ Type: TabControl
+ Name: "tabs"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "evaluate"
+ -
+  Type: TabPage
+  Name: "objects"
+  $Elements:
+  -
+   Type: ListView
+   Name: "table_objects"
+   SelectionIndex: 29
+ -
+  Type: TabPage
+  Name: "Settings"
+  $Elements:
+  -
+   Type: CheckBox
+   Name: "showDisplayPanel_CB"
+   IsChecked: true

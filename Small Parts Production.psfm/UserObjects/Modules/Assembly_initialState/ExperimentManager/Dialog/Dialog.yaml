@@ -1,0 +1,75 @@
+InternalClassType: Dialog
+Label: " Experiments in  'Assembly_initialState'"
+Origin: 6ba45a08-9680-4d0c-a5a7-8fafa2c27c41
+UUID: 80de6d14-6e85-4ed5-a8e9-7c2436c40096
+$SequenceNumber: 15
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746843
+-
+ Name: changeChart
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073746842
+-
+ Name: useRemote
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073746841
+-
+ Name: checkDistrSim
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073746840
+$Elements:
+-
+ Type: Menu
+ Name: "Navigate_Menu"
+-
+ Type: Menu
+ Name: "Tools_Menu"
+-
+ Type: Menu
+ Name: "Help_Menu"
+-
+ Type: Button
+ Name: "Start_but"
+-
+ Type: TabControl
+ Name: "Tabs"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Def_Tab"
+  $Elements:
+  -
+   Type: CheckBox
+   Name: "UseInputValues_CB"
+   IsChecked: true
+  -
+   Type: Button
+   Name: "DefineInputVariables_but"
+  -
+   Type: Button
+   Name: "DefineInputValues_but"
+  -
+   Type: EditText
+   Name: "Observations_Inp"
+   Caption: "10"
+ -
+  Type: TabPage
+  Name: "Evaluation_tab"
+  $Elements:
+  -
+   Type: StaticText
+   Name: "Intervals_txt"
+  -
+   Type: RadioButton
+   Name: "MinMax_Radio"
+  -
+   Type: RadioButton
+   Name: "Confidence_Radio"
+   IsSelected: true

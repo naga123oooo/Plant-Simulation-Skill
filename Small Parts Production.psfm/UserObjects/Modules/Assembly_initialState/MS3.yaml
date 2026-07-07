@@ -1,0 +1,43 @@
+InternalClassType: AssemblyStation
+AssemblyMode: "Attach MUs"
+Coordinate3D: [24.05,-1,0]
+Label: "MS3"
+Name: MS3
+Origin: 134cdde7-07e4-46e4-8ff8-035de5fdeb6a
+PartListMode: "Predecessors"
+ProcTime: [Normal,1:00,15,40,1:25]
+RandomSeed: 79
+ResourceType: "Transport"
+ResStatOn: true
+ShiftcalendarObject:
+UUID: 81fb09f9-c490-4976-a223-f4ff4ac1427e
+$SequenceNumber: 67
+$IconAttributes:
+ Matrix: [0,-1,1,0]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: b09ee01a-b16d-4d2f-9350-c11be9bd50e7
+ Name: Connector28
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 17ba4845-0c4e-4bfa-86d5-99b9882f658a
+ $SequenceNumber: 69
+$Predecessors:
+- 3aa0ccd9-d6f3-437a-b823-14ce30a4a904
+- c924354c-549a-46f4-a1be-232f64893f7b
+InheritEntranceExitLockedOnReset: false
+$Failures:
+-
+ $Name: Failure
+ ID: 1
+ Mode: ProcessingTime
+ Interval: [Negexp,2:26:59.9999999999927]
+ Duration: [Erlang,3:00,2:07.27922061357856]
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["assemble",1]]
+ BrokerPath: "Broker"
+$AssemblyTable:
+- [2,1]

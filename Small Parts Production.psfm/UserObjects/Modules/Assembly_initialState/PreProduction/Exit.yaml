@@ -1,0 +1,23 @@
+InternalClassType: Interface
+Coordinate3D: [-14,0.7,0]
+Name: Exit
+Origin: 6a518501-cb32-4a3e-89e8-73ee25c0c55c
+Position: 60
+RandomSeed: 586
+UUID: a45e2a3d-7abb-41d7-8319-4c2432c4fdd0
+$SequenceNumber: 13
+$IconAttributes:
+ CurrIconNo: 2
+ Matrix: [-1,0,0,-1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Location: 65505aaf-9a26-446a-8f79-f3db62b99e4a
+ $Succ: 50880a82-45be-42ba-b136-88d07c8fe3ae
+ Name: Connector32
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: e50de028-1c71-47bb-9a4b-8ff5d74005e5
+ $SequenceNumber: 76
+$Predecessors:
+- ce1136a4-4cc0-406d-aa88-7fb4db218b50

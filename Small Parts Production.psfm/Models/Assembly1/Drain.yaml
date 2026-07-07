@@ -1,0 +1,9 @@
+InternalClassType: Drain
+Origin: 31b47f7a-aabd-4a10-8052-1708433e3ebf
+RandomSeed: 155
+TypeStatOn: true
+UUID: b5dd1a9d-86e8-4785-816c-efa360126abe
+$SequenceNumber: 17
+$Predecessors:
+- 59978128-3438-45cb-b27c-65965f095508
+InheritEntranceExitLockedOnReset: false

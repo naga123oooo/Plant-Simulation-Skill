@@ -1,0 +1,17 @@
+InternalClassType: DataTable
+Origin: e3bcccc4-90a3-4fed-8e6f-73b59791ddec
+UUID: b8a5c12c-86c4-4e3f-8c18-79029b2ceb87
+$SequenceNumber: 2
+$CustomAttributes:
+-
+ Name: numberOfOutputValues
+ ID: 1
+ $DataType: integer
+ Value: 1
+$Data:
+ ShowComment: true
+ ColumnIndex: [string,3,"Target value","evaluated by","High Values are Better"]
+ Columns:
+ - [0,string,1,"root.Drain.statDeleted"]
+ - [1,string,1,"Tab"]
+ - [2,boolean,1,1]

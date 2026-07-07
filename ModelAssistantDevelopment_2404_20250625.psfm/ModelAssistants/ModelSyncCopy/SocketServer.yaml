@@ -1,0 +1,41 @@
+InternalClassType: Socket
+Origin: 667ea5b8-f967-4fbd-b6cc-df537e73aa25
+CallbackMethod: "self.callback"
+ChangePathCtrl:
+ClientHost: ""
+ClientPort: 0
+ConstructorCtrl:
+Coordinate3D: [18,-6,0]
+CreateIn3D: true
+DestructorCtrl:
+DragDropCtrl:
+Host: "127.0.0.1"
+InitCtrl:
+Label: ""
+MaxConnections: 5
+MoveInFrameCtrl:
+MoveToFolderCtrl:
+Name: SocketServer
+OpenCtrl:
+PlausibilityCtrl:
+Port: 30010
+RelabelCtrl:
+RenameCtrl:
+RotateAroundRefPoint: true
+SelectCtrl:
+ServerSocket: true
+StatusWithIcons: false
+TCP: true
+UseRFC1006: false
+UUID: a7c1e2d0-1111-4a01-9003-000000000001
+$SequenceNumber: 8
+$CustomAttributes:
+-
+ Name: callback
+ ID: 61625710
+ DataType: method
+ RandomSeed: 1073747600
+ Value: |+1
+  param channelNo: integer, message: string -- TCP
+  
+  rootfolder.ModelSyncCopy.M_OnReceive(channelNo, message)

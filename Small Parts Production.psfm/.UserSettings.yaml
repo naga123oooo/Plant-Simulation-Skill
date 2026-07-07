@@ -1,0 +1,17 @@
+WindowState:
+- [f0b696bf-328f-4795-ba14-f3072aaffc28,1,false,1,16,64,1004,564,0,0]
+- [93d22813-63f7-4dd3-ba14-4e329909405d,2,false,1,172,4,980,576,0,0]
+ActiveTab: 2
+IsMaximized: false
+OpenFolders:
+- e1e00ce6-860e-4ee9-8367-dcc08d6e9ab4
+- 48bb38b4-f176-4dc5-b199-7bbd2760be79
+EventDebuggers:
+-
+ EventController: 8728de92-8feb-4a3b-a48e-5ae1b50e6029
+ BreakpointsActive: true
+Favorites:
+- [93d22813-63f7-4dd3-ba14-4e329909405d,false]
+- [f0b696bf-328f-4795-ba14-f3072aaffc28,false]
+NumberOfObjects: 1734
+ModelHash: "44933c21a3d83ec63c8345a12ceef5ed3611675002d9410820cc0c806b1bc5bb2e5ee0d8f234e55cad54483bb35e0f5b4778537e8cdff225fa4c5771b713c0d6"

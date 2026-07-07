@@ -1,0 +1,16 @@
+InternalClassType: Method
+Coordinate3D: [-7.1000000000000005,13,0]
+Name: init
+Origin: e774a1f8-dd61-43d2-b122-11110decf07f
+Program: |+1
+ -- fill table EnergyConsumers according to the selection
+ if MonitoringActive 
+ 	prepareObserver(true)
+ end
+ updateConsumption
+
+RandomSeed: 59
+UUID: d5e371f7-4eed-4f21-be6b-81dce78573b0
+$SequenceNumber: 2
+$IconAttributes:
+ CurrIconNo: 6

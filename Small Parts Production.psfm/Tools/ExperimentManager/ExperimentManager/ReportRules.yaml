@@ -1,0 +1,48 @@
+InternalClassType: DataTable
+Coordinate3D: [42.150000000000006,-39.55,0]
+Name: ReportRules
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 753e18ef-2410-4ef5-b171-6709e16893bd
+$SequenceNumber: 67
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true
+$CustomAttributes:
+-
+ Name: isOpen
+ ID: 1
+ DataType: boolean
+ Value: false
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Width: 11
+  -
+   Index: 1
+   Width: 24
+  -
+   Index: 2
+   Width: 30
+  -
+   Index: 3
+   Width: 35
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+  CellFormat:
+  -
+   Index: 1
+   Rows:
+   -
+    Index: 3
+    FontColor: 0x0
+ ColumnIndex: [string,1,"Experiment"]
+ Columns:

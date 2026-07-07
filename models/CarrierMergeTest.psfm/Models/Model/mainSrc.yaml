@@ -1,0 +1,13 @@
+InternalClassType: Source
+Name: mainSrc
+Coordinate3D: [0,-4,0]
+Origin: 290c1326-a7fe-4562-9acc-e33f80b85de0
+UUID: 29027067-a1ba-4536-ace0-ee6d55702b6a
+Interval: 20
+$SequenceNumber: 2
+$Successors:
+-
+ $Succ: 12c5121b-2ce6-4255-b06d-2e0483e0ec9f
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 17b701ae-64b6-4881-9a70-4895ca34ac17
+ $SequenceNumber: 101

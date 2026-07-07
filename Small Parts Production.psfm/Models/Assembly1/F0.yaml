@@ -1,0 +1,25 @@
+InternalClassType: Conveyor
+AutomaticStop: false
+Origin: aab4c1ea-7338-43ca-81a8-8b3d8181ae67
+RandomSeed: 166
+TransferLengthToObject: false
+UUID: 733bf142-5e69-4dc4-8954-c458d0af55fa
+Width: 1
+$SequenceNumber: 4
+$Successors:
+-
+ $Succ: 0427fdce-6a55-4a82-87e3-fef0a4cd8780
+ Origin: 2f62128d-a919-4f84-85e1-a14943b3df98
+ UUID: 447ce3c3-fa0e-4716-9a9b-b9cbc23abf7e
+ $SequenceNumber: 42
+$Predecessors:
+- 0daab0b8-fcc2-4dc2-b94f-094bb0d049ff
+- f49e1923-0398-4feb-8d94-fc193ed0d881
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ Control: "LoadStation.TargetSensorControl"
+ Front: true
+ Rear: false
+ LightBarrierMode: false

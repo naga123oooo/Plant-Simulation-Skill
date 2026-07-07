@@ -1,0 +1,68 @@
+InternalClassType: DataTable
+Coordinate3D: [8,-18,0]
+Name: Objects
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+PlausibilityCtrl: "self.OnPlausibility"
+UUID: ff57cf7f-1a14-43ec-87c7-644b1a23d110
+$SequenceNumber: 4
+$CustomAttributes:
+-
+ Name: OnDragDrop
+ ID: 2427251464
+ DataType: method
+ RandomSeed: 1073746871
+ Value: |+1
+  param draggedObjects: object[] --[, dropPosition: length, lane : string]  -- drop position and lane on length oriented object
+  
+  -- @,?: drop target
+  
+  for var i := 1 to draggedObjects.dim
+  	var obj : object := draggedObjects[i]
+  	print obj
+  next
+-
+ Name: OnPlausibility
+ ID: 2427254529
+ DataType: method
+ RandomSeed: 1073746873
+ Value: |+1
+  
+  /*var obj:object; var objArr:object[]
+  var classArr:string[] := ["Network", "Method"]
+  for var i := current.Objects.ydim downto 1
+  	obj := current.Objects[1, i]
+  	if obj = void then current.Objects.cutRow(i); else
+  		if not classArr.contains(obj.InternalClassName) then current.Objects.cutRow(i); else
+  			if objArr.contains(obj) then current.Objects.cutRow(i); else
+  				objArr.append(obj)
+  			end
+  		end
+  	end
+  next*/
+  
+  current.transformObjects
+  current.DialogClassAttrDepulicator.m_refreshList
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: true
+  -
+   Index: 1
+   DataType: string
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,2,~,"Copied Attr Objects"]
+ Columns:

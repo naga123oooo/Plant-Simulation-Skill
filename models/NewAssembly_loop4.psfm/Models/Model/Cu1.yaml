@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: Cu1
+Coordinate3D: [38,-12,0]
+Width: 1
+Length: 8
+Speed: 1
+ObjectAngle: 90
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 95b53261-ff7a-4e51-acce-e875628b71d5
+$SequenceNumber: 119
+$Successors:
+-
+ $Succ: 7a428867-1cd7-41c4-9ada-6e7e762d94a4
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 661f306c-4897-484e-8015-116b29cf4580
+ $SequenceNumber: 120
+$Predecessors:
+- dd99cb14-274c-4ed5-9b90-f5100eafb3e7

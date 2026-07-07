@@ -1,0 +1,17 @@
+InternalClassType: DataTable
+Origin: 283f994c-1443-4166-a067-2b52c70b952b
+UUID: 1b0d220e-6f28-43e2-8a2c-1a31c0d5251d
+$SequenceNumber: 32
+$CustomAttributes:
+-
+ Name: OnClose
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747285
+$Data:
+ Comment: "Specify the input values for the simulation study."
+ ShowComment: true
+ ColumnIndex: [string,3,~,"Input Values","Description"]
+ Columns:
+ - [1,string,1,"root.Quantity"]
+ - [2,string,1,"Number of pallets"]

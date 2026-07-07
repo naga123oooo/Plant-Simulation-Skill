@@ -1,0 +1,16 @@
+InternalClassType: Station
+Name: Unload
+Coordinate3D: [4,-4,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 5098e784-13e3-44e9-a56d-8ae76fc0b3d5
+ProcTime: 2
+EntranceCtrl: ".Models.Model.UnloadCtrl"
+$SequenceNumber: 23
+$Successors:
+-
+ $Succ: ad3868c3-c14b-4a90-b62e-77d935ce6b19
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 3ac2ead1-2bda-4f21-ac7f-9d73106f1b56
+ $SequenceNumber: 123
+$Predecessors:
+- e80f3084-50cf-473c-874e-f199f34d505e

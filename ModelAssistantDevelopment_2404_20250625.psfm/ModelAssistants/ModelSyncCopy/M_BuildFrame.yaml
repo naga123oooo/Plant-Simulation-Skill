@@ -1,0 +1,22 @@
+InternalClassType: Method
+Coordinate3D: [46,-6,0]
+Name: M_BuildFrame
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : serialize a whole frame (everything inside) for a full clone
+ --| Parameter  : srcFrame:object
+ --| Return     : string  (header MSCF v1)
+ --| Call       : M_BuildNodes
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param srcFrame:object
+ -> string
+ var FS:string := strChr(1)
+ if srcFrame = void then return to_str("MSCF", FS, "v1", FS, "void") end
+ -- header field 4 = source Plant Simulation version (e.g. 24004012); receiver gates the dialog on it
+ return to_str("MSCF", FS, "v1", FS, srcFrame.Name, FS, to_str(version), current.M_BuildNodes(srcFrame, "", to_str(srcFrame)), current.M_FrameMeta(srcFrame, ""))
+RandomSeed: 1073747661
+UUID: a7c1e2d0-1111-4a01-9004-000000000014
+$SequenceNumber: 32

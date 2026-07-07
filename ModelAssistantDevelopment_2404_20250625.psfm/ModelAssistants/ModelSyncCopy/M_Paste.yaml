@@ -1,0 +1,27 @@
+InternalClassType: Method
+Coordinate3D: [32,-10,0]
+Name: M_Paste
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : rebuild LastPayload frame under TargetPath (TargetPath = PARENT)
+ --| Parameter  : -
+ --| Return     : -
+ --| Call       : M_ApplyFrame
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ if not existsObject(current.TargetPath)
+     current.LastError := to_str("Target parent not found: ", current.TargetPath)
+     return
+ end
+ var dst:object := str_to_obj(current.TargetPath)
+ var fr:object := current.M_ApplyFrame(current.LastPayload, dst)
+ if fr = void
+     current.LastError := to_str("Paste did not create a frame (", current.LastSummary, ")")
+ else
+     current.LastError := to_str("Pasted frame: ", to_str(fr), " [", current.LastSummary, "]")
+ end
+RandomSeed: 1073747616
+UUID: a7c1e2d0-1111-4a01-9004-000000000007
+$SequenceNumber: 16

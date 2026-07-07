@@ -1,0 +1,27 @@
+InternalClassType: HtmlReport
+Content: ""
+Label: "Small Parts Production"
+Origin: e9f91d5a-5b7a-4827-80f4-f08a4eef0041
+UUID: bd29cfcc-bbca-4605-95d6-81ede022ad31
+$SequenceNumber: 89
+$CustomAttributes:
+-
+ Name: DrainStatistics
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747487
+-
+ Name: zDrainStatistics
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747486
+-
+ Name: Informations
+ ID: 4
+ $DataType: table
+ Value:
+  CommonFormat: false
+  Columns:
+  - [0,string,3,"Name of the project:","Version of the project:","Person in charge:"]
+  - [1,string,3,"Small Parts Production","Simulation Expert","Simulation Expert"]
+$WindowSize: [1112,654]

@@ -1,0 +1,356 @@
+InternalClassType: Dialog
+Coordinate3D: [7,-11,0]
+Label: "Quick Array Tool"
+Name: DialogArraryTool
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+UUID: 61ae8893-253b-4adb-94fa-c8656e85e276
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746774
+ Value: |+1
+  param action: string
+  
+  var EditStr:string; var EditInt:integer
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	
+  	self.~.setCaption("FrameObjectEdit", self.~.a_targetFrame)
+  	self.~.setCaption("OriginClassEdit", self.~.a_OriginClass)
+  	
+  	// parameters
+  	-- x 
+  	self.~.setCaption("xStartEdit", to_str(self.~.a_xStart))
+  	self.~.setCaption("xDistanceEdit", to_str(self.~.a_xDistance))
+  	self.~.setCaption("xNumberEdit", to_str(self.~.a_xNum))
+  	-- y
+  	self.~.setCaption("yStartEdit", to_str(self.~.a_yStart))
+  	self.~.setCaption("yDistanceEdit", to_str(self.~.a_yDistance))
+  	self.~.setCaption("yNumberEdit", to_str(self.~.a_yNum))
+  	-- z
+  	self.~.setCaption("zStartEdit", to_str(self.~.a_zStart))
+  	self.~.setCaption("zDistanceEdit", to_str(self.~.a_zDistance))
+  	self.~.setCaption("zNumberEdit", to_str(self.~.a_zNum))
+  	
+  	self.~.setList("ListBox", self.~.lstSeq)
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  	
+  	// get information 
+  	-- value in dialog
+  	EditStr := self.~.getValue("FrameObjectEdit")
+  	if existsObject(EditStr)
+  		self.~.a_targetFrame := EditStr
+  	else
+  		self.~.setCaption("FrameObjectEdit", self.~.a_targetFrame)
+  	end
+  	EditStr := self.~.getValue("OriginClassEdit")
+  	if existsObject(EditStr)
+  		self.~.a_OriginClass := EditStr
+  	else
+  		self.~.setCaption("OriginClassEdit", self.~.a_OriginClass)
+  	end
+  	
+  	self.~.a_xStart := str_to_num(self.~.getValue("xStartEdit"))
+  	self.~.a_xDistance := str_to_num(self.~.getValue("xDistanceEdit"))
+  	self.~.a_xNum := str_to_num(self.~.getValue("xNumberEdit"))
+  	--
+  	self.~.a_yStart := str_to_num(self.~.getValue("yStartEdit"))
+  	self.~.a_yDistance := str_to_num(self.~.getValue("yDistanceEdit"))
+  	self.~.a_yNum := str_to_num(self.~.getValue("yNumberEdit"))
+  	--
+  	self.~.a_zStart := str_to_num(self.~.getValue("zStartEdit"))
+  	self.~.a_zDistance := str_to_num(self.~.getValue("zDistanceEdit"))
+  	self.~.a_zNum := str_to_num(self.~.getValue("zNumberEdit"))
+  	-- position
+  	var startArr, disArr:real[3]
+  	startArr := [self.~.a_xStart, self.~.a_yStart, self.~.a_zStart]
+  	disArr := [self.~.a_xDistance, self.~.a_yDistance, self.~.a_zDistance]
+  	-- number
+  	var numArr:integer[3]; numArr := [self.~.a_xNum , self.~.a_yNum, self.~.a_zNum]
+  	-- objects
+  	var frameObj, classObj:object
+  	frameObj := self.~.a_targetFrame; classObj := self.~.a_originClass
+  	
+  	// execute
+  	current.ArrayObjects(frameObj, classObj, startArr, disArr, numArr, self.~.lstSeq, True)
+  	
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  	
+  case "MoveUp"
+  	var Index:integer := self.~.getIndex("ListBox")
+  	if Index = 0 then return; end
+  	current.exchangeListRow(self.~.lstSeq, Index, Index-1)
+  	self.~.setList("ListBox", self.~.lstSeq)
+  end
+-
+ Name: a_xStart
+ ID: 2
+ DataType: real
+ Value: 10
+-
+ Name: a_yStart
+ ID: 3
+ DataType: real
+ Value: 20
+-
+ Name: a_zStart
+ ID: 4
+ DataType: real
+ Value: 0
+-
+ Name: a_xDistance
+ ID: 5
+ DataType: real
+ Value: 10
+-
+ Name: a_yDistance
+ ID: 6
+ DataType: real
+ Value: 3
+-
+ Name: a_zDistance
+ ID: 7
+ DataType: real
+ Value: 2
+-
+ Name: a_xNum
+ ID: 8
+ DataType: integer
+ Value: 10
+-
+ Name: a_yNum
+ ID: 9
+ DataType: integer
+ Value: 5
+-
+ Name: a_zNum
+ ID: 10
+ DataType: integer
+ Value: 0
+-
+ Name: a_targetFrame
+ ID: 11
+ DataType: string
+ Value: ".Models.Model1"
+-
+ Name: a_originClass
+ ID: 12
+ DataType: string
+ Value: ".MaterialFlow.Station"
+-
+ Name: lstSeq
+ ID: 13
+ DataType: list
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   MaxXDim: 1
+   ShowDataType: true
+  Column: [string,3,"X","Y","Z"]
+$Elements:
+-
+ Type: GroupBox
+ Name: "ObjectGbx"
+ Rect: [0,0,45,4]
+ $Elements:
+ -
+  Type: StaticText
+  Name: "TargetFrame_txt"
+  Caption: "Target Frame:"
+ -
+  Type: EditText
+  Name: "FrameObjectEdit"
+  Caption: ".Models.Model1"
+  Rect: [12,0,30,0]
+  DataType: 1
+  Password: false
+ -
+  Type: StaticText
+  Name: "OriginClass_txt"
+  Caption: "Origin Class:"
+  Rect: [0,1,0,0]
+ -
+  Type: EditText
+  Name: "OriginClassEdit"
+  Caption: ".MaterialFlow.Station"
+  Rect: [12,1,30,0]
+  DataType: 1
+  Password: false
+ -
+  Type: StaticText
+  Name: "mention_txt"
+  Caption: "Generate Objects:"
+  Rect: [0,2,0,0]
+-
+ Type: GroupBox
+ Name: "SeqGbx"
+ Rect: [46,0,19,4]
+ $Elements:
+ -
+  Type: StaticText
+  Name: "Sequence_txt"
+  Caption: "Sequence:"
+ -
+  Type: Button
+  Name: "MoveUpBtn"
+  Caption: "Up"
+  Rect: [10,0,6,0]
+  CallbackArgument: "MoveUp"
+ -
+  Type: ListBox
+  Name: "ListBox"
+  Caption: ["X","Y","Z"]
+  Rect: [0,1,16,2]
+  SelectionIndex: 2
+-
+ Type: GroupBox
+ Name: "Position"
+ Rect: [0,4,65,5]
+ $Elements:
+ -
+  Type: StaticText
+  Name: "Coordinates_txt"
+  Caption: "Coordinates"
+ -
+  Type: StaticText
+  Name: "StartPoint_txt"
+  Caption: "Start Point"
+  Rect: [13,0,0,0]
+ -
+  Type: StaticText
+  Name: "Distance_txt"
+  Caption: "Distance"
+  Rect: [33,0,0,0]
+ -
+  Type: StaticText
+  Name: "Number_txt"
+  Caption: "Number"
+  Rect: [52,0,0,0]
+ -
+  Type: StaticText
+  Name: "x_txt"
+  Caption: "X"
+  Rect: [4,1,0,0]
+ -
+  Type: EditText
+  Name: "xStartEdit"
+  Caption: "10"
+  Rect: [10,1,15,0]
+  DataType: 13
+  Password: false
+ -
+  Type: StaticText
+  Name: "meter1_txt"
+  Caption: "m"
+  Rect: [26,1,0,0]
+ -
+  Type: EditText
+  Name: "xDistanceEdit"
+  Caption: "10"
+  Rect: [30,1,15,0]
+  DataType: 13
+  Password: false
+ -
+  Type: StaticText
+  Name: "meter2_txt"
+  Caption: "m"
+  Rect: [46,1,0,0]
+ -
+  Type: EditText
+  Name: "xNumberEdit"
+  Caption: "10"
+  Rect: [50,1,10,0]
+  DataType: 4
+  Password: false
+ -
+  Type: StaticText
+  Name: "y_txt"
+  Caption: "Y"
+  Rect: [4,2,0,0]
+ -
+  Type: EditText
+  Name: "yStartEdit"
+  Caption: "20"
+  Rect: [10,2,15,0]
+  DataType: 13
+  Password: false
+ -
+  Type: StaticText
+  Name: "meter3_txt"
+  Caption: "m"
+  Rect: [26,2,0,0]
+ -
+  Type: EditText
+  Name: "yDistanceEdit"
+  Caption: "3"
+  Rect: [30,2,15,0]
+  DataType: 13
+  Password: false
+ -
+  Type: StaticText
+  Name: "meter4_txt"
+  Caption: "m"
+  Rect: [46,2,0,0]
+ -
+  Type: EditText
+  Name: "yNumberEdit"
+  Caption: "5"
+  Rect: [50,2,10,0]
+  DataType: 4
+  Password: false
+ -
+  Type: StaticText
+  Name: "z_txt"
+  Caption: "Z"
+  Rect: [4,3,0,0]
+ -
+  Type: EditText
+  Name: "zStartEdit"
+  Caption: "0"
+  Rect: [10,3,15,0]
+  DataType: 13
+  Password: false
+ -
+  Type: StaticText
+  Name: "meter5_txt"
+  Caption: "m"
+  Rect: [26,3,0,0]
+ -
+  Type: EditText
+  Name: "zDistanceEdit"
+  Caption: "2"
+  Rect: [30,3,15,0]
+  DataType: 13
+  Password: false
+ -
+  Type: StaticText
+  Name: "meter6_txt"
+  Caption: "m"
+  Rect: [46,3,0,0]
+ -
+  Type: EditText
+  Name: "zNumberEdit"
+  Caption: "0"
+  Rect: [50,3,10,0]
+  DataType: 4
+  Password: false
+-
+ Type: StaticText
+ Name: "Right_txt "
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,9,0,0]
+ Enable: false

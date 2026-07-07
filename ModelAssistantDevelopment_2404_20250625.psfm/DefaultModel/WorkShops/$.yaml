@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: WorkShops
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 25ef06ac-899c-4d4a-8202-800b7656e5bb
+$SequenceNumber: 1

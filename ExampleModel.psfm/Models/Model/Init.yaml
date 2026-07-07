@@ -1,0 +1,19 @@
+InternalClassType: Method
+Name: Init
+Coordinate3D: [5,-2,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 4e743ba1-3030-4015-b4ce-65ff6d1e6421
+$SequenceNumber: 15
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : runtime init only - reset the control-method counters
+ --|              and start the live utilization-chart monitor.
+ --|              ALL object settings (ProcTime, Interval, conveyor Length/Speed,
+ --|              EntranceCtrl/ExitCtrl, assembly MainMU/Mode) are configured on
+ --|              the objects themselves (their YAML), not here.
+ --| Called     : frame InitCtrl (fires on reset / start of run)
+ ------------------------------------------------------------
+ current.SensorCount := 0
+ current.ScrapCount := 0
+ current.AssembledCount := 0
+ current.&UpdateChart.executeIn(600)

@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: gggs
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: c16ec6ac-b726-4084-975d-db376886cedd
+$SequenceNumber: 10

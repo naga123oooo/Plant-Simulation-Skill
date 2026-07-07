@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://YOUR-RESOURCE.openai.azure.com/",
+  "api_key": "REPLACE_WITH_A_FRESHLY_ROTATED_KEY",
+  "deployment": "gpt-4o",
+  "api_version": "2024-02-15-preview"
+}

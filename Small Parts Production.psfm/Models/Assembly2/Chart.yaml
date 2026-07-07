@@ -1,0 +1,12 @@
+InternalClassType: Chart
+Origin: cfc3da17-674a-48c9-be24-4a8239db4818
+Title: "Utilization of the stations of Assembly 1"
+UUID: 01d49cea-8fa2-4c26-930b-01dd864ae937
+$SequenceNumber: 94
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747659
+$WindowRect: [521,325,640,519]

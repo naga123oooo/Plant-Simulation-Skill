@@ -1,0 +1,96 @@
+InternalClassType: Dialog
+Coordinate3D: [15,-9,0]
+Label: "LLM Navigator"
+Name: DialogNavigator
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: false
+UUID: 7e69961e-2e1f-4644-908e-a3ee9d4dbd8e
+$SequenceNumber: 9
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747481
+$Elements:
+-
+ Type: StaticText
+ Name: "Service_txt"
+ Caption: "LLM Service"
+ Rect: [18,0,0,0]
+-
+ Type: Drop-Down
+ Name: "Service_downlist"
+ Rect: [30,0,25,0]
+-
+ Type: StaticText
+ Name: "EndPoint_txt"
+ Caption: "EndPoint:"
+ Rect: [0,1,0,0]
+-
+ Type: EditText
+ Name: "EndPoint"
+ Rect: [15,1,60,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "Deployment_txt"
+ Caption: "Deployment:"
+ Rect: [0,2,0,0]
+-
+ Type: EditText
+ Name: "Deployment"
+ Rect: [15,2,60,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "API_Key_txt"
+ Caption: "API_Key:"
+ Rect: [0,3,0,0]
+-
+ Type: EditText
+ Name: "API_Key"
+ Rect: [15,3,60,0]
+ DataType: 1
+ Password: true
+-
+ Type: StaticText
+ Name: "feedback_txt"
+ Caption: "Bug Code: "
+ Rect: [0,4,0,0]
+ Enable: false
+-
+ Type: StaticText
+ Name: "Bug_Code_Txt"
+ Caption: "Unknown"
+ Rect: [10,4,0,0]
+ Enable: false
+-
+ Type: Button
+ Name: "Btn_Test"
+ Caption: "Test"
+ Rect: [25,4,10,0]
+ CallbackArgument: "Test"
+-
+ Type: StaticText
+ Name: "line_txt"
+ Caption: " |"
+ Rect: [35,4,0,0]
+ Enable: false
+-
+ Type: Button
+ Name: "Btn_OK"
+ Caption: "OK"
+ Rect: [37,4,12,0]
+-
+ Type: Button
+ Name: "Btn_Cancel"
+ Caption: "Cancel"
+ Rect: [50,4,12,0]
+-
+ Type: Button
+ Name: "Btn_Apply"
+ Caption: "Apply"
+ Rect: [63,4,12,0]

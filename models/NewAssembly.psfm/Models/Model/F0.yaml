@@ -1,0 +1,60 @@
+InternalClassType: Conveyor
+Name: F0
+Coordinate3D: [8.0,-10.0,0]
+Width: 1
+Length: 11.141592653589793
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 8a390eb2-000e-4f59-89dd-d77ea9f3d849
+$SequenceNumber: 5
+$Successors:
+-
+ $Succ: 7b45657b-9a06-4d43-b094-f6b20140f66b
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 55645bf0-7977-4e44-9a53-38b0c1b6d009
+ $SequenceNumber: 104
+$Predecessors:
+- fc95083b-cc77-4624-ba2e-17d3bb981abd
+- 1d42ab71-705f-44a9-b382-4ff330ac4862
+$CustomAttributes:
+-
+ Name: waitingPart
+ ID: 1
+ DataType: object
+ Value: ""
+-
+ Name: nLoaded
+ ID: 3
+ DataType: integer
+ Value: 0
+-
+ Name: loadPart
+ ID: 2
+ DataType: method
+ Value: |+1
+  -- SimTalk 2.0: load a staged part onto an empty pallet (@) entering the loop.
+  -- short-circuit guard: only an empty pallet (NumMU = 0) takes a part
+  if ?.waitingPart /= void and @.NumMU = 0
+      ?.waitingPart.move(@)
+      ?.waitingPart := void
+      ?.nLoaded := ?.nLoaded + 1
+  end
+ UsingNewSyntax: true
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ Position: 0.5
+ FromEnd: false
+ Control: "self.loadPart"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+$CurveSegments:
+- 0
+- [-90,5,0]
+- [0,90,2,0]
+- [0,3,0]

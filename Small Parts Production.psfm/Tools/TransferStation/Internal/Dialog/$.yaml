@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: Dialog
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: a8077413-486d-49cb-b911-b3309c4eb55e
+$SequenceNumber: 1

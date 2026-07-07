@@ -1,0 +1,60 @@
+InternalClassType: Method
+Coordinate3D: [32,-30,0]
+Name: M_OnReceive
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : socket receive handler - dispatch on payload header
+ --| Parameter  : channelNo:integer, message:string
+ --| Return     : -
+ --| Called     : SocketServer.callback / SocketClient.callback
+ --| Call       : M_ApplyFrame
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param channelNo:integer, message:string
+ var hdr:string := strCopy(message, 1, 4)
+ var FS:string := strChr(1)
+ var rest:string
+ var p:integer
+ var need:integer
+ if hdr = "MSCL" or strLen(current.RxBuffer) > 0
+     -- length-prefixed stream: MSCL|totalLen|payload, delivered in arbitrary TCP
+     -- fragments (writes may be coalesced or split) - accumulate until complete
+     if hdr = "MSCL"
+         current.RxBuffer := message
+     else
+         current.RxBuffer := to_str(current.RxBuffer, message)
+     end
+     rest := strCopy(current.RxBuffer, 6, strLen(current.RxBuffer))
+     p := strLPos(FS, rest)
+     if p <= 0 then return end
+     need := round(str_to_num(strCopy(rest, 1, p - 1)))
+     rest := strCopy(rest, p + 1, strLen(rest))
+     if strLen(rest) < need
+         current.LastError := to_str("Receiving ", strLen(rest), "/", need, " chars")
+         return
+     end
+     message := strCopy(rest, 1, need)
+     current.RxBuffer := ""
+     hdr := strCopy(message, 1, 4)
+ end
+ current.LastPayload := message
+ if not existsObject(current.TargetPath)
+     current.LastError := to_str("Target not found on receive: ", current.TargetPath)
+     return
+ end
+ var dst:object := str_to_obj(current.TargetPath)
+ if hdr /= "MSCF"
+     current.LastError := to_str("Unknown payload header: ", hdr)
+     return
+ end
+ var fr:object := current.M_ApplyFrame(message, dst)
+ if fr = void
+     current.LastError := to_str("Receive did not create a frame (", current.LastSummary, ")")
+ else
+     current.LastError := to_str("Received frame: ", to_str(fr), " [", current.LastSummary, "]")
+ end
+RandomSeed: 1073747617
+UUID: a7c1e2d0-1111-4a01-9004-000000000008
+$SequenceNumber: 17

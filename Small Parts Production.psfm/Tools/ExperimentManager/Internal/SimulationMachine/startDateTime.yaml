@@ -1,0 +1,10 @@
+InternalClassType: Variable
+Coordinate3D: [11.8,-2.85,0]
+DataType: datetime
+Font: 2
+HasInitValue: false
+Name: startDateTime
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+UUID: a1406cf3-d799-4f7a-ba12-1ad27030d1a8
+$SequenceNumber: 8
+Value: 2015-1-1

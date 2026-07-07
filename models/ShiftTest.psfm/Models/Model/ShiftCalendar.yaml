@@ -1,0 +1,12 @@
+InternalClassType: ShiftCalendar
+Name: ShiftCalendar
+Coordinate3D: [13,-2,0]
+Active: true
+Origin: 46654c25-d295-42f9-b347-776c3f87e14b
+UUID: 115d0c48-bac0-4f9a-b60b-d91e29935e83
+$SequenceNumber: 7
+$ShiftPlan:
+- ["Day",6:00:00,14:00:00,true,true,true,true,true,false,false,""]
+$Resources:
+- d0e4ba50-7d15-41e2-9f4a-ade221ad7ae9
+- ee8c2179-f31e-4d98-84c4-c70c142285c8

@@ -1,0 +1,10 @@
+InternalClassType: Dialog
+Origin: 409bda39-08f1-41c7-81de-14c76e54b8a4
+UUID: b17cb9bd-a8c1-4083-916a-03df53ae8053
+$SequenceNumber: 6
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747310

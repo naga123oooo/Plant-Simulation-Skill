@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: Layers
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: bd81fb1a-f3ef-4508-ad87-0c35a666c25e
+$SequenceNumber: 1

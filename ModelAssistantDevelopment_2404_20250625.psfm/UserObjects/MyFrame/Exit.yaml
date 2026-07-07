@@ -1,0 +1,12 @@
+InternalClassType: Interface
+Coordinate3D: [4,0,0]
+Name: Exit
+Origin: 0f5aa7b2-beaa-43f7-b11d-d8d330eb22e4
+RandomSeed: 1073746194
+Side: "Right"
+UUID: 31ae69dc-3fb5-4da5-9139-23b068bd5832
+$SequenceNumber: 3
+$IconAttributes:
+ CurrIconNo: 5
+$Predecessors:
+- 9aef2ca1-d738-489e-b3ec-5f9bf55b8fc7

@@ -1,0 +1,39 @@
+InternalClassType: Source
+Coordinate3D: [-4,-1,0]
+Interval: 20
+MUSelection: "Constant"
+Name: Source_Paletts
+Number: 35
+Origin: fbfa098c-71b5-49fa-af3c-7d2bb0995986
+Path: ".MUs.Carrier"
+RandomSeed: 98
+ResourceType: "Storage"
+ShiftcalendarObject: "ShiftCalendar"
+TimeOfGeneration: "Number Adjustable"
+UUID: 5eb13d3c-1f14-4426-a149-cc580cf6b1e8
+$SequenceNumber: 21
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true
+$CustomAttributes:
+-
+ Name: init
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746915
+ Value: |+1
+  is
+  do
+  	self.~.Number := Quantity;
+  end;
+
+ UsingNewSyntax: false
+$Successors:
+-
+ $Succ: aab4c1ea-7338-43ca-81a8-8b3d8181ae67
+ Name: Connector24
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: b5757314-5182-47b8-9c34-de02a6c6ca3a
+ $SequenceNumber: 22
+InheritEntranceExitLockedOnReset: false

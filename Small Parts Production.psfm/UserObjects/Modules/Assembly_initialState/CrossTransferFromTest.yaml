@@ -1,0 +1,44 @@
+InternalClassType: Track
+BaseHeight: 0
+Coordinate3D: [2.5500000000000003,-3.4000000000000004,0]
+Length: 4
+Name: CrossTransferFromTest
+Origin: 69d8f4de-f435-47f8-8dab-a9b6047b8808
+RandomSeed: 113
+UUID: 3bcc53db-97c9-44b2-ba31-fa6c48c6d4e1
+Width: 1.2000000000000002
+$SequenceNumber: 2
+$CustomAttributes:
+-
+ Name: Init
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746990
+-
+ Name: unloadPart
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073746989
+-
+ Name: loadPart
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073746988
+-
+ Name: ready4Loading
+ ID: 4
+ $DataType: boolean
+ Value: true
+$Successors:
+-
+ $Succ: c6640247-551b-4091-a2ad-b1ae2d9124e6
+ Name: Connector5
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 28b598fe-d180-40ba-b584-e61de8ae6306
+ $SequenceNumber: 105
+$Predecessors:
+- ea393afc-9745-48d9-aa6c-a48f7e90b151
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [90,4,0]

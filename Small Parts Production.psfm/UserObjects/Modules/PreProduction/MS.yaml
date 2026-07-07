@@ -1,0 +1,24 @@
+InternalClassType: Station
+Coordinate3D: [5.15000007674098,6.70000009983778,0]
+Label: "MS"
+Name: MS
+Origin: 54049e8a-1824-44ef-87d8-6d677c3a9773
+RandomSeed: 57
+UUID: 82a7d711-ca40-44cd-b133-fe1d9997117f
+$SequenceNumber: 3
+$IconAttributes:
+ Matrix: [0,-1,1,0]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: 4d75cf18-6810-41c4-935f-e3a3fd79cd56
+ Name: Connector8
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 5eaf2d3f-479e-44d6-9b96-8532d175b597
+ $SequenceNumber: 12
+$Predecessors:
+- 8bf4b378-dc31-4547-b19c-36bea9c62be3
+InheritEntranceExitLockedOnReset: false
+$ProcImp:
+ Active: false

@@ -1,0 +1,17 @@
+InternalClassType: DataTable
+Origin: 40e86949-af56-4c2c-90f0-05339306bb6c
+UUID: bbbdf65a-aa2b-4e3b-9117-b270e77532b2
+$SequenceNumber: 32
+$CustomAttributes:
+-
+ Name: OnClose
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747594
+$Data:
+ Comment: "Specify the input values for the simulation study."
+ ShowComment: true
+ ColumnIndex: [string,3,~,"Input Values","Description"]
+ Columns:
+ - [1,string,1,"root.Buffer1.capacity"]
+ - [2,string,1,"Capacity of buffer"]

@@ -1,0 +1,26 @@
+InternalClassType: Method
+Coordinate3D: [8,-19,0]
+Name: EncryptMethod
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.22
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param MtdObj:any, password:string, bol_encrypt:boolean := True -> boolean
+ 
+ if not existsMethod(to_str(MtdObj)) then return False; end
+ 
+ if bol_encrypt
+ 	return MtdObj.encrypt(password)
+ else
+ 	return MtdObj.decrypt(password)
+ end
+RandomSeed: 1073746782
+UUID: 065eaab0-f02e-450f-8148-96ede88b6d3c
+$SequenceNumber: 3

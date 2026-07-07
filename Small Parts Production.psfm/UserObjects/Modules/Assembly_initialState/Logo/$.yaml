@@ -1,0 +1,18 @@
+InternalClassType: Frame
+Coordinate3D: [27.55,-8.6,0]
+Name: Logo
+Origin: c1b69ed8-4d88-4da4-9431-076b655dfe75
+UUID: cec03afc-8349-4a4c-a378-3439021938b4
+ZoomFactor: 1
+$SequenceNumber: 97
+$IconAttributes:
+ CurrIconNo: 1
+$CustomAttributes:
+-
+ Name: tooltip
+ ID: 1
+ DataType: string
+ Value: "Siemens Industry Sector"
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

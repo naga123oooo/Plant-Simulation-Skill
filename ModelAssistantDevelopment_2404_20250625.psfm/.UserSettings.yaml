@@ -1,0 +1,27 @@
+WindowState:
+- [057fbee2-8f52-4d80-8a35-bba8a923817e,2,false,5,252,252,522,400,0,0]
+- [8692b288-769c-4377-8b64-1958a205e651,1,false,5,252,252,548,400,0,0]
+ActiveTab: 2
+IsMaximized: true
+OpenFolders:
+- a1db96bf-377f-419e-a541-faa5e7ff28c7
+- d5289bfd-9094-42a1-b1ef-874a96c3d52e
+- ae2f9b4d-3f23-4db8-85ec-7c25620b8814
+- 156fda0b-4990-431e-b6ea-f8753d31929a
+- 894d4676-4581-403d-8bbd-b9c07abe9511
+- 25ef06ac-899c-4d4a-8202-800b7656e5bb
+- bd81fb1a-f3ef-4508-ad87-0c35a666c25e
+- 4bb2df31-e6a3-41e4-8bb0-8dbc09281033
+- 80da5449-0aa4-40bc-a16b-0ffa5ada2a44
+Breakpoints:
+-
+ Object: d31a2afc-9458-475d-903f-096561ac10a0
+ Global:
+ - 29
+-
+ Object: 0efc4f77-a45f-497c-b796-1e75b6e85237
+ Attribute: OnDragDrop
+ Global:
+ - 7
+NumberOfObjects: 432
+ModelHash: "254d3204cac4380c5bbcf9eccf1b06c048cc540d51eb3b35fe5e49053f2dab1182f41e102734aeb2242c56a69316b09a908739848b50cf5feb962324dd269054"

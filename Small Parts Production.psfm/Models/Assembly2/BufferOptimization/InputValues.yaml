@@ -1,0 +1,24 @@
+InternalClassType: DataTable
+Origin: 2f403e54-02ee-4611-9e8b-2cc6a7e858c9
+UUID: 861fd351-9acc-42d0-a1ba-4b9293faae0a
+$SequenceNumber: 36
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 10
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 10
+  -
+   Index: 1
+   DataType: integer
+ ColumnIndex: [string,2,"Control value","root.Buffer1.capacity"]
+ Columns:
+ - [0,string,8,"Exp 1","Exp 2","Exp 3","Exp 4","Exp 5","Exp 6","Exp 7","Exp 8"]

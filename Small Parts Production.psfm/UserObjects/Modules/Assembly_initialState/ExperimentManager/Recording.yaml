@@ -1,0 +1,17 @@
+InternalClassType: DataList
+Origin: 2115f8ad-10b9-4abe-8b13-78f2d1bc4509
+UUID: 0f274345-2142-4900-b618-246bb5015190
+$SequenceNumber: 4
+$CustomAttributes:
+-
+ Name: remoteErrors
+ ID: 2
+ $DataType: boolean
+ Value: false
+-
+ Name: localErrors
+ ID: 3
+ $DataType: integer
+ Value: 0
+$Data:
+ Column:

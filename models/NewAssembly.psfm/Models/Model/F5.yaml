@@ -1,0 +1,21 @@
+InternalClassType: Conveyor
+Name: F5
+Coordinate3D: [34.05,-11.0,0]
+Width: 1
+Length: 7.1415926535897931
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 39e860bc-b9c6-494f-be58-fe90ab0095ce
+$SequenceNumber: 10
+$Successors:
+-
+ $Succ: 231fa6c7-2c0d-43b1-b86b-58143855c22e
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 4ac99867-b792-4da1-8466-b486f9e3cad2
+ $SequenceNumber: 109
+$Predecessors:
+- 505c9ae6-0a13-4758-ae8c-c3e93db06e84
+$CurveSegments:
+- 0
+- [90,4,0]
+- [0,90,2,0]

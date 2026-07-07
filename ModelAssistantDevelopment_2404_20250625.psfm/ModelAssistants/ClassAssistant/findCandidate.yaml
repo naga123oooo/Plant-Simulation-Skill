@@ -1,0 +1,20 @@
+InternalClassType: Method
+Coordinate3D: [7,-17,0]
+Name: findCandidate
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : 
+ ------------------------------------------------------------
+ 
+ current.TabCandidate.delete({0,0}..{*,*})
+ current.searchFolder(Basis, "Basis")
+RandomSeed: 1073746737
+UUID: fc4953b5-217e-4512-9790-0f3907489560
+$SequenceNumber: 7

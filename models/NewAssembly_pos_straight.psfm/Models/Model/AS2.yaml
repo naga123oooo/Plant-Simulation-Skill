@@ -1,0 +1,27 @@
+InternalClassType: Station
+Name: AS2
+Coordinate3D: [23.0,-3.3,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: f94ae35e-c4a8-4e9a-9453-92e95b9d458f
+ProcTime: 30
+$SequenceNumber: 21
+$Successors:
+-
+ $Succ: 451becae-29aa-4a19-a077-a16ee8419299
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: ad5b66ee-d649-4feb-9442-69d8db8f3c84
+ $SequenceNumber: 121
+$Predecessors:
+- 8cbfab8a-9e93-44ee-a3ab-bcfb286941ba
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

@@ -1,0 +1,161 @@
+InternalClassType: Dialog
+Coordinate3D: [8,-14,0]
+Label: "ClassAttrDepulicator"
+Name: DialogClassAttrDepulicator
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: false
+UUID: 9681f4c2-5dc3-49ab-9218-aea893b7a8d4
+$SequenceNumber: 2
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746865
+ Value: |+1
+  param action: string
+  
+  var EditStr:string
+  var obj:object; var index:integer
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	?.setCheckBox("CheckBox_ChangeType" , current.Bol_AttrChangeType)
+  	?.setCheckBox("CheckBox_ChangeValue", current.Bol_AttrChangeValue)
+  
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  case "ChangeType"
+  	current.Bol_AttrChangeType := ?.GetCheckBox("CheckBox_ChangeType")
+  
+  case "ChangeValue"
+  	current.Bol_AttrChangeValue := ?.GetCheckBox("CheckBox_ChangeValue")
+  
+  case "OpenObjects"
+  	current.Objects.openDialogBox(True)
+  
+  case "ClearCandidate"
+  	current.Objects.deleteContents; current.TabCandidate.deleteContents
+  	self.~.setTable("ListView", current.TabCandidate)
+  
+  case "Insert"
+  	EditStr := self.~.getValue("InsertPathEdit")
+  	obj :=  EditStr
+  	if obj /= void
+  		current.Objects.appendRow(EditStr)
+  		current.Objects.OnPlausibility
+  	else
+  		self.~.setCaption("InsertPathEdit", "")
+  	end
+  
+  case "Delete"
+  	index := self.~.getIndex("ListView")
+  	if index /= 0
+  		current.Objects.setCursor(1,1)
+  		if current.Objects.find(current.TabCandidate[0, index])
+  			current.Objects.cutRow(current.Objects.cursorY)
+  		end
+  		--
+  		current.TabCandidate.cutRow(index)
+  		self.~.m_refreshList
+  	end
+  
+  case "Duplicate"
+  	var o_ori:object := ?.getvalue("TragetClassEdit")
+  
+  	if o_ori = void then return; end
+  
+  	current.M_DuplicateObjectAttributes(o_Ori, current.bol_AttrChangeType, current.bol_AttrChangeValue)
+  
+  end
+-
+ Name: m_refreshList
+ ID: 3556635130
+ DataType: method
+ RandomSeed: 1073746867
+ Value: "self.~.setTable(\"ListView\", current.TabCandidate)"
+$Elements:
+-
+ Type: StaticText
+ Name: "OriginClass_txt"
+ Caption: "Origin Class:"
+-
+ Type: EditText
+ Name: "TragetClassEdit"
+ Rect: [18,0,37,0]
+ DataType: 1
+ Password: false
+-
+ Type: CheckBox
+ Name: "CheckBox_ChangeType"
+ Caption: "Change Attribute Type"
+ Rect: [0,1,0,0]
+ CallbackArgument: "ChangeType"
+ IsChecked: true
+-
+ Type: CheckBox
+ Name: "CheckBox_ChangeValue"
+ Caption: "Change Attribute Value"
+ Rect: [33,1,0,0]
+ CallbackArgument: "ChangeValue"
+ IsChecked: true
+-
+ Type: StaticText
+ Name: "CopiedObjects_txt"
+ Caption: "Copied Objects:"
+ Rect: [0,2,0,0]
+-
+ Type: Button
+ Name: "ClearCandidateBtn"
+ Caption: "Clear"
+ Rect: [24,2,15,0]
+ CallbackArgument: "ClearCandidate"
+-
+ Type: Button
+ Name: "OpenObjectsBtn"
+ Caption: "Edit All"
+ Rect: [40,2,15,0]
+ CallbackArgument: "OpenObjects"
+-
+ Type: EditText
+ Name: "InsertPathEdit"
+ Rect: [0,3,45,0]
+ DataType: 1
+ Password: false
+-
+ Type: Button
+ Name: "InsertBtn"
+ Caption: "Insert"
+ Rect: [46,3,9,0]
+ CallbackArgument: "Insert"
+-
+ Type: ListView
+ Name: "ListView"
+ Rect: [0,4,45,8]
+ Table: b8a5dccf-99cc-4bfd-91dd-5f4db2838edc
+-
+ Type: Button
+ Name: "DeleteBtn"
+ Caption: "Delete"
+ Rect: [46,4,9,0]
+ CallbackArgument: "Delete"
+-
+ Type: Button
+ Name: "DuplicateBtn"
+ Caption: "Duplicate"
+ Rect: [46,11,9,0]
+ CallbackArgument: "Duplicate"
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,12,0,0]
+ Enable: false

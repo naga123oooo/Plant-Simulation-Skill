@@ -1,0 +1,8 @@
+InternalClassType: Drain
+Name: Scrap
+Coordinate3D: [72,-16,0]
+Origin: 83ea6789-70da-420d-88f3-e81570cd4876
+UUID: 0dd59f25-a057-49c7-9afd-2fff558642f3
+$SequenceNumber: 10
+$Predecessors:
+- 66d1ef44-218a-4ce5-8f52-149164a3f5a6

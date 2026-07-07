@@ -1,0 +1,49 @@
+InternalClassType: DataTable
+ChangePathCtrl:
+CloseCtrl:
+ConstructorCtrl:
+Coordinate3D: [38.1,-39.55,0]
+DestructorCtrl:
+DragDropCtrl:
+MoveInFrameCtrl:
+MoveToFolderCtrl:
+Name: Results4Rules
+OpenCtrl:
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+PlausibilityCtrl:
+RelabelCtrl:
+RenameCtrl:
+UUID: 19329b61-f726-4aa4-b462-df2dae04dc5c
+$SequenceNumber: 15
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true
+$Data:
+ Comment: "This table is needed for the determination of the mean values of output values, which are used in conditions of rules."
+ ShowComment: true
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 10
+  DataType: real
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 39
+  -
+   Index: 1
+   Width: 10
+  -
+   Index: 2
+   Width: 10
+  -
+   Index: 3
+   Width: 10
+  -
+   Index: 4
+   Width: 10
+  -
+   Index: 5
+   Width: 10
+ Columns:

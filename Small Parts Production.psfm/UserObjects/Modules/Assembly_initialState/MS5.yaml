@@ -1,0 +1,58 @@
+InternalClassType: Station
+Coordinate3D: [7.5,-3,0]
+ExitCtrl: "self.OnExit"
+ExitCtrlFront: false
+ExitCtrlRear: true
+ExitLocked: false
+Label: "MS5"
+Name: MS5
+Origin: 54049e8a-1824-44ef-87d8-6d677c3a9773
+PowerInputFailed: 0.5
+PowerInputOperational: 0.5
+PowerInputSettingUp: 0.7
+PowerInputStandby: 0.1
+PowerInputWorking: 2
+ProcTime: [Normal,1:00,15,40,1:25]
+RandomSeed: 91
+ShiftcalendarObject:
+UUID: 011bc88a-bc3c-4ec8-8c63-c7c23fe7f347
+$SequenceNumber: 37
+$IconAttributes:
+ Matrix: [-1,0,0,-1]
+ ChangedRotation: true
+ ChangedScaling: true
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746913
+ Value: |+1
+  is
+  do
+  	if EnergySavingMeasures.Value
+      then
+  		?.EnergyTargetState := "Standby";
+  	end;
+  end;
+ UsingNewSyntax: false
+$Successors:
+-
+ $Succ: 231388a6-a8d5-43d6-a446-d1f11dac2171
+ Name: Connector26
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 405286f9-c373-40bb-bbb3-e41157991728
+ $SequenceNumber: 64
+$Predecessors:
+- 98334147-a0be-4042-9cad-1a9067c5f6e2
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true
+$Failures:
+-
+ $Name: Failure
+ ID: 1
+ Interval: [Negexp,2:26:59.9999999999927]
+ Duration: [Erlang,3:00,2:07.27922061357856]
+$ProcImp:
+ Services:
+ - [~,["test",1]]

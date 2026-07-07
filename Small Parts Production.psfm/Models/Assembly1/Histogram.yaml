@@ -1,0 +1,29 @@
+InternalClassType: Chart
+InputChannels:
+ Comment: ~
+ CommonFormat: false
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  RowIndex: true
+  ShowDataType: true
+  RowFormat:
+  -
+   Index: 0
+   DataType: string
+ Columns:
+ - [0,string,9,"F1","F2","F3","F4","F5","F6","F7","F8","F9"]
+ - [1,string,9,"F1.numMU","F2.numMU","F3.numMU","F4.numMU","F5.numMU","F6.numMU","F7.numMU","F8.numMU","F9.numMU"]
+Origin: 572e74be-138b-4b1d-8af5-916b0e0e1231
+Title: "Occupation of the conveyors in Assembly 1"
+UseInputChannels: true
+UUID: d66ae019-e092-410e-944d-62b4aeadaade
+$SequenceNumber: 35
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747327
+$WindowRect: [487,392,914,445]

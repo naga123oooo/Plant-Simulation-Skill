@@ -1,0 +1,20 @@
+InternalClassType: Conveyor
+Name: F10
+Coordinate3D: [16.5,-12.0,0]
+Width: 1
+Length: 4.5
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: ce915575-4bbd-4f78-93ce-fa023303a3c6
+$SequenceNumber: 15
+$Successors:
+-
+ $Succ: 6642bf20-85c1-434c-be67-5574c2116ac6
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: fc2ba093-cf91-4ced-b6a8-f79b2c40b96d
+ $SequenceNumber: 114
+$Predecessors:
+- c1012ca0-1d19-4e5d-a1ed-e034d1ae4699
+$CurveSegments:
+- 0
+- [180,4.5,0]

@@ -1,0 +1,17 @@
+InternalClassType: DataTable
+Origin: 4f7bf9a8-2d40-4066-b797-a3d20c84b0a3
+UUID: 8b9a4b8c-dda0-4229-a2f1-019848a7db0a
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: con
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747591
+$Data:
+ Comment: |+1
+  This table shows all rules, which you defined.\r
+  Do not make any changes here.
+ ShowComment: true
+ ColumnIndex: [string,10,~,"Prio","Rules name","Condition in Table","Condition in Method","Action in Table","Action in Method","Experiment study on ","Init-Rule","Valid for Experiments"]
+ Columns:

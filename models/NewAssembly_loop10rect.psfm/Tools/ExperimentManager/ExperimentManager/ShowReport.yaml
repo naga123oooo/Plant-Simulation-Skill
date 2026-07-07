@@ -1,0 +1,17 @@
+InternalClassType: Method
+Coordinate3D: [11.5,-39.55,0]
+Name: ShowReport
+Origin: fed7ab31-047a-4a54-af6f-c7c0051dc6eb
+Program: |+1
+ -- called by: dialog and the context menu	
+ if DetailedResults.yDim = 0 
+ 	-- No experiment run was executed.
+ 	messageBox(rootfolder.Localization.getText(112),1,4) -- info
+ 	return
+ end
+ 
+ prepReport
+ ReportObject.show
+RandomSeed: 181
+UUID: 6a752146-d000-4afa-96b9-3ff3deda969f
+$SequenceNumber: 98

@@ -1,0 +1,27 @@
+InternalClassType: Station
+Name: MS3
+Coordinate3D: [44,-24,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: f49aa267-91e2-45c9-a720-e4b279accfd0
+ProcTime: 20
+$SequenceNumber: 11
+$Successors:
+-
+ $Succ: 3517aa11-3516-4b93-ae29-c8b4e37f6a2b
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: be52f567-5011-4f19-9d20-5de97b426c64
+ $SequenceNumber: 111
+$Predecessors:
+- 979a770b-cb73-4746-8716-820e8ca26e5a
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

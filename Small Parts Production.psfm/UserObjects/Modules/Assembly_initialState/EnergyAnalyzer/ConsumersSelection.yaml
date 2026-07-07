@@ -1,0 +1,38 @@
+InternalClassType: DataTable
+Origin: ede89302-0189-4c49-9b17-cf57d5c9ded1
+UUID: 795e8b5a-9957-4a6f-9db6-cc40e93215ee
+$SequenceNumber: 11
+$CustomAttributes:
+-
+ Name: OnPlausibility
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746627
+$Data:
+ Comment: " "
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 20
+  -
+   Index: 1
+   Alignment: "Right"
+   DataType: boolean
+   FormatString: "AAAAA"
+   Width: 11
+  RowFormat:
+  -
+   Index: 0
+   Alignment: "Center"
+   Hidden: false
+ ColumnIndex: [string,2,"Energy Consumers","Evaluate"]
+ Columns:
+ - [0,string,31,"AS1","AS2","AS3","AS4","AS5","F0","F1","F10","F11","F2","F3","F4","F5","F6","F7","F8","F9","Line1","Line2","MS1","MS2","MS4","MS5","PreProduction.AS6","PreProduction.AS7","PreProduction.AS8","PreProduction.F0","PreProduction.F1","PreProduction.F2","PreProduction.F3","PreProduction.MS6"]
+ - [1,boolean,31,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]

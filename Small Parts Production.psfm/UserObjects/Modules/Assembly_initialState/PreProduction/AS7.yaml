@@ -1,0 +1,20 @@
+InternalClassType: Station
+Origin: 4d75cf18-6810-41c4-935f-e3a3fd79cd56
+PowerInputFailed: 0.5
+PowerInputOperational: 0.7
+PowerInputStandby: 0.3
+PowerInputWorking: 2.5
+RandomSeed: 75
+ShiftcalendarObject: "~.ShiftCalendar"
+UUID: 61c0f6e9-942d-4781-9eda-31a5c1bc1e56
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: 6d471392-ca2c-4962-9067-3a25bce792c0
+ Origin: cc757d5b-f25e-43fc-9f28-b7b8a94ebf9d
+ UUID: 5ee078c3-b934-467c-840c-2952a33c3feb
+ $SequenceNumber: 10
+$Predecessors:
+- 8968377e-a9ef-4f62-af3c-fcefd9449938
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true

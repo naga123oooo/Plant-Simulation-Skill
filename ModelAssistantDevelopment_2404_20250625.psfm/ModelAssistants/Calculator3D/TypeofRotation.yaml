@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Coordinate3D: [15.100000000000001,-13.75,0]
+DataType: string
+Name: TypeofRotation
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: d1d976e3-6069-4af5-8ce6-2c029edef2f4
+$SequenceNumber: 2
+Value: "XYZ"

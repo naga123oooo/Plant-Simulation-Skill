@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Coordinate3D: [18,-6,0]
+DataType: boolean
+Name: IsExecuting
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: 5ad7ee0b-40f6-4880-8ab0-a6298bcd50ba
+$SequenceNumber: 8
+Value: true

@@ -1,0 +1,15 @@
+InternalClassType: Chart
+NumValues: 10000
+Origin: cf5d88fc-e361-44df-b8cc-8f9643dc2195
+Scrollbar: true
+Title: "Power Consumption"
+UseInputChannels: true
+UUID: 36334de7-9c20-43b5-9239-528335c54452
+$SequenceNumber: 8
+$CustomAttributes:
+-
+ Name: OnClose
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746630
+$WindowRect: [50,50,420,380]

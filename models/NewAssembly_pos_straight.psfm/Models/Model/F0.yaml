@@ -1,0 +1,19 @@
+InternalClassType: Conveyor
+Name: F0
+Coordinate3D: [7.0,-10.3,0]
+Width: 1
+Length: 11.14
+Speed: 1
+ObjectAngle: 49
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 17131ee8-c237-40b0-98ad-180bf228a916
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: 6997df0b-8248-4da5-bad1-0f6ef32eef53
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 4a173ec2-6187-4d19-bd85-df6b87fef19f
+ $SequenceNumber: 103
+$Predecessors:
+- fe9e77d4-46d3-4203-9a0d-60633132fba9
+- b3aefcf8-d8e9-4521-a5b1-13906b460ceb

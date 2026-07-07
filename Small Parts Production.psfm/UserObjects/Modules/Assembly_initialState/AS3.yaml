@@ -1,0 +1,34 @@
+InternalClassType: Station
+Coordinate3D: [17,-8,0]
+Label: "AS3"
+Name: AS3
+Origin: 682dd7c7-6d7b-4233-b7d5-86c4aedbccd2
+PowerInputFailed: 0.5
+PowerInputOperational: 0.7
+PowerInputStandby: 0.3
+PowerInputWorking: 2.5
+RandomSeed: 84
+ShiftcalendarObject: "ShiftCalendar"
+UUID: 7adc0277-33c3-49fa-b53f-f70a18a59559
+$SequenceNumber: 53
+$IconAttributes:
+ Matrix: [-1,0,0,-1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: 11a6512a-5c78-485e-aff2-3ad4a6c9f98a
+ Name: Connector25
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: e8694c29-beb2-45af-b77a-8b039c214d51
+ $SequenceNumber: 60
+$Predecessors:
+- 7a594211-0b15-4c83-83d4-93901e390a6e
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true
+$Failures:
+-
+ $Name: Failure
+ ID: 1
+ Interval: [Negexp,4:57:00]
+ Duration: [Erlang,3:00,2:07.27922061357854]

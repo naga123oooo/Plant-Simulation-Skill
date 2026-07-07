@@ -1,0 +1,13 @@
+InternalClassType: Variable
+BackgroundColor: 16777215
+Color: 13434880
+Comment: "last registered error handling method"
+Coordinate3D: [32.05,-2.65,0]
+DataType: object
+Font: 2
+HasInitValue: false
+Name: ModelErrorHandling
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+UUID: c4a143bd-23f5-4da0-b4e2-049cb0a4a742
+$SequenceNumber: 111
+Value: ""

@@ -1,0 +1,51 @@
+InternalClassType: Method
+Coordinate3D: [8,-26,0]
+Name: M_copyAttributes
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : set destination object`s attributes with original one`s
+ --| Parameter  : o_Ori:object:=void , o_Des:object:=void, bol_changeType:boolean := True, bol_changeValue:boolean := True
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param o_Ori:object:=void , o_Des:object:=void, bol_changeType:boolean := True, bol_changeValue:boolean := True
+ 
+ bol_changeValue := (bol_changeType AND bol_changeValue)
+ 
+ for var i := 1 to o_Ori.NumAttr
+ 	var s_Name:string := o_Ori.getAttrName(i)
+ 	var s_type:string := o_Ori.getAttrType(i)
+ 	var bol_created:boolean := True
+ 
+ 	var index:integer
+ 	if not o_Des.hasAttribute(s_Name)
+ 		o_Des.createAttr(s_Name, s_type)
+ 		index := o_Des.getAttrNo(s_Name)
+ 	else
+ 		index := o_Des.getAttrNo(s_Name)
+ 		if bol_changeType
+ 			o_Des.setAttrType(index, s_type)
+ 		end
+ 	end
+ 
+ 	if bol_changeValue
+ 		switch s_type
+ 		case "table", "list", "stack", "queue"
+ 			executeSilent(to_str(to_str(o_Ori), ".", s_Name, ".copyFormatTo(", to_str(o_Des), ".", s_Name, ")"))
+ 			executeSilent(to_str(to_str(o_Ori), ".", s_Name, ".copyContentTo(", to_str(o_Des), ".", s_Name, ")"))
+ 		case "method"
+ 			executeSilent(to_str(to_str(o_Des), ".&", s_Name, ".Program:=", to_str(o_Ori), ".&", s_Name,  ".Program"))
+ 		else
+ 			o_Des.setAttrValue(index, o_Ori.getAttrValue(i))
+ 			executeSilent(to_str(to_str(o_Des), ".", s_Name, ".HasInitValue:=", to_str(o_Ori), ".", s_Name,  ".HasInitValue"))
+ 			executeSilent(to_str(to_str(o_Des), ".", s_Name, ".InitValue:=", to_str(o_Ori), ".", s_Name,  ".InitValue"))
+ 		end
+ 	end
+ next
+RandomSeed: 1073746786
+UUID: 5c44e7c3-d597-4b0c-a3df-c5d7de42b4a1
+$SequenceNumber: 1

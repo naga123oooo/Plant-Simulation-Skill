@@ -1,0 +1,36 @@
+InternalClassType: Frame
+Coordinate3D: [23.65,13.5,0]
+Label: "WorkerUtilization"
+LockStructure: true
+Name: WorkerUtilization
+Origin: 0f4f45ec-9871-47c7-9b9c-09e556e0cff2
+UUID: 770ac22f-276c-4a06-bf47-3277ea1363f1
+ZoomFactor: 1
+$SequenceNumber: 113
+$CustomAttributes:
+-
+ Name: renameWizard
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747408
+-
+ Name: viewChart
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747407
+$GraphicObjects:
+- [R,0,0x0,0,-280,-280,340,140,0,0]
+- [T,0,0x0,0,-260,-260,"Controls",12]
+- [R,0,0x0,0,-280,-120,340,280,0,0]
+- [T,0,0x0,0,-260,-100,"Elements of the WorkerChart",12]
+- [R,0,0x0,0,80,-280,220,240,0,0]
+- [T,0,0x0,0,100,-260,"Configure the chart object",12]
+- [R,0,0x0,0,80,-20,220,180,0,0]
+- [T,0,0x0,0,100,0,"Global Variables",12]
+- [R,0,0x0,0,320,-280,160,240,0,0]
+- [T,0,0x0,0,340,-260,"Data to display",12]
+- [R,0,0x0,0,320,-20,160,180,0,0]
+- [T,0,0x0,0,340,0,"Dialog",12]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

@@ -1,0 +1,20 @@
+InternalClassType: Interface
+Coordinate3D: [-14,4.6,0]
+Name: Entry
+Origin: 6a518501-cb32-4a3e-89e8-73ee25c0c55c
+Position: 40
+RandomSeed: 585
+Side: "Top"
+UUID: 0955790b-4a2f-40b9-a50d-cc6daa58331a
+$SequenceNumber: 19
+$IconAttributes:
+ CurrIconNo: 2
+$Successors:
+-
+ $Succ: 753a98d1-572e-49ff-84a5-c9db0e855d57
+ Name: Connector14
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 6853fd73-d10f-45d0-b037-2a381e6baf5d
+ $SequenceNumber: 20
+$Predecessors:
+- 795d3edc-3a92-4694-83af-b8c4cdb928dd

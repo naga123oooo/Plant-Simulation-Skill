@@ -1,0 +1,8 @@
+InternalClassType: DataTable
+Origin: 77c88530-40d4-4118-bab3-c707659dabc6
+UUID: 573132d6-f518-47d4-96ed-cdd8041f7626
+$SequenceNumber: 17
+$Data:
+ ColumnIndex: [string,2,~,"31 Objects"]
+ Columns:
+ - [1,string,31,"F0","F1","F2","F3","F4","F5","F7","F8","F9","F11","MS5","MS2","MS1","MS4","AS5","AS1","AS2","AS3","AS4","F10","PreProduction.MS6","PreProduction.AS7","PreProduction.AS8","PreProduction.F0","PreProduction.F1","PreProduction.F2","PreProduction.F3","PreProduction.AS6","Line1","Line2","F6"]

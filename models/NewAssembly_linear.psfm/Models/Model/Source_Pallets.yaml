@@ -1,0 +1,13 @@
+InternalClassType: Source
+Name: Source_Pallets
+Coordinate3D: [48,-16,0]
+Origin: 290c1326-a7fe-4562-9acc-e33f80b85de0
+UUID: 4dd95704-f510-43d5-8b67-568f22f492d4
+Interval: 57
+$SequenceNumber: 6
+$Successors:
+-
+ $Succ: c1184e85-7262-416a-9201-74168012a468
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 7ca2116c-8c0d-47f7-9416-7cff60a2bb8d
+ $SequenceNumber: 105

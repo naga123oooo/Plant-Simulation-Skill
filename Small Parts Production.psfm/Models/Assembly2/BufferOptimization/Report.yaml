@@ -1,0 +1,18 @@
+InternalClassType: HtmlReport
+Origin: 03cb201b-3dea-4f76-88c2-30041d7878a9
+UUID: 5765e2fa-e16d-4763-83f7-6a1c420994d3
+$SequenceNumber: 127
+$CustomAttributes:
+-
+ Name: active
+ ID: 1
+ $DataType: boolean
+-
+ Name: GenerateSVGChart
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073748335
+-
+ Name: title
+ ID: 3
+ $DataType: string

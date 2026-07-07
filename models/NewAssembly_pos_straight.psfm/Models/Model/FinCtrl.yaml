@@ -1,0 +1,8 @@
+InternalClassType: Method
+Name: FinCtrl
+Coordinate3D: [4,-5,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: d0231a61-75f1-4e61-b942-9b6ab5546025
+$SequenceNumber: 42
+Program: |+1
+ current.FinishedCount := current.FinishedCount + 1

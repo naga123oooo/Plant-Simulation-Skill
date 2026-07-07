@@ -1,0 +1,17 @@
+InternalClassType: PickAndPlace
+Capacity: 1
+Origin: ea7cb5f6-ca50-4443-9df6-752fd148e316
+RandomSeed: 66
+UUID: c0ab151c-84d2-4e95-8f0a-33709f2ea50c
+$SequenceNumber: 29
+$IconAttributes:
+ CurrIconNo: 1
+$Successors:
+-
+ $Succ: 8d771054-69bd-433c-ac39-6870a13f71bc
+ Origin: 7ea69d19-3ab3-4cc2-8ed9-70a4f0f2d84c
+ UUID: 4ca0029b-09df-47ef-b7dd-42c333041f96
+ $SequenceNumber: 31
+$Predecessors:
+- be3ce705-bc51-4643-b750-a1ecfd1a7b3f
+InheritEntranceExitLockedOnReset: false

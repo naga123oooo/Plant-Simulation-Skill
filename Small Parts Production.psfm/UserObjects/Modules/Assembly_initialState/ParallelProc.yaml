@@ -1,0 +1,13 @@
+InternalClassType: ParallelStation
+Coordinate3D: [-2,8,0]
+ExitCtrl: "LoadStation.PartExitControl"
+Name: ParallelProc
+Origin: 2b7365bc-533e-4bf7-983d-b467d71f1f46
+RandomSeed: 80
+SetupAfterNPartsMode: "Before Next Part"
+SetupAfterNumParts: 0
+UUID: ff2bedd9-be6f-446f-bdc5-210ef95cdcf4
+$SequenceNumber: 65
+$Predecessors:
+- 137daa3f-b586-44fd-a45e-3ee4c0401873
+InheritEntranceExitLockedOnReset: false

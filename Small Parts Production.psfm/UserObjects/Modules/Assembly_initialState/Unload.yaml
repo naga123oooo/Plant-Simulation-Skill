@@ -1,0 +1,33 @@
+InternalClassType: DismantleStation
+Coordinate3D: [26.05,-1,0]
+DismantleMode: "Detach MUs"
+Name: Unload
+Origin: bedef70c-fb55-45ab-bd99-6f5b3a01b8a7
+RandomSeed: 65
+ResourceType: "Transport"
+Sequence: "Main MU after other MUs"
+UUID: aacd5096-864f-44ca-8194-e630d4716471
+$SequenceNumber: 71
+$IconAttributes:
+ Matrix: [-1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: f505fe9f-57e6-48e1-9130-7b4ae9870b1a
+ Name: Connector21
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: c7193ae1-f7fc-49f2-8ac1-d1baa57613ad
+ $SequenceNumber: 75
+-
+ $Succ: 81fb09f9-c490-4976-a223-f4ff4ac1427e
+ Name: Connector31
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: c924354c-549a-46f4-a1be-232f64893f7b
+ $SequenceNumber: 78
+$Predecessors:
+- 1a83a760-73d8-4220-9fda-d7c69e21aa46
+InheritEntranceExitLockedOnReset: false
+$DismantleTable:
+- [".MUs.Cap",6,2]
+- [null,-1,null]

@@ -1,0 +1,377 @@
+InternalClassType: Dialog
+Coordinate3D: [6,-11,0]
+Label: "Model Assistants"
+Name: DialogAssistants
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: false
+UUID: d2cd8cf1-5c6a-46dc-9145-3f2db0907b02
+$SequenceNumber: 1
+$IconArray:
+-
+-
+-
+-
+ Name: "AutoSave"
+ RefPoint: [15,15]
+ Size: [16,16]
+ Pixels:
+ - ////////////////////////+Orp89TS8tHP+ezs/////////fn5+Ojn////////
+ - /////////////vz867e01WdgzEg/zEg/zEg/zEg/1Gpj67u38c7MzEg//Pf3////
+ - /////////Pb22Xx1zUtC24J87sTB+Ojn+OXk7sXC2394zEg/0l9Yy0g/////////
+ - /////vz82n12zlBI8MzJ////////////////////78vI3YV/zEg/0FZO////////
+ - ////7Lq3zUtC78rH////////////////////////0FlRz1dP1Wpj342I////////
+ - ////1GRd3IN9////////////////////////////////////////////////////
+ - 9+XkzEg/78jF////+vr6UFBQR0dHv7+/////fHx8gYGB////////////////////
+ - 8c7MzEg/9+Xk////////////kZGRi4uLr6+vXl5eYWFh/////////Pb27cC9+u7t
+ - +evq7L67/Pf3////////r6+vPDw88PDwHh4eYGBgLCws8/Pz////9+PhzEg/8tHP
+ - ////////////////7OzsJCQkU1NToqKi9vb2zc3NdHR0+/v7////7sbDzEg/+evq
+ - ////////////////////////////////////////////////////24J71Wdg////
+ - ////////3ouF13Fq0lxU0l9X////////////////////////8MrIzUtC67m2////
+ - ////////zU9GzEg/24J88MjG////////////////////8MnGz1NL2nx2/vz8////
+ - ////////zEg/0l9XzEg/3IR+8MjG+Ojn+Obl7sXC3YeBzUtC2nt1/PT0////////
+ - ////+vHwzEg/8dDN6ri11GVezEg/zEg/zEg/zEg/1Gdf7b26/vz8////////////
+ - ////////+OXk/fn5////////+OXk8c7M8MzK9+Xk/v39////////////////////
+ NumAniEvents: 1
+-
+ Name: "ClassAssistant"
+ RefPoint: [15,15]
+ Size: [16,16]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////
+ - /////////////amj/tza////////////////////////////////////////////
+ - /////Y+I/YR8/WJX/Tgq/vLx////////////////////////////////////////
+ - /////Tsu/ry4/Xxz/VZK//v7////////////////////////////////////////
+ - /////T8y/////s/M//Dv6fr/2/b/2/b/2/b/2/b/2/b/2/b/2/b/2/b/7fv/////
+ - /////T8y////////////feH/GMr/GMr/GMr/GMr/GMr/GMr/GMr/GMr/i+T/////
+ - /////T8y////////////feH/GMr/GMr/GMr/GMr/GMr/GMr/GMr/GMr/i+T/////
+ - /////T8y//////////r64vT6zO/6zO/6zO/6zO/6zO/6zO/6zO/6zPP/5vn/////
+ - /////Tgq/svI/////R0O/RMD/RMD/RMD/RMD/RMD/RMD/RMD/RMD/t3a////////
+ - /////omB/npx//Tz/R0O/RMD/RMD/RMD/RMD/RMD/RMD/RMD/RMD/t3a////////
+ - /////////////////qum/qag/qag/qag/qag/qag/qag/qag/qag//Lx////////
+ - ////////////////////k+b/PNL/PNL/PNL/PNL/PNL/PNL/PNL/PNL/nen/////
+ - ////////////////////feH/GMr/GMr/GMr/GMr/GMr/GMr/GMr/GMr/i+T/////
+ - ////////////////////vvD/i+T/i+T/i+T/i+T/i+T/i+T/i+T/i+T/xfL/////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "ClassDepulicator"
+ RefPoint: [15,15]
+ Size: [16,16]
+ Pixels:
+ - /////////////////////////////////////////////////f///f//////////
+ - ////////////////////////////////////4vj/4vj/4vj/Js3/GMr/feH/////
+ - ////////////////////////////////////b97/b97/b97/GMr/GMr/feH/////
+ - ////////////////////////////////////b97/5vn/////i+T/geL/rOz/////
+ - ////56ij2npz2npz2npz7Lq3////////////b97/5vn/////////////////////
+ - ////342H1m1m2nly2nly0l9X8tHP////////b97/5vn/////////////////////
+ - ////342H2nt05J2Y5J2Y2XZv7Lq3////////b97/5vn/////qOv/qOv/1PX/////
+ - ////342H6Kyo8c7M8c7M3oqE7Lq3xfL/muj/Utf/geL/muj/Js3/GMr/feH/////
+ - ////342H23x23oiC3oiC1GVe7Lq32vb/vfD/Utf/r+3/vfD/Js3/GMr/feH/////
+ - ////342H2XZv342H342H1mpj7Lq3////////b97/5vn/////1PX/1PX/1PX/////
+ - ////342HzEg/zEg/zEg/zEg/7Lq3////////b97/5vn/////////////////////
+ - ////78TB4peR4peR4peR4peR8tHP////////b97/5vn/////////////////////
+ - ////////////////////////////////////b97/5vn/////b97/YNv/qOv/////
+ - ////////////////////////////////////feH/R9X/Utf/GMr/GMr/feH/////
+ - ////////////////////////////////////////////////SdX/OtL/i+T/////
+ - ////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "FrameEncrypt"
+ RefPoint: [15,15]
+ Size: [16,16]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////
+ - ////////6K+r02Ja1m1m9NbU////////////////wPD+QNP+ONH/nOf9////////
+ - ////8c7MzEg/zEg/zEg/zlJJ/fj4////////7fr+Js3/GMr/GMr/GMr/vO/+////
+ - ////5aSgzEg/zEg/zEg/zEg/9drY////////zvP+GMr/GMr/GMr/GMr/kOX+////
+ - ////8c7MzEg/zEg/zEg/0FZO+/Tz////////9/3/Ks7/GMr/GMr/GMr/yfP/////
+ - ////////6LWx1m1m13Rt9NnX////////////////zfP+Vtj+RdT+qOv/////////
+ - 8c/N4JON6rSx/////vz84ZWQ45uW+Ojn4vj/geL/feD+////////oen+d9/+xfH+
+ - 3IF7zEg/zUtC7L254piTzEg/zEg/6rSxoen/GMr/GMr/ed/+se3+HMr+GMr/YNr/
+ - 3IF7zEg/zEg/zEg/zEg/zEg/zEg/6rSxoen/GMr/GMr/GMr/GMr/GMr/GMr/YNr/
+ - 3IF7zEg/zEg/23535aijzEg/zEg/6rSxoen/GMr/GMr/lOX+Vdf+GMr/GMr/YNr/
+ - 3IF7zEg/1nBp9d3b0FZOzEg/zEg/6rSxoen/GMr/GMr/Js3/1PX+TNX+GMr/YNr/
+ - 3IF7zEg/zUxD7sjG3YeBzEg/zEg/6rSxoen/GMr/GMr/aNv+te7+H8z/GMr/YNr/
+ - 3IF7zEg/zEg/zUxD1nBpzEg/zEg/6rSxoen/GMr/GMr/SdX+H8z/GMr/GMr/YNr/
+ - 3IF7zEg/zEg/zEg/zEg/zEg/zEg/6rSxoen/GMr/GMr/GMr/GMr/GMr/GMr/YNr/
+ - /Pb2+u7t+u7t+u7t+u7t+u7t+u7t/Pb2+P3/6fr/6fr/6fr/6fr/6fr/6fr/7fv/
+ - ////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "Replacer"
+ RefPoint: [15,15]
+ Size: [16,16]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////6a+r5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf6a+r////
+ - ////0l9XzEg/zEg/zEg/zEg/zEg/1mpj8tHP8tHP8tHP8tHP8tHP8tHP1mpj////
+ - ////0l9XzEg/zEg/zEg/zEg/zEg/1mpj////////////////////////2XZv////
+ - ////0l9XzEg/zEg/z1NLzEg/zEg/1mpj////////4ZuW8tfV////////2XZv////
+ - ////0l9XzEg/z1NL7Lq31W1mzEg/zEg/1mpj1mpj1mpj0l9X/PTz////2XZv////
+ - ////0l9XzEg/2XZv/fv79d3b9d3b+ejn////////4piT7Lq3////////2XZv////
+ - ////0l9XzEg/zEg/6LGt0l9XzEg/1mpj/////////v7+////////////2XZv////
+ - ////0l9XzEg/zEg/zEg/zEg/zEg/1mpj////////////////////////2XZv////
+ - ////0l9XzEg/zEg/zEg/zEg/zEg/0l9X8tHP8tHP8tHP8tHP8tHP8tHP2XZv////
+ - ////6a+r5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf5aOf6a+r////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "Namer"
+ RefPoint: [15,15]
+ Size: [16,16]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////+/7/0/X/vvD/
+ - ////////////////////////////////////+/7/1PX+luf+YNr+Js3/GMr/Wdn/
+ - +dF39bUo9bUo9bUo9bUo9bUo9bUo9bUo/OrDUtf+GMr/GMr/GMr/GMr/GMr/Wdn/
+ - 98hf86gA86gA86gA86gA86gA86gA86gA++a3StX/GMr/GMr/GMr/GMr/GMr/Wdn/
+ - 98hf86gA9LQk+NF386gA+t2b86gA86gA++a3StX/GMr/Ls//j+X/GMr/GMr/Wdn/
+ - 98hf86gA9bgw++a39r0//fDT86gA86gA++a3StX/GMr/NdD/t+7/GMr/GMr/Wdn/
+ - 98hf86gA9bgw/OzH+M5v/fDT86gA86gA++a3StX/GMr/NdD/t+7/GMr/GMr/Wdn/
+ - 98hf86gA9bcs+t2b86gA/O3L86gA86gA++a3StX/GMr/MdD/s+7/GMr/GMr/Wdn/
+ - 98hf86gA86gA86gA86gA86gA86gA86gA++a3StX/GMr/GMr/GMr/GMr/GMr/Wdn/
+ - 98hf86gA86gA86gA86gA86gA86gA86gA++a3StX/GMr/GMr/GMr/GMr/GMr/Wdn/
+ - /vz3/vnv/vnv/vnv/vnv/vnv/vnv/vnv/vz35vn/per+cN3+L87+GMr/GMr/Wdn/
+ - ////////////////////////////////////////////////////4Pf+pun9nOf+
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "QuickArray"
+ RefPoint: [15,15]
+ Size: [16,16]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - /fDT/OzG/OzG/OzG/vnv/vXj/OzG/OzG/OzG/vXj/vnv/OzG/OzG/OzG/fHW////
+ - /OrD86kD86gA86gA9bo1/fbk868V86gA86gA9K8U/fTh9r1A86gA86gA86gC++a2
+ - //779bw886gA86gA86gB++i+985w86gA86gA86gA+NSD++Sx86gA86gA86gA9sBH
+ - +tuX9K8U9K8U9K8U+M5y/O7O9LAY9K8U9K8U9r1A/ffo9bYr9K8U9K8U9LQl/fTh
+ - 89PR67m267m267m29+Pi9uHg67m267m267m289PS+/Lx67m267m267m27sPA////
+ - 9+HgzlFIzEg/zEg/02Ja+e3s1GhhzEg/zEg/zUtC9dva3YmDzEg/zEg/zEg/67i1
+ - /fn51WpjzEg/zEg/zUtC89bU34+JzEg/zEg/zEg/6bGu6rWyzEg/zEg/zEg/3YaA
+ - 67m12HRt2HRt2HRt6rWx9NfV2HRt2HRt2HRt4pmU+/Dv2n122HRt2HRt2395/PTz
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ - ////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "icon10"
+ RefPoint: [7,7]
+ Size: [16,16]
+ Pixels:
+ - ////////////////////////////////////////////////////////////////
+ - ////+/v7////////////////////////////////////////////////////////
+ - ////////pqamsrS2sra7sra7srKysrKysrKysrGxsrW6sra7sbO1srKywcHB////
+ - ////////s7S2vrWmvp9yvptrvsXPvr6+vr69vsbTvqB1vp9yvbSlycvNjo6O////
+ - ////////sra8v59ywGEAwGEAvpxpvcPLvr/BvLmwwFwAwGEAvp5xyMzSk5OT////
+ - ////////sra8v6J5wGgAwG4Av3EIvcfXvcjXv4MzwGwAwGgAvqF4yMzSk5OT////
+ - ////////sra8v6J5wGgAwG8AwGMAvKySvcHFwGcAwGwAwGgAvqF4yMzSk5OT////
+ - ////////sra8v6J5wGUAvpNfwGMAvn8rvqB6wGAAvolAwGYAvqF4yMzSk5OT////
+ - ////////sra8v6J5wGQAvpVovotHwGkAwGwAvn4rvplwwGQAvqF4yMzSk5OT////
+ - ////////sra8v6J5wGUAv41VvLmwwGMAwGQAva6Xv49ZwGQAvqF4yMzSk5OT////
+ - ////////sra8v6J5wGUAv4tPvc7lv3kev3URvczgv4xQwGUAvqF4yMzSk5OT////
+ - ////////sra8v59ywF0Av4dIvcXNvcfVvcjXvcXOv4dIwF0Avp5xyMzSk5OT////
+ - ////////srS2vbSlvZxtvaqPvcDEvb28vb28vcDEvaqPvZxtvLOkyMnLk5OT////
+ - ////////sbGxyMnMx8vRx8nNx8fHx8fHx8fHx8fHx8nNx8vRxsjK1NTUi4uL////
+ - ////////wcHBj4+PlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUi4uL39/f////
+ - ////////////////////////////////////////////////////////////////
+ NumAniEvents: 1
+-
+ Name: "AutoSave_On"
+ RefPoint: [7,7]
+ Size: [16,16]
+ Pixels:
+ - /////////////////////f3/5OP8x8X6xsT65OP8////////9vb+4+L8////////
+ - ////////////+/v/qab3SUPvJBzsJBzsJBzsJBzsRT7uq6f3wL76JBzs8/L+////
+ - ////////9fT+XVfxJR3sYlzxtbL43dz83Nv8uLX4ZV/xJBzsPzjuJBzs////////
+ - ////+/v/YFrxLiftu7n5////////////////////urf5aGLyJBzsLyft////////
+ - ////qaX3JR3svrz5////////////////////////MyztMyztTUbvbmjy////////
+ - ////Rj/vZ2Hy////////////////////////////+/r+////////////////////
+ - 3t38JBzst7T4////+vr6UFBQR0dHv7+/////fHx8gYGB////////////////////
+ - wsD6JBzs4N/8////////////kZGRi4uLr6+vXl5eYWFh////////9fT+sa/46ur9
+ - 5eT9rqv49fT+////////r6+vPDw88PDwHh4eYGBgLCws8/Pz////3dv8JBzsxsT6
+ - ////////////////7OzsJCQkU1NToqKi9vb2zc3NdHR0+/v7////trT5JBzs5+b9
+ - ////////////////////////////////////////////////////Y13xSUPv////
+ - ////////cGvyUEnwOjPuPTbu////////////////////////uLX4JR3sqqf3////
+ - ////////KSHsJBzsZmHyvLn5////////////////////vrv5LyjtX1rx+/v/////
+ - ////+/v+JBzsPTbuJBzsbGbyvLn54eD84N/8t7X5a2XyJx/sYlzx7+/9////////
+ - ////7Ov9JBzsw8D6o5/3QjvuJBzsJBzsJBzsJBzsRT7uqqf3+/v/////////////
+ - ////////3t38+Pj+////////2tj8wsD6v7353t38/Pv+////////////////////
+ NumAniEvents: 1
+-
+ Name: "Calculator3D"
+ RefPoint: [7,7]
+ Transparent: true
+ Size: [16,16]
+ Pixels:
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAArOz/sO3/gIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAqOv/qOv/gIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAA+/7/hOP/iOP/gIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAA+/7/ruv9PdL+GMr/GMr/QdL+t+7+gIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAA/fTg2fL1Udb+GMr/GMr/GMr/GMr/GMr/S9X+6fr/gIAAgIAAgIAA
+ - gIAAgIAAgIAA+tyZ9K8V+diNvez1OtD9GMr/IMv+dN7+2tzh9t/egIAAgIAAgIAA
+ - gIAAgIAAgIAA+tyZ86gA86gA7a8ZeLyTduD/2tzh3oqEzUtC7Lq3gIAAgIAAgIAA
+ - gIAAgIAAgIAA+tyZ86gA86gA86gA86gA8tLLzUtCzEg/zEg/7Lq3gIAAgIAAgIAA
+ - gIAAgIAAgIAA+tyZ86gA86gA86gA86gA8MnCzEg/zEg/zEg/7Lq3gIAAgIAAgIAA
+ - gIAAgIAAgIAA+tyZ86gA86gA86gA86gA8MnCzEg/zEg/zEg/7Lq3gIAAgIAAgIAA
+ - gIAA/vrw+tmQ9bYp86gA86gA86gA86gA8MnCzEg/zEg/zEg/02Ja6bKu/fn5gIAA
+ - ++e59r5A+tyY/vz3++Os9bct86gA86gA8MnCzEg/1m5n78fE/fv66bOv1m5n89TS
+ - gIAA//z4gIAAgIAAgIAAgIAA++Ot9bcs9d7Y7sfE/v38gIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ - gIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAAgIAA
+ NumAniEvents: 1
+DifferentNumberOfIcons: 10
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747249
+ Value: |+1
+  param action: string
+  
+  
+  if strCopy(action, 1, 4) = "Open"
+  
+  	var o_Frame:object := to_str(rootFolder, ".", strOmit(action, 1, 4))
+  
+  	if o_Frame /= void
+  		o_Frame.OnOpen
+  		return
+  	end
+  end
+  
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	if rootFolder.AutoSave.IsExecuting
+  		self.~.setIcon("Img_AutoSaver", "AutoSave_On")
+  	else
+  		self.~.setIcon("Img_AutoSaver", "AutoSave")
+  	end
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  case "CopyTemplates"
+  	copyTextToClipboard(rootFolder.&Templates.Program)
+  
+  
+  
+  end
+$Elements:
+-
+ Type: Image
+ Name: "Img_AutoSaver"
+ ImageID: "AutoSave_On"
+-
+ Type: Button
+ Name: "Btn_OpenAutoSaver"
+ Caption: "Auto Saver"
+ Rect: [5,0,35,0]
+ CallbackArgument: "OpenAutoSave"
+-
+ Type: Image
+ Name: "Img_ClassAssistant"
+ Rect: [0,1,0,0]
+ ImageID: "4"
+-
+ Type: Button
+ Name: "Btn_OpenClassAssistant"
+ Caption: "Class Assistant"
+ Rect: [5,1,35,0]
+ CallbackArgument: "OpenClassAssistant"
+-
+ Type: Image
+ Name: "Img_FrameReplacer"
+ Rect: [0,2,0,0]
+ ImageID: "7"
+-
+ Type: Button
+ Name: "Btn_OpenFrameReplacer"
+ Caption: "Frame Replacer"
+ Rect: [5,2,35,0]
+ CallbackArgument: "OpenFrameReplacer"
+-
+ Type: Image
+ Name: "Img_Namer"
+ Rect: [0,3,0,0]
+ ImageID: "8"
+-
+ Type: Button
+ Name: "Btn_OpenNamer"
+ Caption: "Namer"
+ Rect: [5,3,35,0]
+ CallbackArgument: "OpenNamer"
+-
+ Type: Image
+ Name: "Img_QuickArray"
+ Rect: [0,4,0,0]
+ ImageID: "9"
+-
+ Type: Button
+ Name: "Btn_OpenQuickArray"
+ Caption: "Quick Array Tool"
+ Rect: [5,4,35,0]
+ CallbackArgument: "OpenQuickArrayTool"
+-
+ Type: Image
+ Name: "Img_FrameEncrypt"
+ Rect: [0,5,0,0]
+ ImageID: "6"
+-
+ Type: Button
+ Name: "Btn_OpenFrameEncrypt"
+ Caption: "Frame Encrypter"
+ Rect: [5,5,35,0]
+ CallbackArgument: "OpenFrameEncrypt"
+-
+ Type: Image
+ Name: "Img_ClassDepulicator"
+ Rect: [0,6,0,0]
+ ImageID: "5"
+-
+ Type: Button
+ Name: "Btn_OpenClassDepulicator"
+ Caption: "Class Attr Depulicator"
+ Rect: [5,6,35,0]
+ CallbackArgument: "OpenClassAttrDepulicator"
+-
+ Type: Image
+ Name: "Img_Calculator3D"
+ Rect: [0,7,0,0]
+ ImageID: "12"
+-
+ Type: Button
+ Name: "Btn_OpenCalculator3D"
+ Caption: "Calculator 3D"
+ Rect: [5,7,35,0]
+ CallbackArgument: "OpenCalculator3D"
+-
+ Type: Image
+ Name: "Img_CopyTemplate"
+ Rect: [0,8,0,0]
+ ImageID: "10"
+-
+ Type: Button
+ Name: "Btn_CopyTemplates"
+ Caption: "Copy Method Template"
+ Rect: [5,8,35,0]
+ CallbackArgument: "CopyTemplates"

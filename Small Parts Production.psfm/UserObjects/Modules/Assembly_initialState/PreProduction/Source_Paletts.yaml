@@ -1,0 +1,26 @@
+InternalClassType: Source
+Coordinate3D: [-13.950000207871199,6.6500000990927219,0]
+Interval: 10
+MUSelection: "Constant"
+Number: 5
+Origin: 2d54df20-df31-49c0-a6fc-4b658138431a
+Path: ".MUs.Pallet"
+RandomSeed: 67
+ResourceType: "Storage"
+ShiftcalendarObject: "~.ShiftCalendar"
+TimeOfGeneration: "Number Adjustable"
+UUID: 10f61c53-1269-459d-b4ca-4bfd3801da29
+$SequenceNumber: 21
+$CustomAttributes:
+-
+ Name: init
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746730
+$Successors:
+-
+ $Succ: 753a98d1-572e-49ff-84a5-c9db0e855d57
+ Origin: 77a6d5d9-011d-48f4-85fa-e2bec708c78a
+ UUID: 976d0d3f-9370-44e1-a9a5-8a87d6f62b3e
+ $SequenceNumber: 22
+InheritEntranceExitLockedOnReset: false

@@ -1,0 +1,132 @@
+InternalClassType: Dialog
+Label: "Advanced Settings in  'Assembly2'"
+Origin: 1190ca07-da08-44b3-bbdf-591592c7eb86
+UUID: 6248d512-f38c-4724-908c-74535423cd19
+$SequenceNumber: 16
+$CustomAttributes:
+-
+ Name: callback
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747561
+-
+ Name: VersionStr
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073747560
+-
+ Name: isNumber
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073747559
+-
+ Name: updateRules
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073747558
+-
+ Name: RuleSpecified
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073747557
+-
+ Name: RuleSelected
+ ID: 8
+ $DataType: method
+ RandomSeed: 1073747556
+-
+ Name: initRulesTab
+ ID: 9
+ $DataType: method
+ RandomSeed: 1073747555
+-
+ Name: ExpNo
+ ID: 10
+ $DataType: integer
+ Value: 1
+-
+ Name: ObservNo
+ ID: 11
+ $DataType: integer
+ Value: 1
+-
+ Name: setUserMethod
+ ID: 12
+ $DataType: method
+ RandomSeed: 1073747554
+$Elements:
+-
+ Type: TabControl
+ Name: "Tab"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Settings"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "UserMethods_Gr"
+   $Elements:
+   -
+    Type: Button
+    Name: "ConfigMethod_but"
+    Enable: false
+   -
+    Type: Button
+    Name: "SeedValues_but"
+    Enable: false
+   -
+    Type: Button
+    Name: "EvalMethod_but"
+    Enable: false
+  -
+   Type: GroupBox
+   Name: "reliability_Gr"
+   $Elements:
+   -
+    Type: EditText
+    Name: "ConfLevel_I"
+    Caption: "90"
+  -
+   Type: GroupBox
+   Name: "restore_GR"
+   $Elements:
+   -
+    Type: CheckBox
+    Name: "restore_CB"
+    IsChecked: true
+ -
+  Type: TabPage
+  Name: "Validation"
+ -
+  Type: TabPage
+  Name: "DistSim"
+ -
+  Type: TabPage
+  Name: "Rules"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "Rules_GR"
+   $Elements:
+   -
+    Type: EditText
+    Name: "Prio_Input"
+    Caption: "3"
+    Enable: false
+ -
+  Type: TabPage
+  Name: "Report"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "Descript_Gr"
+   $Elements:
+   -
+    Type: EditText
+    Name: "ProjName_Inp"
+    Caption: "Small Parts Production"
+   -
+    Type: EditText
+    Name: "ProjPers_Inp"
+    Caption: "Simulation Expert"

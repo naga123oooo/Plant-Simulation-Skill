@@ -1,0 +1,24 @@
+InternalClassType: Method
+Coordinate3D: [3,-3,0]
+Label: "On loading library"
+Name: autoexecLoadObj
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   :
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ switch MessageBox("Do you want to add Model Assistant into all frames?", 48, 2)
+ case 16
+ 	rootfolder.Assistants.M_AddAllUserMenu()
+ else
+ 	return
+ end
+RandomSeed: 1073746797
+UUID: 95fcc592-de84-46a6-986d-e0fa0ceb71ee
+$SequenceNumber: 3

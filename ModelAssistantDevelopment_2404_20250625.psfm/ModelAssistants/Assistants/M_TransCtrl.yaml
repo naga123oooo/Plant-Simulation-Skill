@@ -1,0 +1,22 @@
+InternalClassType: Method
+Coordinate3D: [14,-15,0]
+Name: M_TransCtrl
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ for var i := 1 to current.TabUserMenuOri.ydim
+ 	if current.TabUserMenuOri[2, i] /= void
+ 		current.TabUserMenu[2, i] := to_str(rootFolder, ".", current.TabUserMenuOri[2, i])
+ 	end
+ next
+RandomSeed: 1073747254
+UUID: fd5b7c94-275d-49d3-9067-7d3611edca70
+$SequenceNumber: 7

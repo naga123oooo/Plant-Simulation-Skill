@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: Cd1
+Coordinate3D: [0,-4,0]
+Width: 1
+Length: 8
+Speed: 1
+ObjectAngle: 270
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: f4e71a76-e917-4737-a9d6-7ea60cdb7e1d
+$SequenceNumber: 123
+$Successors:
+-
+ $Succ: b77ea60c-41ec-44e5-b18d-aa1e4ccb98be
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 46161691-3b51-4dc7-bd2a-1310788600e9
+ $SequenceNumber: 124
+$Predecessors:
+- b8c150d4-89b6-4373-a87a-8d16f62e26ad

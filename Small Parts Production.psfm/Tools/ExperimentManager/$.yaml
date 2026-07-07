@@ -1,0 +1,36 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: ExperimentManager
+PermitDeleteCtrl:
+RenameCtrl:
+RootFolder: true
+UUID: 775b1166-c474-4e8e-8bfa-507594ba8dd9
+$SequenceNumber: 3
+Password:
+LibInfo:
+ Name: "Experiment Manager"
+ Version: "2302.0014"
+ Description: |+1
+  Runs several experiments\r
+  with the simulation model.\r
+  $German$Experimentverwalter\r
+  Führt mehrere Experimentläufe\r
+  mit dem Simulationsmodell durch.\r
+  $Japanese$ExperimentManager\r
+  シミュレーションモデルを用いた\r
+  幾つかのエクスペリメントを実行します。\r
+  $Chinese$实验管理器\r
+  用仿真模型运行几个\r
+  试验。\r
+  $Russian$ExperimentManager\r
+  Запускает несколько экспериментов\r
+  с моделью симуляции.\r
+  $Hungarian$ExperimentManager\r
+  Több kísérlet futtatása\r
+  a szimulációs modellen.
+ AlternativePaths: "$German$.Tools.Experimentverwalter"
+ Requires3D: false
+ ProhibitAccess: false

@@ -1,0 +1,64 @@
+InternalClassType: Method
+Coordinate3D: [7,-29,0]
+Name: AutoSorter
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : sort file in order automatically
+ --| Parameter  : rootObj:object, nameSortOrder:string := "up", fileSortOrder:string := "down", IsAll:boolean := True
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.16
+ --| Programmer : 
+ ------------------------------------------------------------
+ param rootObj:object, nameSortOrder:string := "up", fileSortOrder:string := "up", IsAll:boolean := True
+ 
+ if rootObj = void then return; end
+ if rootObj.InternalClassName /= "NwObjFolder" then return; end
+ --
+ var tab: table[string, string]; tab.create
+ var tabLib: table[string, string]; tabLib.create
+ for var i := 1 to rootObj.NumNodes
+ 	var obj := rootObj.node(i)
+ 	if obj.InternalClassName /= "NwObjFolder"
+ 		tab.appendRow(to_str(obj), obj.InternalClassName)
+ 	else
+ 		if not obj.getLibraryInfo
+ 			tab.appendRow(to_str(obj), "z")
+ 		else
+ 			tabLib.appendRow(to_str(obj), obj.InternalClassName)
+ 		end
+ 	end
+ next
+ --
+ tab.sort(1, nameSortOrder); tab.sort(2, fileSortOrder)
+ tab.insertList(1, tab.ydim+1, tabLib)
+ --
+ var nwObj:object
+ if rootObj = Basis
+ 	nwObj := rootObj
+ else
+ 	nwObj := rootObj.Location.createFolder
+ end
+ --
+ for var i := 1 to tab.ydim
+ 	obj := tab[1, i]
+ 	if obj.InternalClassName = "NwObjFolder" and (IsAll or rootObj = Basis)
+ 		if not obj.getLibraryInfo
+ 			current.AutoSorter(obj, nameSortOrder, fileSortOrder, IsAll)
+ 		end
+ 	end
+ 	--
+ 	obj.moveToFolder(nwObj)
+ next
+ --
+ if rootObj /= Basis
+ 	-- delete odd
+ 	var rootName:string := rootObj.Name; rootObj.deleteObject
+ 	-- create new
+ 	nwObj.setName(rootName)
+ end
+RandomSeed: 1073746733
+UUID: a1f4a63e-2aa8-48ef-a756-ac84ea5788a9
+$SequenceNumber: 10

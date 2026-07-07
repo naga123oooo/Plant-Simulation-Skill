@@ -1,0 +1,31 @@
+InternalClassType: Method
+Coordinate3D: [6,4,0]
+Name: CB_RemoveAddress
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- called by Experiments.callback
+ 
+ var sel : integer := ?.getIndex("RemotesList")
+ if sel > 0
+ 	RemoteTable.cutRow(sel)
+ end
+ 
+ var RemoteList:list[string]
+ RemoteList.create
+ 
+ if RemoteTable.yDim < 1
+ 	RemoteList.append("  ")
+ else
+ 	for var j := RemoteTable.ydim downto 1
+ 		RemoteList.insert(1, to_str(RemoteTable[1,j]," (",RemoteTable[2,j],")"))
+ 	next
+ end
+ 
+ ?.setList("RemotesList",RemoteList)
+ ~.DistributedSimulation.updateMachinesTable(RemoteTable)
+RandomSeed: 318
+UUID: e5da0f85-f213-40d7-be47-57d6fed4c42f
+$SequenceNumber: 11
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

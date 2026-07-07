@@ -1,0 +1,299 @@
+InternalClassType: Method
+Coordinate3D: [46,-14,0]
+Name: M_ApplyFrame
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : rebuild a whole frame (MSCF) under destParent - full clone
+ --| Parameter  : payload:string, destParent:object
+ --| Return     : object (new rootObj frame, or void)
+ --| Called     : M_Paste, M_OnReceive
+ --| Call       : M_Split, M_FindByName, M_SetParam
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param payload:string, destParent:object
+ -> object
+ var FS:string := strChr(1)
+ var RS:string := strChr(2)
+ var q:string := strChr(34)
+ if destParent = void then return void end
+ var recs:string[] := current.M_Split(payload, RS)
+ if recs.Dim < 1 then return void end
+ var h:string[] := current.M_Split(recs[1], FS)
+ if h.Dim < 3 then return void end
+ var rootName:string := h[3]
+ -- source Plant version (header field 4); dialogs are gated on it: a LOWER target version cannot
+ -- safely accept a dialog object written by a HIGHER source version, so we skip them in that case
+ var srcVer:integer := 0
+ if h.Dim >= 4 then srcVer := round(str_to_num(h[4])) end
+ var dlgVerOK:boolean := version >= srcVer
+ var rp0:string := to_str(to_str(destParent), ".", rootName)
+ var pol:string := .ModelAssistants.ModelSyncCopy.OnCollision
+ var sfx:integer
+ if existsObject(rp0)
+     if pol = "skip"
+         .ModelAssistants.ModelSyncCopy.LastSummary := "skipped: target exists"
+         return void
+     elseif pol = "rename"
+         sfx := 1
+         while existsObject(to_str(rp0, "_", sfx)) and sfx < 999
+             sfx += 1
+         end
+         rootName := to_str(rootName, "_", sfx)
+         rp0 := to_str(to_str(destParent), ".", rootName)
+     else
+         str_to_obj(rp0).deleteObject
+     end
+ end
+ var rootObj:object := .MaterialFlow.Frame.derive(destParent, rootName)
+ var rootPath:string := to_str(rootObj)
+ var i:integer
+ var f:string[]
+ var cont:string
+ var contObj:object
+ var owner:object
+ var newO:object
+ var op:string
+ var fromO:object
+ var toO:object
+ var tabPath:string
+ var tabObj:object
+ var colType:string
+ var fpath:string
+ var tgt:string
+ var cO:integer := 0
+ var cM:integer := 0
+ var cV:integer := 0
+ var cT:integer := 0
+ var cY:integer := 0
+ var cC:integer := 0
+ var cMiss:integer := 0
+ var missTxt:string := ""
+ -- pass 1: sub-frames (F)
+ for i := 2 to recs.Dim
+     f := current.M_Split(recs[i], FS)
+     if f.Dim < 1 then continue end
+     if f[1] = "F" and f.Dim >= 6
+         cont := rootPath
+         if f[2] /= "" then cont := to_str(rootPath, ".", f[2]) end
+         contObj := str_to_obj(cont)
+         if contObj /= void
+             .MaterialFlow.Frame.derive(contObj, f[3])
+             executeSilent(to_str(cont, ".", f[3], ".Coordinate3D := [", f[4], ",", f[5], ",", f[6], "]"))
+         end
+     end
+ next
+ -- pass 2: leaf objects (O, M, V, T)
+ for i := 2 to recs.Dim
+     f := current.M_Split(recs[i], FS)
+     if f.Dim < 2 then continue end
+     cont := rootPath
+     if f[2] /= "" then cont := to_str(rootPath, ".", f[2]) end
+     contObj := str_to_obj(cont)
+     if contObj = void then continue end
+     switch f[1]
+     case "O"
+         if f.Dim >= 7
+             if existsObject(f[3])
+                 newO := str_to_obj(f[3]).derive(contObj, f[4])
+                 if newO /= void then executeSilent(to_str(to_str(newO), ".Coordinate3D := [", f[5], ",", f[6], ",", f[7], "]")) end
+                 cO += 1
+             else
+                 cMiss += 1
+                 missTxt := to_str(missTxt, " ", f[3])
+             end
+         end
+     case "M"
+         if f.Dim >= 7
+             .InformationFlow.&Method.derive(contObj, f[3])
+             executeSilent(to_str(cont, ".&", f[3], ".Coordinate3D := [", f[4], ",", f[5], ",", f[6], "]"))
+             .ModelAssistants.ModelSyncCopy.TmpStr := f[7]
+             executeSilent(to_str(cont, ".&", f[3], ".Program := .ModelAssistants.ModelSyncCopy.TmpStr"))
+             cM += 1
+         end
+     case "Q"
+         -- PythonModule: derive the class, set coords + PythonCode
+         if f.Dim >= 7
+             if existsObject(f[3])
+                 newO := str_to_obj(f[3]).derive(contObj, f[4])
+                 if newO /= void
+                     executeSilent(to_str(to_str(newO), ".Coordinate3D := [", f[5], ",", f[6], ",", f[7], "]"))
+                     if f.Dim >= 8
+                         .ModelAssistants.ModelSyncCopy.TmpStr := f[8]
+                         executeSilent(to_str(to_str(newO), ".PythonCode := .ModelAssistants.ModelSyncCopy.TmpStr"))
+                     end
+                     cO += 1
+                 end
+             else
+                 cMiss += 1
+                 missTxt := to_str(missTxt, " ", f[3])
+             end
+         end
+     case "V"
+         if f.Dim >= 8
+             cV += 1
+             .InformationFlow.&Variable.derive(contObj, f[3])
+             executeSilent(to_str(cont, ".&", f[3], ".Coordinate3D := [", f[4], ",", f[5], ",", f[6], "]"))
+             executeSilent(to_str(cont, ".&", f[3], ".DataType := ", q, f[7], q))
+             switch f[7]
+             case "integer"
+                 executeSilent(to_str(cont, ".", f[3], " := round(str_to_num(", q, f[8], q, "))"))
+             case "real"
+                 executeSilent(to_str(cont, ".", f[3], " := str_to_num(", q, f[8], q, ")"))
+             case "boolean"
+                 executeSilent(to_str(cont, ".", f[3], " := ", f[8]))
+             case "time"
+                 executeSilent(to_str(cont, ".", f[3], " := str_to_time(", q, f[8], q, ")"))
+             else
+                 .ModelAssistants.ModelSyncCopy.TmpStr := f[8]
+                 executeSilent(to_str(cont, ".", f[3], " := .ModelAssistants.ModelSyncCopy.TmpStr"))
+             end
+         end
+     case "T"
+         if f.Dim >= 14
+             cT += 1
+             .InformationFlow.DataTable.derive(contObj, f[3])
+             op := to_str(cont, ".", f[3])
+             executeSilent(to_str(op, ".Coordinate3D := [", f[4], ",", f[5], ",", f[6], "]"))
+             executeSilent(to_str(op, ".DataType := ", q, f[7], q))
+             executeSilent(to_str(op, ".DataTypeColumnIndex := ", q, f[8], q))
+             executeSilent(to_str(op, ".RowIndex := ", f[9]))
+             executeSilent(to_str(op, ".ColumnIndex := ", f[10]))
+             executeSilent(to_str(op, ".MaxXDim := ", f[11]))
+             executeSilent(to_str(op, ".setDataType(0, ", q, f[12], q, ")"))
+         end
+     else
+         -- ignore other record types
+     end
+ next
+ -- pass 3: column types (D) and parameters (P)
+ for i := 2 to recs.Dim
+     f := current.M_Split(recs[i], FS)
+     if f.Dim < 2 then continue end
+     cont := rootPath
+     if f[2] /= "" then cont := to_str(rootPath, ".", f[2]) end
+     contObj := str_to_obj(cont)
+     if contObj = void then continue end
+     switch f[1]
+     case "D"
+         if f.Dim >= 5
+             executeSilent(to_str(cont, ".", f[3], ".setDataType(", f[4], ", ", q, f[5], q, ")"))
+         end
+     case "P"
+         if f.Dim >= 7
+             owner := current.M_FindByName(contObj, f[3])
+             current.M_SetParam(owner, f[4], f[5], f[6], f[7])
+         end
+     else
+         -- ignore other record types
+     end
+ next
+ -- pass 4: table cells (K) and connectors (C)
+ for i := 2 to recs.Dim
+     f := current.M_Split(recs[i], FS)
+     if f.Dim < 2 then continue end
+     cont := rootPath
+     if f[2] /= "" then cont := to_str(rootPath, ".", f[2]) end
+     contObj := str_to_obj(cont)
+     if contObj = void then continue end
+     switch f[1]
+     case "K"
+         if f.Dim >= 6
+             tabPath := to_str(cont, ".", f[3])
+             tabObj := str_to_obj(tabPath)
+             if tabObj /= void
+                 colType := tabObj.getDataType(str_to_num(f[4]))
+                 switch colType
+                 case "integer"
+                     executeSilent(to_str(tabPath, "[", f[4], ",", f[5], "] := round(str_to_num(", q, f[6], q, "))"))
+                 case "real"
+                     executeSilent(to_str(tabPath, "[", f[4], ",", f[5], "] := str_to_num(", q, f[6], q, ")"))
+                 case "boolean"
+                     executeSilent(to_str(tabPath, "[", f[4], ",", f[5], "] := ", f[6]))
+                 case "time"
+                     executeSilent(to_str(tabPath, "[", f[4], ",", f[5], "] := str_to_time(", q, f[6], q, ")"))
+                 case "length"
+                     executeSilent(to_str(tabPath, "[", f[4], ",", f[5], "] := str_to_length(", q, f[6], q, ")"))
+                 else
+                     .ModelAssistants.ModelSyncCopy.TmpStr := f[6]
+                     executeSilent(to_str(tabPath, "[", f[4], ",", f[5], "] := .ModelAssistants.ModelSyncCopy.TmpStr"))
+                 end
+             end
+         end
+     case "C"
+         if f.Dim >= 4
+             fromO := current.M_FindByName(contObj, f[3])
+             toO := current.M_FindByName(contObj, f[4])
+             if fromO /= void and toO /= void
+                 .MaterialFlow.Connector.connect(fromO, toO)
+                 cC += 1
+             end
+         end
+     else
+         -- ignore other record types
+     end
+ next
+ -- pass 5: frame custom-attr methods (A) and control-method strings (G)
+ for i := 2 to recs.Dim
+     f := current.M_Split(recs[i], FS)
+     if f.Dim < 2 then continue end
+     fpath := rootPath
+     if f[2] /= "" then fpath := to_str(rootPath, ".", f[2]) end
+     if not existsObject(fpath) then continue end
+     switch f[1]
+     case "A"
+         if f.Dim >= 5
+             if f[4] = "method"
+                 executeSilent(to_str(fpath, ".createAttr(", q, f[3], q, ", ", q, "method", q, ")"))
+                 .ModelAssistants.ModelSyncCopy.TmpStr := f[5]
+                 executeSilent(to_str(fpath, ".&", f[3], ".Program := .ModelAssistants.ModelSyncCopy.TmpStr"))
+             else
+                 executeSilent(to_str(fpath, ".createAttr(", q, f[3], q, ", ", q, f[4], q, ")"))
+                 owner := str_to_obj(fpath)
+                 if owner /= void then current.M_SetParam(owner, f[3], f[4], "1", f[5]) end
+             end
+         end
+     case "G"
+         if f.Dim >= 4
+             executeSilent(to_str(fpath, ".", f[3], " := ", q, f[4], q))
+         end
+     case "W"
+         -- reference attribute (control method / object reference): point the cloned object's
+         -- attribute at the cloned (R, rebased) or original (A) target. f: W|rel|owner|attr|type|R/A|isUser|target
+         if f.Dim >= 8
+             owner := current.M_FindByName(str_to_obj(fpath), f[3])
+             if owner /= void
+                 tgt := f[8]
+                 if f[6] = "R" then tgt := to_str(rootPath, f[8]) end
+                 if existsObject(tgt)
+                     if f[7] = "1" then executeSilent(to_str(to_str(owner), ".createAttr(", q, f[4], q, ", ", q, f[5], q, ")")) end
+                     executeSilent(to_str(to_str(owner), ".", f[4], " := str_to_obj(", q, tgt, q, ")"))
+                 end
+             end
+         end
+     case "Y"
+         -- dialog: only when the target version is >= the source version (lower target cannot
+         -- safely accept a higher-version dialog object). duplicate from the source dialog's
+         -- class-library path (no runtime API to read dialog elements).
+         if f.Dim >= 4
+             if not dlgVerOK
+                 cMiss += 1
+                 missTxt := to_str(missTxt, " dialog-skipped(v", srcVer, ">", version, "):", f[3])
+             elseif existsObject(f[4])
+                 executeSilent(to_str(f[4], ".duplicate(", fpath, ", ", q, f[3], q, ")"))
+                 cY += 1
+             else
+                 cMiss += 1
+                 missTxt := to_str(missTxt, " dialog:", f[3])
+             end
+         end
+     else
+         -- ignore other record types
+     end
+ next
+ .ModelAssistants.ModelSyncCopy.LastSummary := to_str("obj=", cO, " meth=", cM, " var=", cV, " tab=", cT, " dlg=", cY, " conn=", cC, " missing=", cMiss, " srcVer=", srcVer, " tgtVer=", version, missTxt)
+ return rootObj
+RandomSeed: 1073747662
+UUID: a7c1e2d0-1111-4a01-9004-000000000015
+$SequenceNumber: 33

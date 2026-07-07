@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: LoadedCount
+Coordinate3D: [20,-30,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: 71085dbd-ae05-4893-9f72-e2a4f1bef38d
+$SequenceNumber: 38
+$DataType: integer
+Value: 0

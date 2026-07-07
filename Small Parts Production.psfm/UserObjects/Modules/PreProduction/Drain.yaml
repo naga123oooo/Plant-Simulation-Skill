@@ -1,0 +1,15 @@
+InternalClassType: Drain
+Coordinate3D: [-13.050000194460154,7.8000001162290573,0]
+Name: Drain
+Origin: 53827fee-1127-4ffe-bb09-49acbb325f59
+RandomSeed: 50
+TypeStatOn: true
+UUID: 0837183b-8604-433d-89d4-a42355ecdaa7
+$SequenceNumber: 16
+$IconAttributes:
+ Matrix: [-1,0,0,-1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Predecessors:
+- 7b4097a8-285b-4585-acce-4eb28cab1e46
+InheritEntranceExitLockedOnReset: false

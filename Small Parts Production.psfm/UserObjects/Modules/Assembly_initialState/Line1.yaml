@@ -1,0 +1,24 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [29.05,-1,0]
+Length: 2
+Name: Line1
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 64
+UUID: 50880a82-45be-42ba-b136-88d07c8fe3ae
+Width: 1
+$SequenceNumber: 72
+$Successors:
+-
+ $Succ: aacd5096-864f-44ca-8194-e630d4716471
+ Name: Connector20
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 1a83a760-73d8-4220-9fda-d7c69e21aa46
+ $SequenceNumber: 73
+$Predecessors:
+- e50de028-1c71-47bb-9a4b-8ff5d74005e5
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [180,2,0]

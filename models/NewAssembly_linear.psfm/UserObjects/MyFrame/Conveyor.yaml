@@ -1,0 +1,16 @@
+InternalClassType: Conveyor
+Coordinate3D: [-3,0,0]
+Length: 3
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+RandomSeed: 36
+UUID: 1a73b317-2d7c-4c15-b493-a9b6f3a71730
+$SequenceNumber: 2
+$Successors:
+-
+ $Succ: c89ba973-7d88-4d82-b7ba-4444fdc7a7a6
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: fc3a46e1-c88f-4677-a13a-6dc43988d985
+ $SequenceNumber: 3
+$CurveSegments:
+- 0
+- [0,3,0]

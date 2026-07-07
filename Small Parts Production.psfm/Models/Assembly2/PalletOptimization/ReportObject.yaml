@@ -1,0 +1,100 @@
+InternalClassType: HtmlReport
+Content: |+1
+ [!current, header, *]
+ # General Information
+ * Model file: F:\\PMGMaster\\Installation\\Examples\\Demo\\Small Parts Production.spp
+ * ExperimentManager: .Models.Assembly2.PalletOptimization
+ * Name of the project: Small Parts Production
+ * Person in charge: Simulation Expert
+ * Generated on: 2018/07/31 14:47:19.4300
+ * The running time was 59.1110.
+ 
+ ## Model
+ [.Models.Assembly2,*]
+ ## Overview
+ Overview of all executed experiments, their parametrizations and the mean values of the target values.
+ [.Models.Assembly2.PalletOptimization.Results]
+ Simulation effort: 8 experiments with 80 simulation runs
+ ## Values of experiments
+ ### Input values (Model parameters)
+ [.Models.Assembly2.PalletOptimization.Report_Input]
+ The input values are set by either the Table <b>ExpTable</b> or by actions of rules.
+ 
+ ### Output values (Results of the simulation study)
+ [.Models.Assembly2.PalletOptimization.Report_Output]
+ The Output values are evaluated by the table <b>ResultsTable</b> or by conditions of rules.
+ 
+ #Statistical Evaluations
+ * Statistical reliability
+ Observations per experiment: 10
+ Confidence level (%): 90
+ 
+ ##Statistics of output values
+ ### Evaluations of the output value 'Throughput'
+ [.Models.Assembly2.PalletOptimization.Chart1, 150, 100]
+ [.Models.Assembly2.PalletOptimization.DetailedResults, 0,1..6]
+ Table of the p-values of the T-test of the output value 'Throughput'
+ [.Models.Assembly2.PalletOptimization.pValues1]
+ If the p-value is smaller than a given level of significance (probability of error, for instance 0.05), then we can presume that the mean values are different with a probability of 95 %.
+ 
+ You can view the p-values for all pairs of experiments by selecting <i>Tools > Analysis of Variance</i> in the dialog of the ExperimentManager.
+ #Charts of Experiments
+ Showing the results of the first observation of each experiment
+ ## Experiment 1
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,1]]
+ ## Experiment 2
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,2]]
+ ## Experiment 3
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,3]]
+ ## Experiment 4
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,4]]
+ ## Experiment 5
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,5]]
+ ## Experiment 6
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,6]]
+ ## Experiment 7
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,7]]
+ ## Experiment 8
+ ###Chart 1 'Station Utilization'
+ [.Models.Assembly2.PalletOptimization.SVGofCharts[1,8]]
+ [.Models.Assembly2.PalletOptimization.UserReport]
+
+Label: "Small Parts Production"
+Origin: 7e72374c-2054-46f1-9eef-267825444476
+UUID: 6bb0751a-c449-4a27-b6bb-5e664d3ad5d6
+$SequenceNumber: 89
+$IconAttributes:
+ CurrIconNo: 1
+$IconArray:
+-
+-
+-
+ NumAniEvents: 1
+$CustomAttributes:
+-
+ Name: DrainStatistics
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747770
+-
+ Name: zDrainStatistics
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747769
+-
+ Name: Informations
+ ID: 4
+ $DataType: table
+ Value:
+  CommonFormat: false
+  Columns:
+  - [0,string,3,"Name of the project:","Version of the project:","Person in charge:"]
+  - [1,string,3,"Small Parts Production","Simulation Expert","Simulation Expert"]
+$WindowSize: [1009,657]

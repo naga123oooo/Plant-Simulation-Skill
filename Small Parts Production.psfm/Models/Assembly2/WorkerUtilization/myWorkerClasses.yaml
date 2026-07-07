@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: a4a1027d-5775-4816-b0f7-47ad57480e53
+UUID: 14e4a76c-2b58-4990-8fcc-22f848492c76
+$SequenceNumber: 23
+$Data:
+ ShowComment: true
+ ColumnIndex: [object,4,~,6e8f4c41-8f49-47ea-8cb6-251248867e7d,95f4753e-0e30-4e8e-b7af-20d2fbb1fc10,c017d14c-13df-4a1f-a97e-599bf32fa8e7]
+ Columns:
+ - [1,object,2,"",""]
+ - [2,object,8,"","","","","","","",""]
+ - [3,object,2,"",""]

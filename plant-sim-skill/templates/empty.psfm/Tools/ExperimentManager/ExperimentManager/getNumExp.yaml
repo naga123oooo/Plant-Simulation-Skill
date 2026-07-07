@@ -1,0 +1,21 @@
+InternalClassType: Method
+Coordinate3D: [6.95,-13.8,0]
+Name: getNumExp
+Origin: fed7ab31-047a-4a54-af6f-c7c0051dc6eb
+Program: |+1
+ -- called by: resetWizard_
+ ->integer
+ for var j := 1 to ExpTable.yDim
+ 	if ExpTable[1,j]
+ 		result += 1
+ 	end
+ next
+ if UsingRules
+ 	result := max(NumRulesExp, result)
+ end
+RandomSeed: 168
+UUID: 33c2ab32-d6ee-41da-943d-d7e6ec4b43e6
+$SequenceNumber: 110
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

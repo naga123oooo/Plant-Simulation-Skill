@@ -1,0 +1,29 @@
+InternalClassType: Station
+Coordinate3D: [7.1000001057982445,8.6500001288950443,0]
+Label: "AS6"
+Name: AS6
+Origin: 682dd7c7-6d7b-4233-b7d5-86c4aedbccd2
+PowerInputFailed: 0.5
+PowerInputOperational: 0.7
+PowerInputStandby: 0.3
+PowerInputWorking: 2.5
+RandomSeed: 463
+ShiftcalendarObject: "~.ShiftCalendar"
+UUID: 20639c6d-664e-4e7d-baf9-5ff8175375d1
+$SequenceNumber: 32
+$IconAttributes:
+ CurrIconNo: 1
+ Matrix: [0,-1,1,0]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: f80848fd-1770-47e9-8133-f775ba905ed3
+ Name: Connector3
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 1b1e0a15-7070-4710-8ea0-458b089ac437
+ $SequenceNumber: 34
+$Predecessors:
+- d71b46b3-7011-438a-a352-28a7866af4cf
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true

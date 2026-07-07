@@ -1,0 +1,17 @@
+InternalClassType: Conveyor
+Name: Conv2
+Coordinate3D: [45,-8,0]
+Width: 1
+Length: 10
+Speed: 0.1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 910c6895-f3fc-4140-80d0-110b9dd50505
+$SequenceNumber: 11
+$Successors:
+-
+ $Succ: 3bb1c2c3-dc81-4e42-9c9a-a8de73127e51
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 6ab2ac23-2231-4fab-8337-9c72ac1c5a30
+ $SequenceNumber: 110
+$Predecessors:
+- 51a41250-61b1-49ed-bfdf-cc989421672c

@@ -1,0 +1,12 @@
+InternalClassType: Workplace
+Origin: 2bd47448-d8d8-4762-b479-d96167a81d64
+RandomSeed: 149
+Station: "MS3"
+UUID: c881c03b-5c4f-4dbd-a6ba-0be8075d170a
+$SequenceNumber: 31
+$IconAttributes:
+ CurrIconNo: 0
+ Matrix: [1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true
+InheritEntranceExitLockedOnReset: false

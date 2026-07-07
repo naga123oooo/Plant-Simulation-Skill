@@ -1,0 +1,25 @@
+InternalClassType: Conveyor
+BaseHeight: 1.0000000149011612
+Coordinate3D: [7.1500002130866065,3.700000020861625,0]
+Length: 9.1415927898101383
+Name: F1
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 52
+UUID: 594a9c0b-0c88-4fc6-979e-6f8946f55b3a
+Width: 1.0000000149011612
+$SequenceNumber: 8
+$Successors:
+-
+ $Succ: 28adccd6-7a27-4d72-9a92-00dad4378752
+ Name: Connector10
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 37202485-6432-41ad-8585-23d9bf325e98
+ $SequenceNumber: 10
+$Predecessors:
+- cc757d5b-f25e-43fc-9f28-b7b8a94ebf9d
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [90,1.0000000149011612,0]
+- [0,90,2.0000000298023224,0]
+- [0,5.000000074505806,0]

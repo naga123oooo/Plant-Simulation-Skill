@@ -1,0 +1,21 @@
+InternalClassType: Checkbox
+Origin: b94e697e-98c1-44c3-8acd-42a22303deae
+UUID: 076421ab-93bc-4f8b-9ade-bc78f2456c98
+Value: true
+$SequenceNumber: 101
+$IconAttributes:
+ CurrIconNo: 0
+$CustomAttributes:
+-
+ Name: OnChangedValue
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747657
+-
+ Name: allConveyors
+ ID: 2
+ $DataType: table
+ Value:
+  CommonFormat: false
+  Columns:
+  - [1,object,17,"PreProduction.F1","PreProduction.F2","PreProduction.F3","PreProduction.F0","F0","F1","F2","F3","F4","F5","F7","F8","F9","F10","F11","Line1","Line2"]

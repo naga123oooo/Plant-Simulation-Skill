@@ -1,0 +1,9 @@
+InternalClassType: Chart
+Name: UtilChart
+Coordinate3D: [50,-2,0]
+Origin: 4eaedeef-39df-48e7-b361-445c488bd974
+UUID: 572db4ff-a0b5-447d-ad81-b29faca2ffaf
+Title: "Utilization of the stations of ExampleModel"
+ChartType: "Bars"
+DataTable: ".Models.Model.UtilData"
+$SequenceNumber: 21

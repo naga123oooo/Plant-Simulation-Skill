@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: cvTMS5
+Coordinate3D: [16,-4,0]
+Width: 1
+Length: 6
+Speed: 1
+ObjectAngle: 180
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 4af64f4e-83e6-451a-93e0-b475d1d189b2
+$SequenceNumber: 20
+$Successors:
+-
+ $Succ: cf43b291-979e-43a5-8e49-5fd5fed3ab60
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 0e62e3ab-ca1c-4c5b-a5ea-013db642488a
+ $SequenceNumber: 120
+$Predecessors:
+- 37b2e30d-163e-4d5f-8512-54a43a52a09c

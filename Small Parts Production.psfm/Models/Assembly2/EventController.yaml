@@ -1,0 +1,13 @@
+InternalClassType: EventController
+Date: 2013-1-7
+End: 1D
+LongEventInterval: 10
+Name: EventController
+Origin: 8728de92-8feb-4a3b-a48e-5ae1b50e6029
+RandomNumbersVariant: 1
+RealtimeScale: 10
+SkipLongEventIntervals: true
+UUID: 54767767-7c78-417d-930e-1bc1bc14868e
+$SequenceNumber: 20
+$IconAttributes:
+ CurrIconNo: 1

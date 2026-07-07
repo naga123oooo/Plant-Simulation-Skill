@@ -1,0 +1,24 @@
+InternalClassType: Method
+Coordinate3D: [32,-18,0]
+Name: M_StartServer
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : configure and switch on the server socket (paste target side)
+ --| Parameter  : -
+ --| Return     : -
+ --| Called     : dialog / console
+ --| Call       : -
+ --| Date       : 2026.06.07
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ current.SocketServer.On := false
+ current.SocketServer.ServerSocket := true
+ current.SocketServer.Host := current.ServerHost
+ current.SocketServer.Port := current.ServerPort
+ current.RxBuffer := ""
+ current.SocketServer.On := true
+ current.LastError := to_str("Server listening on ", current.ServerHost, ":", current.ServerPort)
+RandomSeed: 1073747618
+UUID: a7c1e2d0-1111-4a01-9004-000000000009
+$SequenceNumber: 18

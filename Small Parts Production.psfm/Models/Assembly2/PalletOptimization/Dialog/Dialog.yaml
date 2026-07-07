@@ -1,0 +1,41 @@
+InternalClassType: Dialog
+Label: "PalletOptimization"
+Origin: 80de6d14-6e85-4ed5-a8e9-7c2436c40096
+UUID: a505ab84-27c1-427e-98e1-095439ae5614
+$SequenceNumber: 15
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747848
+-
+ Name: changeChart
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073747847
+-
+ Name: useRemote
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073747846
+-
+ Name: checkDistrSim
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073747845
+$Elements:
+-
+ Type: TabControl
+ Name: "Tabs"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Def_Tab"
+ -
+  Type: TabPage
+  Name: "Evaluation_tab"
+  $Elements:
+  -
+   Type: Button
+   Name: "Chart_but"

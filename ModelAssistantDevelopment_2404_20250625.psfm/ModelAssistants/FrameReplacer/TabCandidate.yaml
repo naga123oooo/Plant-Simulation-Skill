@@ -1,0 +1,34 @@
+InternalClassType: DataTable
+Coordinate3D: [13,-8,0]
+Name: TabCandidate
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 793a16a4-3cab-4de4-a278-54a333515730
+$SequenceNumber: 4
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: boolean
+  MaxXDim: 2
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 15
+  -
+   Index: 1
+   Width: 12
+  -
+   Index: 2
+   Width: 10
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,3,"Object","Will be replaced ","Finished"]
+ Columns:

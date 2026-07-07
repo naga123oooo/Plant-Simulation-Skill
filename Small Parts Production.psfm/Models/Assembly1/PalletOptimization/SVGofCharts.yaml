@@ -1,0 +1,26 @@
+InternalClassType: DataTable
+Origin: ab533a12-37b2-48f3-ab84-765327d93311
+UUID: a0e6ac38-7011-408a-a7af-1c670b65346c
+$SequenceNumber: 88
+$CustomAttributes:
+-
+ Name: removeSVGtables
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747180
+-
+ Name: tmpTables
+ ID: 2
+ $DataType: table
+ Value:
+  CommonFormat: false
+  ColumnIndex: [string,2,~,"tablefile SVGofChart<No>"]
+  Columns:
+  - [0,string,2,"Observation 2","Observation 3"]
+-
+ Name: prepareTables
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747179
+$Data:
+ Columns:

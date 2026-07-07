@@ -1,0 +1,15 @@
+InternalClassType: Method
+Coordinate3D: [10,10,0]
+Name: openHelp
+Origin: 6739bd2e-b152-44db-b67d-c0cd3aa5424f
+Program: |+1
+ -- called by context menu and dialog
+ dialog.callback("HelpObject_Menu")
+
+RandomSeed: 70
+UUID: f073a93e-a22d-41e1-bd8d-7864d09ffada
+$SequenceNumber: 6
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true

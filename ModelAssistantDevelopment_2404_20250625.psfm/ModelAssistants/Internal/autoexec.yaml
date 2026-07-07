@@ -1,0 +1,18 @@
+InternalClassType: Method
+Coordinate3D: [3,-3,0]
+Label: "On Open"
+Name: autoexec
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ 
+ /*if .ModelAssistants.AutoSave.IsContiuned
+ 	.ModelAssistants.AutoSave.endSaveModel
+ 	.ModelAssistants.AutoSave.Dialog.Open
+ end*/
+ 
+ rootFolder.AutoSave.Dialog.Open
+ 
+ var dt_sys:datetime := sysDate
+RandomSeed: 1073746796
+UUID: d31e5cb1-09bc-4f1c-8db2-2d723918f9a1
+$SequenceNumber: 2

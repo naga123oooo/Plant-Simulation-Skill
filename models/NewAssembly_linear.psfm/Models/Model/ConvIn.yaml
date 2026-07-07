@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: ConvIn
+Coordinate3D: [4,-8,0]
+Width: 1
+Length: 6
+Speed: 1
+Accumulating: true
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 48a3e659-2bb4-4493-a3db-e7f45268b4af
+$SequenceNumber: 201
+$Successors:
+-
+ $Succ: 18d2e419-34b2-478f-8da1-fa642668e50c
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 9caa7509-6ee9-4502-ac02-eef10fcfcfcc
+ $SequenceNumber: 211
+$Predecessors:
+- 926c4d06-d96b-4475-9143-53a268df87e2

@@ -1,0 +1,17 @@
+InternalClassType: Conveyor
+Name: ConvP
+Coordinate3D: [25,-14,0]
+Width: 1
+Length: 8
+Speed: 0.1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 2275dde3-b9c3-4012-9af5-0d894d189f6c
+$SequenceNumber: 14
+$Successors:
+-
+ $Succ: a7c3aa11-b6e0-4eb0-9e2b-9ef6c92c7200
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: ebc25378-5ffa-468e-aa9e-7a5ae6f7fdf0
+ $SequenceNumber: 112
+$Predecessors:
+- 3c88f0b8-8c61-4e22-aeec-9d76039aaf12

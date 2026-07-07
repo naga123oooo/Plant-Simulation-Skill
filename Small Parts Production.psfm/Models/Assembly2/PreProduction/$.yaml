@@ -1,0 +1,11 @@
+InternalClassType: Frame
+Origin: cda94d0e-a859-4b97-a2ef-243a9ea56999
+UUID: 9403a9ac-1083-4cf5-95b8-afd53a792423
+ZoomFactor: 1
+$SequenceNumber: 69
+$GraphicObjects:
+- [R,0,0xff80ff,0,185,0,204,60,-1,0]
+- [T,0,0x0,0,214,12,"Preproduction 1",16]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

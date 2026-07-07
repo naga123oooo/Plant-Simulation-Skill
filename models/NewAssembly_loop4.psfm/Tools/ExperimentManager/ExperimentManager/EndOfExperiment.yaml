@@ -1,0 +1,15 @@
+InternalClassType: Method
+Coordinate3D: [6.7999999999999989,-20.05,0]
+Name: EndOfExperiment
+Origin: fed7ab31-047a-4a54-af6f-c7c0051dc6eb
+Program: |+1
+ -- User defined method when a non-promising scenario is detected.
+ -- The running simulation of the observation is stopped.
+ -- After executing this method the next experiment is started.
+ 
+ EventController.stop(false) -- Do not call endSim methods.
+ firstReset := true
+ &endOfSim.executeNewCallChain(true) -- stopped experiment
+RandomSeed: 175
+UUID: 1f9946a9-75ef-44d7-b18c-c3b7ee3885d1
+$SequenceNumber: 102

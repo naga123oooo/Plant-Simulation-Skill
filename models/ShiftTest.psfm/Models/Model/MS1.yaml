@@ -1,0 +1,28 @@
+InternalClassType: Station
+Name: MS1
+Coordinate3D: [10,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: ee8c2179-f31e-4d98-84c4-c70c142285c8
+ProcTime: 60
+ShiftcalendarObject: "ShiftCalendar"
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: 22552d1d-cde8-40fc-80f4-f168ad403728
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: eeff6242-4f69-44fe-8913-68b7d4c8b28e
+ $SequenceNumber: 102
+$Predecessors:
+- 0ada68fb-b1fd-4671-8946-841feb5ea25e
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

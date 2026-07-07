@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: Conv4
+Coordinate3D: [52,-8,0]
+Width: 1
+Length: 6
+Speed: 1
+Accumulating: true
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 52d87ce7-c994-4124-9fca-fbd1ee15ac8a
+$SequenceNumber: 205
+$Successors:
+-
+ $Succ: 4fadda68-3bed-419c-8ade-3a1683a81325
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 9b4a57fd-2f6e-4a4f-acfb-a46d8bad9c53
+ $SequenceNumber: 215
+$Predecessors:
+- 5f49bff5-7a9d-4de8-b502-ba8db9611c2d

@@ -1,0 +1,191 @@
+InternalClassType: Dialog
+Coordinate3D: [4,-15,0]
+Label: "Sort key Selection"
+Name: DialogSortKey
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: true
+UUID: db8b322e-358e-4e5c-bb05-3bf10a4ceef7
+$SequenceNumber: 6
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746757
+ Value: |+1
+  param action: string
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	self.~.m_RefreshList()
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  	current.TabSelectedSortKey.deleteContents
+  	current.TabSelectedSortKey.insertList(1, 1, self.~.lstSelected)
+  	current.transformObjects
+  	current.DialogNamer.m_refreshList
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  // Move
+  case "MoveUp"
+  	var selectIndex:integer := self.~.getIndex("SelectedLisBox")
+  	if selectIndex = 0 then return; end
+  	current.exchangeListRow(self.~.lstSelected, selectIndex, selectIndex-1)
+  	self.~.setList("SelectedLisBox", self.~.lstSelected)
+  case "MoveDown"
+  	selectIndex := self.~.getIndex("SelectedLisBox")
+  	if selectIndex = 0 then return; end
+  	current.exchangeListRow(self.~.lstSelected, selectIndex, selectIndex+1)
+  	self.~.setList("SelectedLisBox", self.~.lstSelected)
+  case "MoveTop"
+  	selectIndex := self.~.getIndex("SelectedLisBox")
+  	if selectIndex = 0 then return; end
+  	self.~.mMoveToEdge(selectIndex, True)
+  	self.~.setList("SelectedLisBox", self.~.lstSelected)
+  case "MoveBottom"
+  	selectIndex := self.~.getIndex("SelectedLisBox")
+  	if selectIndex = 0 then return; end
+  	self.~.mMoveToEdge(selectIndex, False)
+  	self.~.setList("SelectedLisBox", self.~.lstSelected)
+  	
+  case "CandidateSelected"
+  	var candistr:string := self.~.getValue("CandidateListBox")
+  	--
+  	self.~.lstSelected.setCursor(1)
+  	if not self.~.lstSelected.find(candistr)
+  		self.~.lstSelected.append(candistr)
+  		self.~.setList("SelectedLisBox", self.~.lstSelected)
+  	end
+  case "SelectedCancel"
+  	var Cancelstr:string := self.~.getValue("SelectedLisBox")
+  	--
+  	self.~.lstSelected.setCursor(1)
+  	if self.~.lstSelected.find(Cancelstr)
+  		self.~.lstSelected.remove(self.~.lstSelected.cursor)
+  		self.~.setList("SelectedLisBox", self.~.lstSelected)
+  	end
+  end
+-
+ Name: m_RefreshList
+ ID: 2
+ DataType: method
+ RandomSeed: 1073746756
+ Value: |+1
+  ------------------------------------------------------------
+  --| Function   : 
+  --| Parameter  : 
+  --| Return     : 
+  --| Called     : 
+  --| Call       : 
+  --| Date       : 2023.02.14
+  --| Programmer : 
+  ------------------------------------------------------------
+  
+  var CanList:list[string]; CanList.create; self.~.lstSelected.deleteContents
+  
+  CanList.insertList(1, current.TabSortKey.copy({0,1}..{0,*}))
+  self.~.setList("CandidateListBox", CanList)
+  --
+  self.~.lstSelected.insertList(1, current.TabSelectedSortKey.copy({1,1}..{1,*}))
+  self.~.setList("SelectedLisBox", self.~.lstSelected)
+-
+ Name: lstSelected
+ ID: 3
+ DataType: list
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   MaxXDim: 1
+   ShowDataType: true
+  Column:
+-
+ Name: a_bscType
+ ID: 4
+ DataType: string
+ Value: "Model"
+-
+ Name: mMoveToEdge
+ ID: 5
+ DataType: method
+ RandomSeed: 1073746755
+ Value: |+1
+  ------------------------------------------------------------
+  --| Function   : move the value to the top or bottom 
+  --| Parameter  : chaingRow:integer, bol_top:boolean := True
+  --| Return     : 
+  --| Called     : 
+  --| Call       : 
+  --| Date       : 2023.02.21
+  --| Programmer : Zhu Yi(DEDS CDM3)
+  ------------------------------------------------------------
+  param changingRow:integer, bol_top:boolean := True
+  
+  if changingRow < 1 then return; end
+  if changingRow > self.~.lstSelected.dim then return; end
+  
+  if bol_top
+  	self.~.lstSelected.insert(1, self.~.lstSelected[changingRow])
+  	self.~.lstSelected.remove(changingRow+1)
+  else
+  	self.~.lstSelected.append(self.~.lstSelected[changingRow])
+  	self.~.lstSelected.remove(changingRow)
+  end
+$Elements:
+-
+ Type: ListBox
+ Name: "CandidateListBox"
+ Caption: ["Name","Label","Xpos","Ypos","CoordinateX","CoordinateY","CoordinateZ"]
+ Rect: [0,0,30,11]
+ CallbackArgument: "CandidateSelected"
+ SelectionIndex: 4
+-
+ Type: ListBox
+ Name: "SelectedLisBox"
+ Rect: [37,0,30,11]
+ CallbackArgument: "SelectedCancel"
+ SelectionIndex: 1
+-
+ Type: Button
+ Name: "MoveTopBtn"
+ Caption: "↑"
+ Rect: [68,3,4,0]
+ CallbackArgument: "MoveTop"
+-
+ Type: Button
+ Name: "CancelSelectedBtn"
+ Caption: "<<"
+ Rect: [31,4,5,0]
+ CallbackArgument: "SelectedCancel"
+-
+ Type: Button
+ Name: "MoveUpBtn"
+ Caption: "ꓥ"
+ Rect: [68,4,4,0]
+ CallbackArgument: "MoveUp"
+-
+ Type: Button
+ Name: "SelectedBtn"
+ Caption: ">>"
+ Rect: [31,6,5,0]
+ CallbackArgument: "CandidateSelected"
+-
+ Type: Button
+ Name: "MoveDownBtn"
+ Caption: "ꓦ"
+ Rect: [68,6,4,0]
+ CallbackArgument: "MoveDown"
+-
+ Type: Button
+ Name: "MoveBottomBtn"
+ Caption: "↓"
+ Rect: [68,7,4,0]
+ CallbackArgument: "MoveBottom"

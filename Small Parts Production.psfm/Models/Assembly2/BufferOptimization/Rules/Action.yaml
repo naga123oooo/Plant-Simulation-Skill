@@ -1,0 +1,7 @@
+InternalClassType: DataTable
+Origin: 652b6717-c045-4f7d-8006-3fcc4ae8687a
+UUID: c126011c-eca6-435c-8b07-7b403d80d595
+$SequenceNumber: 3
+$Data:
+ ColumnIndex: [string,5,~,"Object","Attribute","Operator","Value"]
+ Columns:

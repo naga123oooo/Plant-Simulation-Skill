@@ -1,0 +1,19 @@
+InternalClassType: Method
+Coordinate3D: [-1,13,0]
+Name: DragDrop
+Origin: 6739bd2e-b152-44db-b67d-c0cd3aa5424f
+Program: |+1
+ param Onstring : string
+ var Onobject: object := Onstring
+ 
+ if onobject.getAttrNo("_BNanalysed") = 0
+ 	onobject.createAttr("_BNanalysed","boolean")
+ end
+ -- Should this object be considered by the bottleneck analyzer?
+ var message: string := rootfolder.Localization.getText(71)
+ OnObject._BNanalysed := messageBox(message,48,12) = 16
+RandomSeed: 65
+UUID: 3a80bd6c-b262-4545-aef3-b817ef1452d1
+$SequenceNumber: 11
+$IconAttributes:
+ CurrIconNo: 0

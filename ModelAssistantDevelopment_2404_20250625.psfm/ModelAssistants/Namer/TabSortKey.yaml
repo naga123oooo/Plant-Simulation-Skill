@@ -1,0 +1,38 @@
+InternalClassType: DataTable
+Coordinate3D: [9,-15,0]
+Name: TabSortKey
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 4b65ccee-0950-4cd8-b3a8-f948fc69bbcf
+$SequenceNumber: 7
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+  -
+   Index: 1
+   FontSize: 0
+   FontColor: 0x0
+   Color: 0xffffff
+   ReadOnly: false
+   Alignment: "Left"
+   Hidden: false
+   DataType: string
+   Width: 20
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ Columns:
+ - [0,string,7,"Name","Label","Xpos","Ypos","CoordinateX","CoordinateY","CoordinateZ"]
+ - [1,string,7,"Name","Label","Xpos","Ypos","CoordinateX","CoordinateY","CoordinateZ"]

@@ -1,0 +1,30 @@
+InternalClassType: DataTable
+Coordinate3D: [56.4148,-18.4582,0]
+Name: ProgressTable
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 1a8cb6d6-2a08-4e59-8146-d5310eeb25f4
+$SequenceNumber: 123
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 3
+  DataType: string
+  EditorReadOnly: true
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Width: 10
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+  CellFormat:
+  -
+   Index: 1
+   Rows:
+   -
+    Index: 3
+    FontColor: 0x0
+ Columns:

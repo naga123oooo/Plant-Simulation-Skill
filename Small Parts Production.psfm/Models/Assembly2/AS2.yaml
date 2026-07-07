@@ -1,0 +1,15 @@
+InternalClassType: Station
+Origin: 49bb88da-f031-4758-9678-dca2983730b8
+RandomSeed: 140
+ShiftcalendarObject:
+UUID: 5979d50e-9abe-4ebc-adc4-a823afb4bb48
+$SequenceNumber: 49
+$Successors:
+-
+ $Succ: 8f70ec31-68fd-47eb-8fb1-065b448705c4
+ Origin: f45cc89c-3aa6-40d2-a503-efc88eea22fa
+ UUID: 4856f336-5893-4e6b-8b12-07d499945637
+ $SequenceNumber: 51
+$Predecessors:
+- 3e4b576d-a21a-4d7b-85ae-37d4485e7cae
+InheritEntranceExitLockedOnReset: false

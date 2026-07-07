@@ -1,0 +1,241 @@
+InternalClassType: Dialog
+Coordinate3D: [7,-8,0]
+Label: "Frame Replacer"
+Name: DialogReplacer
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+UUID: 86330d09-87e8-4cb7-b54e-8956d043c984
+$SequenceNumber: 2
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746769
+ Value: |+1
+  param action: string
+  
+  var EditStr:string; var EditInt:integer
+  var obj:object 
+  var frameObj, changingObj, replacingObj:object
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	self.~.setCaption("FrameObjectEdit", self.~.a_targetFramePath)
+  	self.~.setCaption("ChangingClassEdit", self.~.a_changingClassPath)
+  	self.~.setCaption("ReplacingClassEdit", self.~.a_replacingClassPath)
+  	self.~.setCheckBox("MergeRadio", self.~.a_replacementMode = "Merge")
+  	self.~.setCheckBox("IsAllCheckBox", self.~.bol_All)
+  	
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  	self.~.callback("FrameObject"); self.~.callback("ChangingClass"); self.~.callback("ReplacingClass")
+  	
+  	frameObj:= self.~.a_targetFramePath
+  	current.setReplacementMode(frameObj, self.~.a_replacementMode)
+  	changingObj := self.~.a_changingClassPath; replacingObj := self.~.a_replacingClassPath; 
+  	if self.~.bol_searched
+  		current.replaceCandidate(frameObj, replacingObj, changingObj, self.~.bol_All)
+  	else
+  		current.replaceObject(frameObj, replacingObj, changingObj, self.~.bol_All)
+  	end
+  	
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  //
+  case "FrameObject"
+  	EditStr := self.~.getValue("FrameObjectEdit")
+  	obj := EditStr
+  	if obj = void 
+  		self.~.setCaption("FrameObjectEdit", self.~.a_targetFramePath)
+  	else
+  		if obj.InternalClassName /= "Network"
+  			self.~.setCaption("FrameObjectEdit", self.~.a_targetFramePath)
+  		elseif self.~.a_targetFramePath /= EditStr
+  			self.~.a_targetFramePath := EditStr
+  		end
+  	end
+  case "ChangingClass"
+  	EditStr := self.~.getValue("ChangingClassEdit")
+  	//
+  	if EditStr = "" and self.~.a_changingClassPath /= EditStr
+  		self.~.a_changingClassPath := EditStr
+  		self.~.bol_searched := False
+  		current.TabCandidate.deleteContents
+  		self.~.setTable("TabCandidateListView", current.TabCandidate)
+  		return
+  	end
+  	
+  	//
+  	obj := EditStr
+  	if obj = void 
+  		self.~.setCaption("ChangingClassEdit", self.~.a_changingClassPath)
+  	else
+  		if obj.Class /= void
+  			self.~.setCaption("ChangingClassEdit", self.~.a_changingClassPath)
+  		elseif self.~.a_changingClassPath /= EditStr
+  			self.~.a_changingClassPath := EditStr
+  			self.~.bol_searched := False
+  			current.TabCandidate.deleteContents
+  			self.~.setTable("TabCandidateListView", current.TabCandidate)
+  		end
+  	end
+  case "ReplacingClass"
+  	EditStr := self.~.getValue("ReplacingClassEdit")
+  	obj := EditStr
+  	if obj = void 
+  		self.~.setCaption("ReplacingClassEdit", self.~.a_replacingClassPath)
+  	else
+  		if obj.Class /= void
+  			self.~.setCaption("ReplacingClassEdit", self.~.a_replacingClassPath)
+  		elseif self.~.a_replacingClassPath /= EditStr
+  			self.~.a_replacingClassPath := EditStr
+  		end
+  	end
+  
+  //
+  case "Merge" 
+  	self.~.a_replacementMode := "Merge" 
+  case "Exchange"
+  	self.~.a_replacementMode := "Exchange" 
+  case "IsAll"
+  	self.~.bol_All := self.~.getCHeckBox("IsAllCheckBox")
+  	self.~.bol_searched := False
+  	current.TabCandidate.deleteContents
+  	self.~.setTable("TabCandidateListView", current.TabCandidate)
+  case "SearchCandidate"
+  	self.~.callback("FrameObject"); self.~.callback("ChangingClass"); self.~.callback("ReplacingClass")
+  	frameObj:= self.~.a_targetFramePath
+  	changingObj := self.~.a_changingClassPath; replacingObj := self.~.a_replacingClassPath; 
+  	if current.findCandidate(frameObj, replacingObj, changingObj, self.~.bol_All) 
+  		self.~.bol_searched := True
+  		self.~.setTable("TabCandidateListView", current.TabCandidate)
+  	end
+  	
+  case "TabCandidate"
+  	EditInt := self.~.getIndex("TabCandidateListView")
+  	if EditInt > 0 and EditInt < current.TabCandidate.YDim+1
+  		current.TabCandidate[1, i] := not current.TabCandidate[1, i]
+  		self.~.setTable("TabCandidateListView", current.TabCandidate)
+  	end
+  end
+-
+ Name: a_changingClassPath
+ ID: 2
+ DataType: string
+ Value: ""
+-
+ Name: a_replacingClassPath
+ ID: 3
+ DataType: string
+ Value: ""
+-
+ Name: a_targetFramePath
+ ID: 4
+ DataType: string
+ Value: ""
+-
+ Name: a_replacementMode
+ ID: 5
+ DataType: string
+ Value: "Merge"
+-
+ Name: bol_All
+ ID: 6
+ DataType: boolean
+ Value: true
+-
+ Name: bol_searched
+ ID: 7
+ DataType: boolean
+ Value: false
+$Elements:
+-
+ Type: StaticText
+ Name: "FrameObject_txt"
+ Caption: "Traget Frame:"
+-
+ Type: EditText
+ Name: "FrameObjectEdit"
+ Rect: [15,0,35,0]
+ CallbackArgument: "FrameObject"
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "ChangingObject_txt"
+ Caption: "Changing Class:"
+ Rect: [0,1,0,0]
+-
+ Type: EditText
+ Name: "ChangingClassEdit"
+ Rect: [15,1,35,0]
+ CallbackArgument: "ChangingClass"
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "ReplacingObject_txt"
+ Caption: "Replacing Class:"
+ Rect: [0,2,0,0]
+-
+ Type: EditText
+ Name: "ReplacingClassEdit"
+ Rect: [15,2,35,0]
+ CallbackArgument: "ReplacingClass"
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "Replacement_txt"
+ Caption: "Replacement mode:"
+ Rect: [0,3,0,0]
+-
+ Type: RadioButton
+ Name: "MergeRadio"
+ Caption: "Merge"
+ Rect: [18,3,0,0]
+ CallbackArgument: "Merge"
+ GroupID: 0
+ IsSelected: true
+-
+ Type: RadioButton
+ Name: "ExchangeRadio"
+ Caption: "Exchange"
+ Rect: [26,3,0,0]
+ CallbackArgument: "Exchange"
+ GroupID: 0
+-
+ Type: CheckBox
+ Name: "IsAllCheckBox"
+ Caption: "All Frame"
+ Rect: [40,3,0,0]
+ CallbackArgument: "IsAll"
+ IsChecked: true
+-
+ Type: StaticText
+ Name: "Objects_txt"
+ Caption: "Objects:"
+ Rect: [0,4,0,0]
+-
+ Type: Button
+ Name: "findCandidateBtn"
+ Caption: "Search Candidate"
+ Rect: [35,4,15,0]
+ CallbackArgument: "SearchCandidate"
+-
+ Type: ListView
+ Name: "TabCandidateListView"
+ Rect: [0,5,50,5]
+ CallbackArgument: "TabCandidate"
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,10,0,0]
+ Enable: false

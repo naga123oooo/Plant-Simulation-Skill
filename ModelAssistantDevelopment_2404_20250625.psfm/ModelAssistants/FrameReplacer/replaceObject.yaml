@@ -1,0 +1,48 @@
+InternalClassType: Method
+Coordinate3D: [7,-15,0]
+Name: replaceObject
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : replace the object in AIBot
+ --| Parameter  : FrameObj:object, replaceObj:object, targetObj:object := void, IsAll:boolean :=True
+ --| Return     : boolean
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param FrameObj:object, replaceObj:object, targetObj:object := void, IsAll:boolean :=True -> boolean
+ 
+ if FrameObj = void or replaceObj = void then return False; end
+ if FrameObj.InternalClassName /= "Network" then return False; end
+ if replaceObj.Class /= void then return False; end
+ if replaceObj = targetObj then return True; end
+ 
+ var obj:object
+ 
+ if targetObj = void
+ 	for var i := 1 to FrameObj.NumNodes
+ 		obj := FrameObj.node(i)
+ 		if obj.InternalClassName = replaceObj.InternalClassName
+ 			replaceObj.replace(obj)
+ 		elseif IsAll and obj.InternalClassName = "Network"
+ 			-- get into child AIBot and replace
+ 			current.replaceObject(obj, replaceObj, targetObj, IsAll)
+ 		end
+ 	next
+ else
+ 	if targetObj.Class /= void then return False; end
+ 	for var i := 1 to FrameObj.NumNodes
+ 		obj := FrameObj.node(i)
+ 		if obj.Class = targetObj
+ 			replaceObj.replace(obj)
+ 		elseif IsAll and obj.InternalClassName = "Network"
+ 			-- get into child AIBot and replace
+ 			current.replaceObject(obj, replaceObj, targetObj, IsAll)
+ 		end
+ 	next
+ end
+RandomSeed: 1073746770
+UUID: 6ab1ba04-ea1f-4f15-b423-75678936dc2d
+$SequenceNumber: 1

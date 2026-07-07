@@ -1,0 +1,155 @@
+InternalClassType: PythonModule
+Coordinate3D: [14,-14,0]
+Name: Py_SendRequest
+Origin: 521632f2-de83-4506-a3b6-17256ba8e647
+PythonCode: |+1
+ import os
+ import json
+ import requests
+ from pydantic import BaseModel
+
+
+ def _load_config():
+     """Load Azure OpenAI settings without hardcoding secrets.
+
+     Resolution order:
+       1. Environment variables (preferred):
+            AZURE_OPENAI_ENDPOINT
+            AZURE_OPENAI_API_KEY
+            AZURE_OPENAI_DEPLOYMENT     (optional, default "gpt-4o")
+            AZURE_OPENAI_API_VERSION    (optional, default "2024-02-15-preview")
+       2. An external JSON config file, located via the env var
+          AIBOT_CONFIG_FILE, or otherwise ~/.aibot_config.json.
+          Expected keys: endpoint, api_key, deployment, api_version.
+
+     The config file (and any file holding the key) must be kept out of
+     version control. Never commit real credentials back into this model.
+     """
+     cfg = {
+         "endpoint": os.environ.get("AZURE_OPENAI_ENDPOINT"),
+         "api_key": os.environ.get("AZURE_OPENAI_API_KEY"),
+         "deployment": os.environ.get("AZURE_OPENAI_DEPLOYMENT"),
+         "api_version": os.environ.get("AZURE_OPENAI_API_VERSION"),
+     }
+
+     if not cfg["endpoint"] or not cfg["api_key"]:
+         config_path = os.environ.get(
+             "AIBOT_CONFIG_FILE",
+             os.path.join(os.path.expanduser("~"), ".aibot_config.json"),
+         )
+         if os.path.isfile(config_path):
+             with open(config_path, "r", encoding="utf-8") as fh:
+                 file_cfg = json.load(fh)
+             for k in ("endpoint", "api_key", "deployment", "api_version"):
+                 if not cfg.get(k) and file_cfg.get(k):
+                     cfg[k] = file_cfg[k]
+
+     cfg["deployment"] = cfg["deployment"] or "gpt-4o"
+     cfg["api_version"] = cfg["api_version"] or "2024-02-15-preview"
+
+     missing = [k for k in ("endpoint", "api_key") if not cfg.get(k)]
+     if missing:
+         raise RuntimeError(
+             "Azure OpenAI configuration missing: " + ", ".join(missing) +
+             ". Set the AZURE_OPENAI_ENDPOINT / AZURE_OPENAI_API_KEY "
+             "environment variables, or provide a JSON config file via "
+             "AIBOT_CONFIG_FILE (or ~/.aibot_config.json)."
+         )
+     return cfg
+
+
+ class Item(BaseModel):
+     AutoSave: int
+     ClassAssistant: int
+     Namer: int
+     FrameReplacer: int
+     QuickArray: int
+     Others: str
+
+
+ class LLM_SiliconFlow:
+     def __call__(self, input_text: str) -> str:
+         # Azure OpenAI Service details - loaded from env / external config.
+         cfg = _load_config()
+         endpoint = cfg["endpoint"]
+         deployment = cfg["deployment"]
+         api_key = cfg["api_key"]
+         api_version = cfg["api_version"]
+         headers = {
+             "Content-Type": "application/json",
+             #  "Authorization": f"Bearer {access_token.token}"
+             "api-key": api_key
+         }
+ 
+         prompt = f"""\\
+                    对于以下文本，提取以下信息，并重新生成针对text文本对应的回复：
+ 
+                    AutoSave: 是否想要启动自动保存功能？\\
+                    如果是，则回答 1；如果不想启动，则回答 0； 如果未知或者没有提到，则回答-1。
+ 
+                    ClassAssistant: 是否想要整理文件树（Class Library）或创建新的library\\
+                    如果是，则回答 1； 如果未知或者没有提到，则回答-1。
+ 
+                    Namer: 是否想要批量命名？\\
+                    如果是，则回答 1； 如果未知或者没有提到，则回答-1。
+ 
+                    FrameReplacer: 是否想要替换功能？\\
+                    如果是，则回答 1； 如果未知或者没有提到，则回答-1。
+ 
+                    QuickArray: 是否想要阵列生成对象？\\
+                    如果是，则回答 1； 如果未知或者没有提到，则回答-1。
+ 
+                    Others: 如果提取的信息都不是回答1，生成对应文本的回复\\
+                    如果有回复，则回答对应的回复内容；如果没有回复，则回答""。
+ 
+                    将输出格式化为 JSON，包含以下键：
+                    AutoSave
+                    ClassAssistant
+                    Namer
+                    FrameReplacer
+                    QuickArray
+                    Others
+ 
+                    text: {input_text}
+                    """
+ 
+         payload = {
+             "messages": [{"role": "user", "content": prompt}],
+             "temperature": 0.7,
+             "max_tokens": 800,
+             # "top_p" : 0.95,
+             # "frequency_penalty" : 0,
+             # "presence_penalty" :0,
+             "stop": None
+         }
+ 
+         params = {
+             'api-version': api_version
+         }
+ 
+         response = requests.post(url=f"{endpoint}/openai/deployments/{deployment}/chat/completions", headers=headers,
+                                  params=params,
+                                  json=payload)
+         content = response.json()['choices'][0]['message']['content']
+ 
+         return content
+ 
+ 
+ def llm_request_to_string(input_text):
+     llm = LLM_SiliconFlow()
+     content = llm(input_text)
+ 
+     json_start = content.find("{")
+     json_end = content.rfind("}") + 1
+     json_content = content[json_start:json_end].replace("\\\\_", "_")
+ 
+     item = Item.model_validate_json(json_content)
+     # print(f"解析的物品信息：{item}")
+ 
+     json_item = item.model_dump_json()
+     # print(f"转换成json格式：{json_item}")
+     str_item = str(json_item)
+ 
+     return str_item
+UUID: b8d63c40-7e8a-4710-af02-2bac7a7e4928
+$SequenceNumber: 1

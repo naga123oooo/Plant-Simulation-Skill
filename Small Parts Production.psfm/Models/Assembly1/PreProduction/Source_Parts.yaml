@@ -1,0 +1,12 @@
+InternalClassType: Source
+Origin: a0597cae-fa48-4bff-ad64-cd8fd627ebf4
+RandomSeed: 133
+UUID: b3cb81f5-eaec-4db2-a2ce-0597a3f674f1
+$SequenceNumber: 1
+$Successors:
+-
+ $Succ: 352c3c69-ee3e-4678-b4ae-490d604500c0
+ Origin: feb05faa-a511-4b2d-89e0-03ef480def75
+ UUID: 8a212ce1-80a2-418a-8a61-6eed2f9034d4
+ $SequenceNumber: 12
+InheritEntranceExitLockedOnReset: false

@@ -1,0 +1,268 @@
+InternalClassType: Dialog
+Coordinate3D: [4,-7,0]
+DragDropCtrl:
+Label: "Namer"
+Name: DialogNamer
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+UUID: ba4b8cda-7e58-4904-87d0-af6004528b2c
+$SequenceNumber: 3
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746762
+ Value: |+1
+  param action: string
+  
+  var EditStr:String; var EditInt:Integer
+  var index:integer
+  var obj:object
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	self.~.setCaption("DefalutNameEdit", self.~.a_defaultName)
+  	self.~.setCaption("ConnectStrEdit", self.~.a_connectedString)
+  	self.~.setCaption("NoEdit", to_str(self.~.a_No))
+  	self.~.setCaption("InsertPathEdit", "")
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  	
+  	// check Name
+  	-- default name
+  	EditStr := self.~.getValue("DefalutNameEdit")
+  	var testObj:object := current.AIBot.&TestObject
+  	if testObj.setName(EditStr) 
+  		self.~.a_defaultName := EditStr
+  		testObj.setName("TestObject")
+  	else
+  		self.~.setCaption("DefalutNameEdit", self.~.a_defaultName)
+  		messageBox("Please Check if the defalut name is vaild", 1, 1)
+  		return
+  	end
+  	-- connected string
+  	EditStr := self.~.getValue("ConnectStrEdit")
+  	if EditStr = void then self.~.a_ConnectedString := ""; else self.~.a_ConnectedString := EditStr; end
+  	-- No
+  	EditInt := str_to_num(self.~.getValue("NoEdit"))
+  	if EditInt > 0 then self.~.a_No := EditInt; else 
+  		self.~.setCaption("NoEdit", to_str(self.~.a_No))
+  		messageBox("Please Check if the number is vaild", 1, 1)
+  		return
+  	end
+  	
+  	// sort and assign Name
+  	current.assignName(self.~.a_defaultName, self.~.a_connectedString, self.~.a_No)
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  case "TabCandidate"
+  
+  case "OpenObjects"
+  	current.Objects.openDialogBox(True)
+  case "ClearCandidate"
+  	current.Objects.deleteContents; current.TabCandidate.deleteContents
+  	self.~.setTable("ListView", current.TabCandidate)
+  case "Insert"
+  	EditStr := self.~.getValue("InsertPathEdit")
+  	obj :=  EditStr
+  	if obj /= void
+  		if obj.Class /= void
+  			current.Objects.appendRow(EditStr)
+  			current.Objects.OnPlausibility
+  		else
+  			--TODO@NAGA: Mention dialog
+  			self.~.setCaption("InsertPathEdit", "")
+  		end
+  	else
+  		self.~.setCaption("InsertPathEdit", "")
+  	end
+  case "MoveUp"
+  	index := self.~.getIndex("ListView")
+  	if index /= 0 
+  		current.exchangeTabRow(current.TabCandidate, index, index-1)
+  		self.~.m_refreshList
+  		if index>1 then self.~.setIndex("ListView", index-1); end
+  	end
+  case "Delete"
+  	index := self.~.getIndex("ListView")
+  	if index /= 0 
+  		current.Objects.setCursor(1,1)
+  		if current.Objects.find(current.TabCandidate[0, index])
+  			current.Objects.cutRow(current.Objects.cursorY)
+  		end
+  		--
+  		current.TabCandidate.cutRow(index)
+  		self.~.m_refreshList
+  
+  	end
+  
+  // Sort
+  case "OpenSortKey"
+  	current.DialogSortKey.Open
+  case "Sort"
+  	var methodStr:string := "current.TabCandidate.sort("
+  	for var i := 0 to current.TabCandidate.XDimIndex
+  		methodStr := methodStr + "\\"" + to_str(current.TabCandidate[i, 0]) + "\\"" + ","
+  	next
+  	methodStr := methodStr + "\\"" + self.~.a_sortType + "\\"" + ")"
+  	executeSilent(methodStr)
+  	self.~.m_refreshList
+  case "SortUp"
+  	if self.~.getValue("SortUpRadio") = "True" then self.~.a_sortType := "up"; end
+  case "SortDown"
+  	if self.~.getValue("SortDownRadio") = "True" then self.~.a_sortType := "down"; end
+  end
+-
+ Name: a_defaultName
+ ID: 2
+ DataType: string
+ Value: "Station"
+-
+ Name: a_connectedString
+ ID: 3
+ DataType: string
+ Value: "_"
+-
+ Name: a_No
+ ID: 4
+ DataType: integer
+ Value: 1
+-
+ Name: a_sortType
+ ID: 5
+ DataType: string
+ Value: "up"
+-
+ Name: m_refreshList
+ ID: 6
+ DataType: method
+ RandomSeed: 1073746761
+ Value: "self.~.setTable(\"ListView\", current.TabCandidate)"
+$Elements:
+-
+ Type: StaticText
+ Name: "DefalutName_txt"
+ Caption: "Defalut Name:"
+-
+ Type: EditText
+ Name: "DefalutNameEdit"
+ Caption: "Station"
+ Rect: [13,0,25,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "ConnectStr_txt"
+ Caption: "Connect Str:"
+ Rect: [40,0,0,0]
+-
+ Type: EditText
+ Name: "ConnectStrEdit"
+ Caption: "_"
+ Rect: [52,0,10,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "No_txt"
+ Caption: "No:"
+ Rect: [64,0,0,0]
+-
+ Type: EditText
+ Name: "NoEdit"
+ Caption: "1"
+ Rect: [69,0,6,0]
+ DataType: 4
+ Password: false
+-
+ Type: StaticText
+ Name: "Caution_txt"
+ Caption: "* Name: (Default Name)(Connected String)(No + i)"
+ Rect: [0,1,0,0]
+-
+ Type: StaticText
+ Name: "NamedObjects_txt"
+ Caption: "Named Objects:"
+ Rect: [0,2,0,0]
+-
+ Type: Button
+ Name: "ClearCandidateBtn"
+ Caption: "Clear"
+ Rect: [34,2,20,0]
+ CallbackArgument: "ClearCandidate"
+-
+ Type: Button
+ Name: "OpenObjects"
+ Caption: "Edit All"
+ Rect: [55,2,20,0]
+ CallbackArgument: "OpenObjects"
+-
+ Type: EditText
+ Name: "InsertPathEdit"
+ Rect: [0,3,65,0]
+ DataType: 1
+ Password: false
+-
+ Type: Button
+ Name: "InsertBtn"
+ Caption: "Insert"
+ Rect: [66,3,9,0]
+ CallbackArgument: "Insert"
+-
+ Type: ListView
+ Name: "ListView"
+ Rect: [0,4,65,8]
+ CallbackArgument: "TabCandidate"
+ Table: 0efc4f77-a45f-497c-b796-1e75b6e85237
+ SelectionIndex: 1
+-
+ Type: Button
+ Name: "MoveUpBtn"
+ Caption: "Move Up"
+ Rect: [66,4,9,0]
+ CallbackArgument: "MoveUp"
+-
+ Type: Button
+ Name: "DeleteBtn"
+ Caption: "Delete"
+ Rect: [66,5,9,0]
+ CallbackArgument: "Delete"
+-
+ Type: Button
+ Name: "OpenSortKeyBtn"
+ Caption: "<SortKey"
+ Rect: [66,8,9,0]
+ CallbackArgument: "OpenSortKey"
+-
+ Type: Button
+ Name: "SortBtn"
+ Caption: "Sort"
+ Rect: [66,9,9,0]
+ CallbackArgument: "Sort"
+-
+ Type: RadioButton
+ Name: "SortUpRadio"
+ Caption: "Up"
+ Rect: [66,10,0,0]
+ CallbackArgument: "SortUp"
+ GroupID: 0
+ IsSelected: true
+-
+ Type: RadioButton
+ Name: "SortDownRadio"
+ Caption: "Down"
+ Rect: [66,11,0,0]
+ CallbackArgument: "SortDown"
+ GroupID: 0
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,12,0,0]
+ Enable: false

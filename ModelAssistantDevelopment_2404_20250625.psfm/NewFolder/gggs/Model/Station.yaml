@@ -1,0 +1,15 @@
+InternalClassType: Station
+Coordinate3D: [15,-8,0]
+Origin: 4ff1b6a5-d156-4101-b41d-7c94d0b5afc2
+RandomSeed: 1073746197
+UUID: 815d3ff0-2a43-461d-951e-544abbc94fcc
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: 59eabb17-e871-4ed8-84fb-c7db1b2ac0ba
+ Name: Connector1
+ Origin: 974ca334-7e74-431e-8fb6-81cb24bb9404
+ UUID: 85cec2fb-6a65-43a6-b1f5-5e5bcdc76a1b
+ $SequenceNumber: 6
+$Predecessors:
+- 1a2945e4-c052-4b38-af9c-d2ca151b62b2

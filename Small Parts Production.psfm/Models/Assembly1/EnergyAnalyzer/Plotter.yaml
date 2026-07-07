@@ -1,0 +1,18 @@
+InternalClassType: Chart
+FeedRate: 6
+Label: "Energy Analyzer in the Frame 'Assembly1'"
+NumValues: 10000
+Origin: cf5d88fc-e361-44df-b8cc-8f9643dc2195
+Scrollbar: true
+Title: "Power Input"
+UseInputChannels: true
+UUID: 6c9e3d45-4486-4c21-89e3-b5f81c6cd08c
+XRange: 1:00:00
+$SequenceNumber: 8
+$CustomAttributes:
+-
+ Name: OnClose
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747018
+$WindowRect: [51,365,560,319]

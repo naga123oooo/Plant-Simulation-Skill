@@ -1,0 +1,38 @@
+InternalClassType: Method
+Coordinate3D: [9.1,-1.85,0]
+Name: prepareRemoteProcess
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- called by CreateProcess after creation of the remote process
+ -- It is running on the simulation machine (as a remote process)
+ var WizObj:object := ~
+ closeAllWindows
+ 
+ if WizObj.RemoteLowerPrio
+ 	SetProcessPriorityToBelowNormal(true)
+ end
+ 
+ if NOT ~.simulateWithAnimation
+ 	animation(false)
+ end
+ closeConsole(true)
+ 
+ var pathStr:string := to_str(WizObj,".state")
+ if existsObject(pathStr)
+ 	str_to_obj(pathStr).value := "ready"
+ end
+ 
+ if eventController /= void
+ 	eventController.SummaryReport := false
+ 	eventController.RealTime := false
+ 	-- set the attribute ExperimentManager of the EventController in the remote simulation models
+ 	eventController.ExperimentManager := WizObj
+ end;
+ 
+ setErrorHandler(&ErrorHandling)
+RandomSeed: 340
+UUID: 4b7dd454-fc50-4ab9-93aa-b430fc7ca058
+$SequenceNumber: 7
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

@@ -1,0 +1,11 @@
+InternalClassType: Variable
+Coordinate3D: [39,-31,0]
+DataType: boolean
+Font: 2
+HasInitValue: false
+Name: ExpRunFromRandomDesign
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+ShowDataType: false
+UUID: 2e1bdb96-bfc6-4845-a404-f61a97c0e4e5
+$SequenceNumber: 59
+Value: false

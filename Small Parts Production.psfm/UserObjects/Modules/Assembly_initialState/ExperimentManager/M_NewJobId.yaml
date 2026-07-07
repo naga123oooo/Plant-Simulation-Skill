@@ -1,0 +1,11 @@
+InternalClassType: Method
+Origin: ecdec564-f716-46ba-832f-dd9d7d322d2e
+RandomSeed: 1073746890
+UUID: eca91c7d-4409-493c-8999-13e467b7d836
+$SequenceNumber: 13
+$CustomAttributes:
+-
+ Name: infoBoxOpen
+ ID: 1
+ $DataType: boolean
+ Value: false

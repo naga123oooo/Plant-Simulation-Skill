@@ -1,0 +1,18 @@
+InternalClassType: Method
+Coordinate3D: [22,-15,0]
+Name: M_CloseAllUserMenu
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : Delete user-menu and icon
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2024.12.31
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ current.M_findFrameCandidate(Basis, False)
+RandomSeed: 1073747462
+UUID: 3cff25a3-d943-499a-a686-6272e6829393
+$SequenceNumber: 10

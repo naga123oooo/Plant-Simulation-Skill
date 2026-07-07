@@ -1,0 +1,32 @@
+InternalClassType: DataTable
+Origin: 74851185-aa05-4581-8236-cfe797b719f3
+UUID: 0466c25d-4365-4091-b70b-c5b65ec31dd7
+$SequenceNumber: 19
+$CustomAttributes:
+-
+ Name: closeDesignTab
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747608
+-
+ Name: openDesignTab
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747607
+-
+ Name: selectResultValue
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747606
+-
+ Name: prepDesignTab
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073747605
+-
+ Name: generateDesign
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073747604
+$Data:
+ ShowComment: true

@@ -1,0 +1,42 @@
+InternalClassType: Method
+Coordinate3D: [4,-19,0]
+Name: exchangeTabRow
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : exchange the two rows in table
+ --| Parameter  : tabObj:object, changingRow:integer, exchangingRow:integer
+ --| Return     : boolean
+ --| Called     : Dialog.callback
+ --| Call       : 
+ --| Date       : 2023.02.20
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param tabObj:object, changingRow:integer, exchangingRow:integer -> boolean
+ 
+ -- defence
+ if tabObj = void then return False; end
+ if tabObj.internalClassName /= "NwList2D" then return False; end
+ if changingRow<1 or exchangingRow<1 then return False; end
+ if changingRow>max(tabObj.ydim, tabObj.ydimIndex) then return False; end 
+ if exchangingRow>max(tabObj.ydim, tabObj.ydimIndex) then return False; end
+ if changingRow = exchangingRow then return True; end
+ 
+ -- 
+ var minRow, maxRow:integer
+ minRow := min(changingRow, exchangingRow); maxRow := max(changingRow, exchangingRow)
+ --
+ tabObj.insertRow(maxRow)
+ if tabObj.ColumnIndex
+ 	tabObj.copyRangeTo({0, minRow}..{*, minRow}, tabObj, 0, maxRow)
+ 	tabObj.copyRangeTo({0, maxRow+1}..{*, maxRow+1}, tabObj, 0, minRow)
+ else
+ 	tabObj.copyRangeTo({1, minRow}..{*, minRow}, tabObj, 1, maxRow)
+ 	tabObj.copyRangeTo({1, maxRow+1}..{*, maxRow+1}, tabObj, 1, minRow)
+ end
+ tabObj.cutRow(maxRow+1)
+ 
+ return True
+RandomSeed: 1073746754
+UUID: beafbfd6-9da0-4558-9c45-da382e31b2ae
+$SequenceNumber: 9

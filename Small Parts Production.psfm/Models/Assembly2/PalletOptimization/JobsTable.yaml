@@ -1,0 +1,7 @@
+InternalClassType: DataTable
+Origin: 06c1f716-4d48-4f1e-bafb-21be1a3d7f27
+UUID: cb938d93-5590-45a1-a012-d9c45066c40c
+$SequenceNumber: 8
+$Data:
+ ColumnIndex: [string,8,~,"Experiment","Observation","State","Simulation machine (No)","Start","End","Running time "]
+ Columns:

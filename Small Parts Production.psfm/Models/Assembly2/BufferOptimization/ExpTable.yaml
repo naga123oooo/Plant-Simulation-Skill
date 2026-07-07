@@ -1,0 +1,47 @@
+InternalClassType: DataTable
+Origin: 4d55eba6-e183-48d4-8066-8d1b42025a38
+UUID: c7095ff1-3599-4a04-b4a3-c2c843edcfe2
+$SequenceNumber: 40
+$CustomAttributes:
+-
+ Name: getExpString
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747579
+-
+ Name: getExpID
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073748258
+$Data:
+ Comment: |+1
+  Enter the input values for each experiment.\r
+  If you want to run single experiments and preserve already simulated experiments, mark the experiments with true and false, respectively.
+ ShowComment: true
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 9
+  -
+   Index: 1
+   Alignment: "Center"
+   DataType: boolean
+   FormatString: "AAAAA"
+   Width: 5
+  -
+   Index: 2
+   Alignment: "Right"
+   DataType: integer
+   Width: 15
+ ColumnIndex: [string,3,"Experiments","Active","Capacity of buffer"]
+ Columns:
+ - [1,boolean,8,1,1,1,1,1,1,1,1]
+ - [2,integer,8,2,4,6,8,10,12,14,16]

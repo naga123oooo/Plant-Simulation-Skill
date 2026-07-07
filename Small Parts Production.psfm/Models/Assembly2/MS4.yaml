@@ -1,0 +1,17 @@
+InternalClassType: Station
+Coordinate3D: [21,-8,0]
+Origin: 14f654da-5a2a-4256-9e14-fe69eb423ddd
+RandomSeed: 143
+ShiftcalendarObject: "ShiftCalendar"
+UUID: 6b52dc70-7101-48e9-ae1c-402df0a2be58
+$SequenceNumber: 43
+$Successors:
+-
+ $Succ: ec2d9b1c-e5d8-436b-acda-ca77b4f88be1
+ Name: Connector2
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 643a48ad-78c6-4bd1-9133-00acc5ef9a7d
+ $SequenceNumber: 107
+$Predecessors:
+- e15b47f5-c622-4568-b2c0-fb33a171d30b
+InheritEntranceExitLockedOnReset: false

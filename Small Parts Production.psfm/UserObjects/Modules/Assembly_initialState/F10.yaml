@@ -1,0 +1,52 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [6.5,-3,0]
+CurveActive: true
+ExitCtrl: "self.transfer2CSC"
+Length: 4.5
+Name: F10
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 81
+ResStatOn: true
+UUID: 231388a6-a8d5-43d6-a446-d1f11dac2171
+Width: 1
+$SequenceNumber: 63
+$IconAttributes:
+ Matrix: [-1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true
+$CustomAttributes:
+-
+ Name: transfer2CSC
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746731
+ Value: |+1
+  is
+  do
+  	local CT:object := ?.succ; -- Cross transfer
+  	if CT.ready4Loading then -- custom attribute
+  		local CSC:object := CT.cont; -- cross-sliding car
+  		@.move(CSC); -- load
+  		CT.ready4Loading := false;
+  		CSC.backwards := false;
+  		CSC.stopped := false;
+  	end;
+  
+  end;
+
+ UsingNewSyntax: false
+$Successors:
+-
+ $Succ: 3bcc53db-97c9-44b2-ba31-fa6c48c6d4e1
+ Name: Connector3
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: ea393afc-9745-48d9-aa6c-a48f7e90b151
+ $SequenceNumber: 103
+$Predecessors:
+- 405286f9-c373-40bb-bbb3-e41157991728
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [180,4.5,0]

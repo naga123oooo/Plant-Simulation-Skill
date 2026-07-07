@@ -1,0 +1,26 @@
+InternalClassType: Method
+Coordinate3D: [-3,7,0]
+Name: Act_Table
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ var rulesTab:object := ~.Rules.Rules
+ var actTab:object := ~.Rules.Action
+ actTab.delete
+ var rName:string := @.activeRuleName
+ rulesTab.setCursor(2,1); rulesTab.find({2,1}..{2,*},rName)
+ var row:integer := rulesTab.cursorY
+ actTab.insertList(1,1, rulesTab[5,row].copy({1,1}..{*,*}))
+ actTab.RuleNo := row
+ if rulesTab[8,row]  
+ 	actTab.setFormatString(3,"=")-- init_rule
+ else
+ 	actTab.setFormatString(3,"+;-;+%;-%;=")
+ end
+ actTab.openDialogBox(true)
+ print "Open action for rule ",rName," in row ",row
+RandomSeed: 324
+UUID: 00e17b83-59a0-46a6-8993-ffd3c629f394
+$SequenceNumber: 5
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

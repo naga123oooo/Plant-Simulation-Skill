@@ -1,0 +1,22 @@
+InternalClassType: DataTable
+Origin: 8ee079cc-27ff-45f0-b847-07b2d5b43e67
+UUID: fa706219-7e94-4161-8183-56934d91e91a
+$SequenceNumber: 110
+$CustomAttributes:
+-
+ Name: PlausCharts
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748264
+-
+ Name: replace_dot
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073748262
+-
+ Name: deleteVoidEntries
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073748260
+$Data:
+ ShowComment: true

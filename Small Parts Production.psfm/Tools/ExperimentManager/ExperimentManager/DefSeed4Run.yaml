@@ -1,0 +1,25 @@
+InternalClassType: Method
+Coordinate3D: [9.8,-16.8,0]
+Name: DefSeed4Run
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ param ExpNo,ObservNo:integer -> string -- explanation
+ 
+ if strLen(UserSeedValueMethod) > 0 
+ 	if strLpos(".",UserSeedValueMethod) = 1
+ 		str_to_method(UserSeedValueMethod).execute(ExpNo,ObservNo)
+ 	else
+ 		str_to_method(to_str(~,".",UserSeedValueMethod)).execute(ExpNo,ObservNo)
+ 	end
+ 	
+ else
+ 	if eventController /= void 
+ 		eventController.RandomNumbersVariant := ObservNo
+ 	end
+ end
+RandomSeed: 252
+UUID: e0817e47-1bd0-4469-a436-0ce12a8f9d98
+$SequenceNumber: 35
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

@@ -1,0 +1,15 @@
+InternalClassType: Method
+Coordinate3D: [45.5,-15.850000000000001,0]
+Name: DS_Run
+Origin: fed7ab31-047a-4a54-af6f-c7c0051dc6eb
+Program: |+1
+ -- Distributed Simulation Interface
+ -- Start the simulation
+ 
+ EventController.start --WithoutAnimation
+RandomSeed: 190
+UUID: ec497fc4-7782-4203-b960-4e4b2ac43e40
+$SequenceNumber: 87
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

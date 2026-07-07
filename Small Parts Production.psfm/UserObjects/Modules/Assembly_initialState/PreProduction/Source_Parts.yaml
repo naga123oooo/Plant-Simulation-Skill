@@ -1,0 +1,16 @@
+InternalClassType: Source
+Origin: 0a826b4d-ddeb-43dd-a29d-1e119e3599a5
+Path: ".MUs.Cap"
+RandomSeed: 78
+ResourceType: "Storage"
+UUID: a0597cae-fa48-4bff-ad64-cd8fd627ebf4
+$SequenceNumber: 1
+$IconAttributes:
+ CurrIconNo: 1
+$Successors:
+-
+ $Succ: 686059bd-1bde-4139-9b80-66624c2b5068
+ Origin: a85834fb-116f-499f-9d1f-e8ce940b63f8
+ UUID: feb05faa-a511-4b2d-89e0-03ef480def75
+ $SequenceNumber: 12
+InheritEntranceExitLockedOnReset: false

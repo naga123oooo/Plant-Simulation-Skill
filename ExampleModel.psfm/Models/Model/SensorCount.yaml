@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: SensorCount
+Coordinate3D: [30,-2,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: e5f45fda-5639-4bfe-b725-f0ceaf44e352
+$SequenceNumber: 17
+$DataType: integer
+Value: 0

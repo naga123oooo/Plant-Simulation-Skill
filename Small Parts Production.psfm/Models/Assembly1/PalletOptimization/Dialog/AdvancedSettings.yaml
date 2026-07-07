@@ -1,0 +1,146 @@
+InternalClassType: Dialog
+Label: "Advanced Settings in  'Assembly1'"
+Origin: 22bdc6fe-babc-4904-9881-fe90713440be
+UUID: bb9f2130-2ac9-4b1d-9677-45aa45b28839
+$SequenceNumber: 16
+$CustomAttributes:
+-
+ Name: callback
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747252
+-
+ Name: VersionStr
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073747251
+-
+ Name: isNumber
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073747250
+-
+ Name: updateRules
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073747249
+-
+ Name: RuleSpecified
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073747248
+-
+ Name: RuleSelected
+ ID: 8
+ $DataType: method
+ RandomSeed: 1073747247
+-
+ Name: initRulesTab
+ ID: 9
+ $DataType: method
+ RandomSeed: 1073747246
+-
+ Name: ExpNo
+ ID: 10
+ $DataType: integer
+ Value: 1
+-
+ Name: ObservNo
+ ID: 11
+ $DataType: integer
+ Value: 1
+-
+ Name: setUserMethod
+ ID: 12
+ $DataType: method
+ RandomSeed: 1073747245
+$Elements:
+-
+ Type: TabControl
+ Name: "Tab"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Settings"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "UserMethods_Gr"
+   $Elements:
+   -
+    Type: Button
+    Name: "ConfigMethod_but"
+   -
+    Type: Button
+    Name: "SeedValues_but"
+   -
+    Type: Button
+    Name: "EvalMethod_but"
+  -
+   Type: GroupBox
+   Name: "restore_GR"
+   $Elements:
+   -
+    Type: CheckBox
+    Name: "restore_CB"
+    IsChecked: true
+ -
+  Type: TabPage
+  Name: "Validation"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "Save_Group"
+   $Elements:
+   -
+    Type: EditText
+    Name: "modelDir_Inp"
+    Enable: false
+ -
+  Type: TabPage
+  Name: "DistSim"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "DistSim_Gr"
+   $Elements:
+   -
+    Type: EditText
+    Name: "QuitAfterTime"
+    Caption: "5:00.0000"
+    Enable: false
+   -
+    Type: Drop-Down
+    Name: "LicType"
+    Enable: false
+    SelectionIndex: 1
+ -
+  Type: TabPage
+  Name: "Rules"
+ -
+  Type: TabPage
+  Name: "Report"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "Descript_Gr"
+   $Elements:
+   -
+    Type: EditText
+    Name: "ProjName_Inp"
+    Caption: "Small Parts Production"
+   -
+    Type: EditText
+    Name: "ProjPers_Inp"
+    Caption: "11.0.0"
+  -
+   Type: GroupBox
+   Name: "ResultsReport_Gr"
+   $Elements:
+   -
+    Type: CheckBox
+    Name: "ReportAtEnd_CB"
+    IsChecked: true
+   -
+    Type: EditText
+    Name: "FolderHTML_inp"

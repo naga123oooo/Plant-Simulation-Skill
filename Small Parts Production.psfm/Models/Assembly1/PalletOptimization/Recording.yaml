@@ -1,0 +1,12 @@
+InternalClassType: DataList
+Origin: 0f274345-2142-4900-b618-246bb5015190
+UUID: 95e5feab-fc01-478d-af65-64acbc18c10b
+$SequenceNumber: 4
+$CustomAttributes:
+-
+ Name: remoteErrors
+ ID: 2
+ $DataType: boolean
+ Value: false
+$Data:
+ Column: [string,2,"RESET","RESET"]

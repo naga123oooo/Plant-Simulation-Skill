@@ -1,0 +1,54 @@
+InternalClassType: Conveyor
+Name: mainBelt
+Coordinate3D: [3,-4,0]
+Width: 1
+Length: 12
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 12c5121b-2ce6-4255-b06d-2e0483e0ec9f
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: 8fa9f767-a053-4629-a909-a002f4b1ff37
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 9f702193-73c7-4349-bc83-d13bb63f6be9
+ $SequenceNumber: 102
+$Predecessors:
+- 17b701ae-64b6-4881-9a70-4895ca34ac17
+$CustomAttributes:
+-
+ Name: waitingCarrier
+ ID: 1
+ DataType: object
+ Value: ""
+-
+ Name: nPick
+ ID: 3
+ DataType: integer
+ Value: 0
+-
+ Name: pickUpCarrier
+ ID: 2
+ DataType: method
+ Value: |+1
+  -- SimTalk 2.0. Collect a carrier the side line staged on me (waitingCarrier).
+  -- One short-circuit guard: .move is only attempted when a carrier is staged,
+  -- and the slot is cleared only after the move actually succeeds.
+  if ?.waitingCarrier /= void and ?.waitingCarrier.move(?)
+      ?.nPick := ?.nPick + 1
+      ?.waitingCarrier := void
+  end
+ UsingNewSyntax: true
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ Position: 0.5
+ FromEnd: false
+ Control: "self.pickUpCarrier"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false

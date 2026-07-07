@@ -1,0 +1,60 @@
+InternalClassType: Method
+Coordinate3D: [27,-20,0]
+Name: M_AutomaticRotate
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : Rotate objects in Tab_Candidate
+ --| Parameter  : Rotation:real[4]
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2024.02.15
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param Rotation:real[4]
+ 
+ if current.Tab_Candidate.ydim = 0 then return; end
+ if not current.bol_Automatic then return; end
+ 
+ var arr_rotated:object[]
+ var tab_tmproated:table[real, real, real, real]; tab_tmproated.create
+ tab_tmproated.RowIndex := True
+ 
+ for var i := current.Tab_Candidate.ydim downto 1
+ 	var o_candidate:object := current.Tab_Candidate[1,i]
+ 	var s_candidate:string := current.Tab_Candidate[1,i]
+ 
+ 	-- candidate is void and skip
+ 	if o_candidate /= void and tab_tmproated.getrowNo(s_candidate) < 0
+ 
+ 		-- record old angle
+ 		tab_tmproated.appendRow(s_candidate, o_candidate._3D.Rotation[1], o_candidate._3D.Rotation[2], o_candidate._3D.Rotation[3], o_candidate._3D.Rotation[4])
+ 
+ 		-- rotate
+ 		if current.bol_AddedCurrent
+ 			o_candidate._3D.Rotation := basis.~._3D.concatenateRotations(o_candidate._3D.Rotation, Rotation)
+ 		else
+ 			o_candidate._3D.Rotation := Rotation
+ 		end
+ 
+ 	else
+ 		current.Tab_Candidate.cutRow(1)
+ 	end
+ 
+ next
+ 
+ -- record
+ if tab_tmproated.ydim > 0
+ 	current.Tab_Log.appendRow(tab_tmproated)
+ 	current.Dialog.setSensitive("Btn_Undo", True)
+ end
+ 
+ -- refresh table in dialog
+ current.Dialog.setTable("TabCandidate", to_str(current.Tab_Candidate))
+ 
+ -- mention
+ messageBox(to_str("Have rotated ", tab_tmproated.ydim, " objects sucessfully!"))
+RandomSeed: 1073747491
+UUID: 86ab603c-fc06-4853-b87d-71bf0e7cffdc
+$SequenceNumber: 9

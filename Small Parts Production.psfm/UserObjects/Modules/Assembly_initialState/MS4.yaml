@@ -1,0 +1,35 @@
+InternalClassType: Station
+Coordinate3D: [19,-8,0]
+Label: "MS4"
+Name: MS4
+Origin: 54049e8a-1824-44ef-87d8-6d677c3a9773
+PowerInputFailed: 0.4
+PowerInputOperational: 0.4
+PowerInputStandby: 0.1
+PowerInputWorking: 1.5
+ProcTime: [Normal,1:00,15,40,1:25]
+RandomSeed: 88
+ShiftcalendarObject:
+UUID: 14f654da-5a2a-4256-9e14-fe69eb423ddd
+$SequenceNumber: 44
+$IconAttributes:
+ Matrix: [-1,0,0,-1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: 7adc0277-33c3-49fa-b53f-f70a18a59559
+ Name: Connector29
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 7a594211-0b15-4c83-83d4-93901e390a6e
+ $SequenceNumber: 79
+$Predecessors:
+- 10e459d4-1545-4f4e-ad49-ad957bbaf42b
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true
+$Failures:
+-
+ $Name: Failure
+ ID: 1
+ Interval: [Negexp,2:26:59.9999999999927]
+ Duration: [Erlang,3:00,2:07.27922061357856]

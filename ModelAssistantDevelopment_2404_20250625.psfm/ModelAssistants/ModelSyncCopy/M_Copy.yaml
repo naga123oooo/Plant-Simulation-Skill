@@ -1,0 +1,23 @@
+InternalClassType: Method
+Coordinate3D: [32,-6,0]
+Name: M_Copy
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : clone the whole SourcePath frame into LastPayload (local copy)
+ --| Parameter  : -
+ --| Return     : -
+ --| Call       : M_BuildFrame
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ if not existsObject(current.SourcePath)
+     current.LastError := to_str("Source frame not found: ", current.SourcePath)
+     return
+ end
+ var src:object := str_to_obj(current.SourcePath)
+ current.LastPayload := current.M_BuildFrame(src)
+ current.LastError := "Copied frame to LastPayload"
+RandomSeed: 1073747615
+UUID: a7c1e2d0-1111-4a01-9004-000000000006
+$SequenceNumber: 15

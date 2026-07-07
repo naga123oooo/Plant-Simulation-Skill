@@ -1,0 +1,18 @@
+InternalClassType: Method
+Coordinate3D: [-7,11,0]
+Name: prepareDir
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ ->string
+ var queryStr:string
+ 
+ queryStr := rootfolder.Localization.getText(211)--"Please select a folder."
+ 
+ 	result := to_str(browseForFolder(queryStr),"\\\\")
+
+RandomSeed: 320
+UUID: 1cf16c12-de66-405f-886e-c224f753559c
+$SequenceNumber: 9
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

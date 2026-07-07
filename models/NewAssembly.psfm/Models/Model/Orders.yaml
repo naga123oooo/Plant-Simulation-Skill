@@ -1,0 +1,16 @@
+InternalClassType: Source
+Name: Orders
+Coordinate3D: [6.0,-3.0,0]
+Origin: 290c1326-a7fe-4562-9acc-e33f80b85de0
+UUID: 549f3398-e3f6-4ebe-a04d-c725445d5d64
+Interval: 2
+Number: 35
+MUSelection: "Constant"
+Path: b0440895-7c8c-483e-a2fd-f88d79d97b3e   # .MUs.Container (pallets recirculate the loop)
+$SequenceNumber: 1
+$Successors:
+-
+ $Succ: 6c2613eb-adb0-4543-a6bf-c2017f3df308
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: fd8c2d9a-6dc7-44aa-a1e0-45c3926e5e83
+ $SequenceNumber: 101

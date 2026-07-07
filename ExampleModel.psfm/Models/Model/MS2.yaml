@@ -1,0 +1,15 @@
+InternalClassType: Station
+Name: MS2
+Coordinate3D: [15,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: a39e6400-9e59-49d3-a7c0-50277d80a98f
+ProcTime: 14
+$SequenceNumber: 5
+$Successors:
+-
+ $Succ: 0e3ad83f-6d54-4839-b385-1162cbb6acec
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 6ef377b5-6022-42fe-85d3-b55dd5b34933
+ $SequenceNumber: 104
+$Predecessors:
+- a7d9e208-8420-4df6-b375-08aeaa84cd4d

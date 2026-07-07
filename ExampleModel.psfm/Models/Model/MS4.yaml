@@ -1,0 +1,15 @@
+InternalClassType: Station
+Name: MS4
+Coordinate3D: [35,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 09db92ae-a200-429b-8f12-f22a692cffcd
+ProcTime: 12
+$SequenceNumber: 9
+$Successors:
+-
+ $Succ: 5d6c1ce5-e43a-4477-8908-9869a75fad13
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 8928bc0d-23b3-405f-9ede-7633160aa30e
+ $SequenceNumber: 108
+$Predecessors:
+- 9055efa3-81f5-41d9-a9ef-1cd08773eb54

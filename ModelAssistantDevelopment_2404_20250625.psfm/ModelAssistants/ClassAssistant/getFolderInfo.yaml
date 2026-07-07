@@ -1,0 +1,37 @@
+InternalClassType: Method
+Coordinate3D: [7,-13,0]
+Name: getFolderInfo
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : folderObj:object, byref infoTable: table
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : 
+ ------------------------------------------------------------
+ param folderObj:object, infoTable: object
+ 
+ if folderObj = void then return; end
+ if folderObj.InternalClassName /= "NwObjFolder" then return; end
+ if infoTable = void then return; end
+ 
+ infoTable.deleteContents; current.TabFolderInfo.copyFormatTo(infoTable)
+ 
+ for var i := 1 to folderObj.NumNodes
+ 	var obj := folderObj.node(i)
+ 	
+ 	switch obj.InternalClassName
+ 	case "NwObjFolder"
+ 		infoTable.appendRow(obj.Name, to_str(True), to_str(obj.getLibraryInfo), to_str(obj.NumNodes))
+ 	case "Network"
+ 		infoTable.appendRow(obj.Name, to_str(False), to_str(False), to_str(obj.NumNodes), to_str(obj.Origin))
+ 	else
+ 		infoTable.appendRow(obj.Name, to_str(False), to_str(False), to_str(0), to_str(obj.Origin))
+ 	end
+ next
+RandomSeed: 1073746731
+UUID: 2c875539-7a41-42d4-b921-4fb8f5be445d
+$SequenceNumber: 14

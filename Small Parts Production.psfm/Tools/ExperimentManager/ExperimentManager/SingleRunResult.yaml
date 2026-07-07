@@ -1,0 +1,19 @@
+InternalClassType: Variable
+Comment: "Attention: only used when using rules!!!"
+Coordinate3D: [68,-33,0]
+DataType: table
+Font: 2
+HasInitValue: false
+Name: SingleRunResult
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+ShowDataType: false
+UUID: 266b0685-0a29-459d-82cf-bfde81960469
+$SequenceNumber: 120
+Value:
+ Comment: ~
+ CommonFormat: false
+ ListFormat:
+  ColumnWidth: 20
+  DataType: string
+  ShowDataType: true
+ Columns:

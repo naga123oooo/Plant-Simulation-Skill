@@ -1,0 +1,31 @@
+InternalClassType: Method
+Coordinate3D: [8,-22,0]
+Name: M_DuplicateObjectAttributes
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   :
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param o_Ori:object:=void , bol_changeType:boolean := True, bol_changeValue:boolean := True
+ 
+ 
+ if o_Ori = void then return; end
+ 
+ 
+ for var i := 1 to current.TabCandidate.ydim
+ 
+ 	var o_des:object := current.TabCandidate[0, i]
+ 
+ 	if o_des /= void
+ 		current.M_copyAttributes(o_Ori, o_des, bol_changeType, bol_changeValue)
+ 	end
+ next
+RandomSeed: 1073746876
+UUID: 44c004aa-ac96-4bd1-9e6c-e7ba7b13db31
+$SequenceNumber: 6

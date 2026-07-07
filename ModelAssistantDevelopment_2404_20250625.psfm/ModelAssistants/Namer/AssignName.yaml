@@ -1,0 +1,41 @@
+InternalClassType: Method
+Coordinate3D: [4,-11,0]
+Name: AssignName
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : assign name with current.TabCandidate
+ --| Parameter  : namestr:string :="Station", connectStr:string := "", noName:integer := 1
+ --| Return     : 
+ --| Called     : Dialog.callback
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param namestr:string :="Station", connectStr:string := "", noName:integer := 1
+ 
+ var objArr:string[]
+ 
+ for var i := 1 to current.TabCandidate.YdimIndex
+ 	var obj :object := current.TabCandidate[0, i]
+ 	var loc :object := obj.Location
+ 	var str :string := to_str(namestr, connectStr, noName)
+ 	
+ 	while not loc.isNameUnique(str)
+ 		noName += 1
+ 		str := to_str(namestr, connectStr, noName)
+ 	end
+ 	obj.setName(str)
+ 	objArr.append(to_str(loc, ".", str))
+ 		
+ 	noName += 1
+ next
+ -- objects
+ current.Objects.deleteContents
+ objArr.copyToTableColumn(current.Objects, 1)
+ -- refresh TabCandidate
+ current.TransformObjects
+ current.DialogNamer.m_refreshList
+RandomSeed: 1073746764
+UUID: f4c1f3e6-095b-4490-aa45-cd04d625e527
+$SequenceNumber: 1

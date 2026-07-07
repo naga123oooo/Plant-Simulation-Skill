@@ -1,0 +1,22 @@
+InternalClassType: Method
+Coordinate3D: [7.6999999999999993,-24.1,0]
+Name: getNextExpNo
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- called by: EndOfExp_(non-distributed simulation) and Start (state_="stopped")
+ ->integer
+ if UsingTables 
+ 	result := currExpNo
+ 	repeat -- find the next active experiment
+ 		result += 1
+ 		--until (currExpNo > ExpTable.yDim) OR ExpTable[1,currExpNo];
+ 	until ExpTable.ydim < result OR UsingRules OR (ExpTable[1, result] AND (NOT DetailedResults.ExperimentExecuted[1,result]))
+ else -- only rules_
+ 	result := currExpNo + 1
+ end
+RandomSeed: 213
+UUID: 056121e4-545f-4765-ad34-bc060b4c658d
+$SequenceNumber: 70
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

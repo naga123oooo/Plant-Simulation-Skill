@@ -1,0 +1,36 @@
+InternalClassType: DataTable
+Coordinate3D: [25.5,-6.0499999999999989,0]
+Name: Report_Output
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 49659685-5dab-4f38-a025-dd9196fb7f9f
+$SequenceNumber: 78
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+   Alignment: "Center"
+   Width: 12
+  -
+   Index: 2
+   Width: 27
+  -
+   Index: 3
+   Alignment: "Center"
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+  CellFormat:
+  -
+   Index: 1
+   Rows:
+   -
+    Index: 3
+    FontColor: 0x0
+ Columns:

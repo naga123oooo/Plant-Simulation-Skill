@@ -1,0 +1,181 @@
+InternalClassType: Dialog
+Coordinate3D: [4,-2,0]
+Label: "Model Sync Copy"
+Name: DialogModelSyncCopy
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: true
+UUID: a7c1e2d0-1111-4a01-9005-000000000001
+$SequenceNumber: 22
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747700
+ Value: |+1
+  ------------------------------------------------------------
+  --| Function   : dialog callback for ModelSyncCopy
+  --| Parameter  : action:string
+  --| Programmer : ModelSyncCopy
+  ------------------------------------------------------------
+  param action: string
+  switch action
+  case "Open"
+  	self.~.setCaption("SrcEdit", current.SourcePath)
+  	self.~.setCaption("DstEdit", current.TargetPath)
+  	self.~.setCaption("HostEdit", current.ServerHost)
+  	self.~.setCaption("PortEdit", to_str(current.ServerPort))
+  	self.~.setCaption("CollEdit", current.OnCollision)
+  	self.~.setCaption("StatusTxt", current.LastError)
+  case "Sync"
+  	current.SourcePath := self.~.getValue("SrcEdit")
+  	current.TargetPath := self.~.getValue("DstEdit")
+  	current.ServerHost := self.~.getValue("HostEdit")
+  	current.ServerPort := round(str_to_num(self.~.getValue("PortEdit")))
+  	current.OnCollision := self.~.getValue("CollEdit")
+  case "Apply"
+  	self.~.callback("Sync")
+  	self.~.setCaption("StatusTxt", "Settings applied")
+  case "Close"
+  	-- nothing
+  case "Copy"
+  	self.~.callback("Sync")
+  	current.M_Copy
+  	self.~.setCaption("StatusTxt", current.LastError)
+  case "Paste"
+  	self.~.callback("Sync")
+  	current.M_Paste
+  	self.~.setCaption("StatusTxt", current.LastError)
+  case "StartServer"
+  	self.~.callback("Sync")
+  	current.M_StartServer
+  	self.~.setCaption("StatusTxt", current.LastError)
+  case "StartClient"
+  	self.~.callback("Sync")
+  	current.M_StartClient
+  	self.~.setCaption("StatusTxt", current.LastError)
+  case "Send"
+  	self.~.callback("Sync")
+  	current.M_Send
+  	self.~.setCaption("StatusTxt", current.LastError)
+  case "Stop"
+  	current.M_Stop
+  	self.~.setCaption("StatusTxt", current.LastError)
+  end
+$Elements:
+-
+ Type: StaticText
+ Name: "Src_txt"
+ Caption: "Source Frame:"
+-
+ Type: EditText
+ Name: "SrcEdit"
+ Rect: [16,0,40,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "Dst_txt"
+ Caption: "Target Parent:"
+ Rect: [0,1,0,0]
+-
+ Type: EditText
+ Name: "DstEdit"
+ Rect: [16,1,40,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "Host_txt"
+ Caption: "Server Host:"
+ Rect: [0,2,0,0]
+-
+ Type: EditText
+ Name: "HostEdit"
+ Rect: [16,2,20,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "Port_txt"
+ Caption: "Port:"
+ Rect: [38,2,0,0]
+-
+ Type: EditText
+ Name: "PortEdit"
+ Rect: [44,2,12,0]
+ DataType: 4
+ Password: false
+-
+ Type: StaticText
+ Name: "Local_txt"
+ Caption: "Local copy/paste:"
+ Rect: [0,3,0,0]
+-
+ Type: Button
+ Name: "CopyBtn"
+ Caption: "Copy"
+ Rect: [16,3,12,0]
+ CallbackArgument: "Copy"
+-
+ Type: Button
+ Name: "PasteBtn"
+ Caption: "Paste"
+ Rect: [29,3,12,0]
+ CallbackArgument: "Paste"
+-
+ Type: StaticText
+ Name: "Socket_txt"
+ Caption: "Socket transfer:"
+ Rect: [0,4,0,0]
+-
+ Type: Button
+ Name: "StartServerBtn"
+ Caption: "Start Server"
+ Rect: [16,4,14,0]
+ CallbackArgument: "StartServer"
+-
+ Type: Button
+ Name: "StartClientBtn"
+ Caption: "Start Client"
+ Rect: [31,4,14,0]
+ CallbackArgument: "StartClient"
+-
+ Type: Button
+ Name: "SendBtn"
+ Caption: "Send"
+ Rect: [46,4,10,0]
+ CallbackArgument: "Send"
+-
+ Type: Button
+ Name: "StopBtn"
+ Caption: "Stop Sockets"
+ Rect: [16,5,14,0]
+ CallbackArgument: "Stop"
+-
+ Type: StaticText
+ Name: "Coll_txt"
+ Caption: "On collision:"
+ Rect: [32,5,0,0]
+-
+ Type: EditText
+ Name: "CollEdit"
+ Rect: [44,5,12,0]
+ DataType: 1
+ Password: false
+-
+ Type: StaticText
+ Name: "Status_lbl"
+ Caption: "Status:"
+ Rect: [0,6,0,0]
+-
+ Type: StaticText
+ Name: "StatusTxt"
+ Caption: ""
+ Rect: [16,6,40,0]
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | (c) Siemens | RC-CN DI DE - ModelSyncCopy"
+ Rect: [0,8,0,0]
+ Enable: false

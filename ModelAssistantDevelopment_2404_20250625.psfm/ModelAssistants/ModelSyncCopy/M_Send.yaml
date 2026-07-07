@@ -1,0 +1,44 @@
+InternalClassType: Method
+Coordinate3D: [32,-14,0]
+Name: M_Send
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : clone the SourcePath frame and send it over the client socket
+ --| Parameter  : -
+ --| Return     : -
+ --| Call       : M_BuildFrame
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ if not existsObject(current.SourcePath)
+     current.LastError := to_str("Source frame not found: ", current.SourcePath)
+     return
+ end
+ var src:object := str_to_obj(current.SourcePath)
+ var payload:string := current.M_BuildFrame(src)
+ current.LastPayload := payload
+ var FS:string := strChr(1)
+ var len:integer := strLen(payload)
+ var cs:integer := current.ChunkSize
+ if cs < 1000 then cs := 1000 end
+ var total:integer
+ var k:integer
+ var full:string
+ var flen:integer
+ if len <= cs
+     current.SocketClient.write(0, payload)
+     current.LastError := to_str("Sent frame over client socket (", len, " chars)")
+ else
+     -- length-prefixed stream (receiver reassembles regardless of TCP coalescing/splitting)
+     full := to_str("MSCL", FS, len, FS, payload)
+     flen := strLen(full)
+     total := (flen + cs - 1) div cs
+     for k := 1 to total
+         current.SocketClient.write(0, strCopy(full, (k - 1) * cs + 1, cs))
+     next
+     current.LastError := to_str("Sent frame in ", total, " chunks (", len, " chars)")
+ end
+RandomSeed: 1073747620
+UUID: a7c1e2d0-1111-4a01-9004-00000000000b
+$SequenceNumber: 20

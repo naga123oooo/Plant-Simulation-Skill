@@ -1,0 +1,23 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+Origin: 231388a6-a8d5-43d6-a446-d1f11dac2171
+RandomSeed: 136
+TransferLengthToObject: false
+UUID: 1c9b0b50-677e-44c3-b78b-2ce3af38f3cc
+Width: 1
+$SequenceNumber: 62
+$CustomAttributes:
+-
+ Name: transfer2CSC
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747736
+$Successors:
+-
+ $Succ: 20bb636a-b6b5-4dac-a140-a45865deb59f
+ Origin: ea393afc-9745-48d9-aa6c-a48f7e90b151
+ UUID: bd220af4-27f2-471e-b266-e666964c35b3
+ $SequenceNumber: 97
+$Predecessors:
+- da021808-a958-4674-8f22-31e96033ffe8
+InheritEntranceExitLockedOnReset: false

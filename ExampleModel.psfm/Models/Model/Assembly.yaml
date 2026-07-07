@@ -1,0 +1,19 @@
+InternalClassType: AssemblyStation
+Name: Assembly
+Coordinate3D: [30,-8,0]
+Origin: cac30d0d-6a0b-4a25-848d-6a6e56a283f9
+UUID: a7c3aa11-b6e0-4eb0-9e2b-9ef6c92c7200
+ProcTime: 18
+MainMU: 1
+AssemblyMode: "Delete MUs"
+EntranceCtrl: ".Models.Model.OnAssembly"
+$SequenceNumber: 8
+$Successors:
+-
+ $Succ: 09db92ae-a200-429b-8f12-f22a692cffcd
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 9055efa3-81f5-41d9-a9ef-1cd08773eb54
+ $SequenceNumber: 107
+$Predecessors:
+- f3b22c47-8e8e-4985-b66a-2a7a42d8bf13
+- ebc25378-5ffa-468e-aa9e-7a5ae6f7fdf0

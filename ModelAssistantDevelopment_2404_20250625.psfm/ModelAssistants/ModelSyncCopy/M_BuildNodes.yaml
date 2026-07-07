@@ -1,0 +1,120 @@
+InternalClassType: Method
+Coordinate3D: [46,-10,0]
+Name: M_BuildNodes
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : recursively serialize a frame's children (relPath-tagged records)
+ --| Parameter  : frame:object, relPath:string
+ --| Return     : string  (RS-prefixed records; FS=chr(1), RS=chr(2))
+ --| Called     : M_BuildFrame, M_BuildNodes (recursion)
+ --| Call       : M_SkipNode, M_SkipAttr
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param frame:object, relPath:string, rootPath:string
+ -> string
+ var FS:string := strChr(1)
+ var RS:string := strChr(2)
+ var out:string := ""
+ var k:integer
+ var c:object
+ var a:integer
+ var nm:string
+ var tp:string
+ var isU:string
+ var ctrlRef:string
+ var col:integer
+ var ci:integer
+ var ri:integer
+ var si:integer
+ var su:object
+ var icn:string
+ var sub:string
+ var atab:table
+ for k := 1 to frame.NumNodes
+     c := frame.node(k)
+     if c = void then continue end
+     icn := c.InternalClassName
+     var p := c.Coordinate3D
+     switch icn
+     case "Method"
+         out := to_str(out, RS, "M", FS, relPath, FS, c.Name, FS, to_str(p[1]), FS, to_str(p[2]), FS, to_str(p[3]), FS, c.Program)
+     case "NwData"
+         -- DataType + Value read safely (json/object-valued vars throw on getAttribute("Value"),
+         -- which would otherwise abort the whole build and discard everything)
+         out := to_str(out, RS, "V", FS, relPath, FS, c.Name, FS, to_str(p[1]), FS, to_str(p[2]), FS, to_str(p[3]), FS, current.M_ReadAttr(to_str(c), "DataType"), FS, current.M_ReadAttr(to_str(c), "Value"))
+     case "NwList2D"
+         out := to_str(out, RS, "T", FS, relPath, FS, c.Name, FS, to_str(p[1]), FS, to_str(p[2]), FS, to_str(p[3]), FS, c.DataType, FS, c.DataTypeColumnIndex, FS, to_str(c.RowIndex), FS, to_str(c.ColumnIndex), FS, to_str(c.MaxXDim), FS, c.getDataType(0), FS, to_str(c.XDim), FS, to_str(c.YDim))
+         for col := 1 to c.XDim
+             out := to_str(out, RS, "D", FS, relPath, FS, c.Name, FS, to_str(col), FS, c.getDataType(col))
+         next
+         for ri := 1 to c.YDim
+             for ci := 1 to c.XDim
+                 out := to_str(out, RS, "K", FS, relPath, FS, c.Name, FS, to_str(ci), FS, to_str(ri), FS, to_str(c[ci, ri]))
+             next
+         next
+     case "NwDialog"
+         -- dialog: emit its source class-library path; receiver duplicates it (no element-read API)
+         out := to_str(out, RS, "Y", FS, relPath, FS, c.Name, FS, to_str(c))
+     case "Comment", "NwComment"
+         -- skip: comments are annotations (no Class/NumSucc to copy)
+     case "NwArc"
+         -- skip: connectors via successor links below
+     case "PythonModule"
+         -- Python module: class path + coords + PythonCode (read via executeSilent so a quirky
+         -- attr can't abort the whole build, unlike the generic else branch)
+         .ModelAssistants.ModelSyncCopy.TmpStr := ""
+         executeSilent(to_str(".ModelAssistants.ModelSyncCopy.TmpStr := ", to_str(c), ".PythonCode"))
+         out := to_str(out, RS, "Q", FS, relPath, FS, to_str(c.Class), FS, c.Name, FS, to_str(p[1]), FS, to_str(p[2]), FS, to_str(p[3]), FS, .ModelAssistants.ModelSyncCopy.TmpStr)
+     case "Network"
+         out := to_str(out, RS, "F", FS, relPath, FS, c.Name, FS, to_str(p[1]), FS, to_str(p[2]), FS, to_str(p[3]))
+         sub := c.Name
+         if relPath /= "" then sub := to_str(relPath, ".", c.Name) end
+         out := to_str(out, current.M_BuildNodes(c, sub, rootPath))
+         out := to_str(out, current.M_FrameMeta(c, sub))
+     else
+         if c.Class /= void
+             out := to_str(out, RS, "O", FS, relPath, FS, to_str(c.Class), FS, c.Name, FS, to_str(p[1]), FS, to_str(p[2]), FS, to_str(p[3]))
+             c.putAttributeNamesIntoTable(atab, true, false)
+             for a := 1 to atab.YDim
+                 nm := atab[1, a]
+                 tp := atab[2, a]
+                 if tp = "method" or tp = "object"
+                     -- reference attribute: control methods (EntranceCtrl/ExitCtrl/...) AND object
+                     -- references (observers/sensors/links). Copy the reference, rebased to the
+                     -- cloned target if it lives inside the copied tree (R), else keep absolute (A).
+                     ctrlRef := current.M_ReadAttr(to_str(c), nm)
+                     if ctrlRef /= "" and ctrlRef /= "VOID"
+                         if c.hasAttribute(nm) then isU := "1" else isU := "0" end
+                         if strLPos(rootPath, ctrlRef) = 1
+                             out := to_str(out, RS, "W", FS, relPath, FS, c.Name, FS, nm, FS, tp, FS, "R", FS, isU, FS, strCopy(ctrlRef, strLen(rootPath) + 1, strLen(ctrlRef)))
+                         else
+                             out := to_str(out, RS, "W", FS, relPath, FS, c.Name, FS, nm, FS, tp, FS, "A", FS, isU, FS, ctrlRef)
+                         end
+                     end
+                     continue
+                 end
+                 if current.M_SkipAttr(nm, tp) then continue end
+                 if c.hasAttribute(nm) then isU := "1" else isU := "0" end
+                 out := to_str(out, RS, "P", FS, relPath, FS, c.Name, FS, nm, FS, tp, FS, isU, FS, current.M_ReadAttr(to_str(c), nm))
+             next
+         end
+     end
+ next
+ for k := 1 to frame.NumNodes
+     c := frame.node(k)
+     if c = void then continue end
+     if c.Class = void then continue end
+     if current.M_SkipNode(c.InternalClassName) then continue end
+     if c.InternalClassName = "Network" then continue end
+     for si := 1 to c.NumSucc
+         su := c.succ(si)
+         if su = void then continue end
+         if su.Location = frame then out := to_str(out, RS, "C", FS, relPath, FS, c.Name, FS, su.Name) end
+     next
+ next
+ return out
+RandomSeed: 1073747660
+UUID: a7c1e2d0-1111-4a01-9004-000000000013
+$SequenceNumber: 31

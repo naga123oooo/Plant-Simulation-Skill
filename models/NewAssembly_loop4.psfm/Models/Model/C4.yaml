@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: C4
+Coordinate3D: [27,-12,0]
+Width: 1
+Length: 6
+Speed: 1
+ObjectAngle: 0
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: b39b8919-8074-42d3-b757-0824a1bef83c
+$SequenceNumber: 115
+$Successors:
+-
+ $Succ: d71ce294-feec-4899-b55d-de2ced789532
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 2466810d-565d-4377-9a6e-1d5cddf6511a
+ $SequenceNumber: 116
+$Predecessors:
+- 28e0881c-1229-416f-b39d-46ab0d574e07

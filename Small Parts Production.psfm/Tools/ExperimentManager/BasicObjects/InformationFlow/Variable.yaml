@@ -1,0 +1,31 @@
+InternalClassType: Variable
+BackgroundColor: 16777215
+ChangePathCtrl:
+Color: 0
+Comment: ""
+ConstructorCtrl:
+Coordinate3D: [0,0,0]
+CreateIn3D: true
+DataType: integer
+DecimalPlaces: -1
+DestructorCtrl:
+DragDropCtrl:
+Font: 1
+HasInitValue: false
+InitCtrl:
+IntegerPlaces: -1
+MoveInFrameCtrl:
+MoveToFolderCtrl:
+Name: Variable
+OpenCtrl:
+PlausibilityCtrl:
+RenameCtrl:
+SelectCtrl:
+ShowDataType: false
+ShowUnit: false
+StatisticsActive: false
+SupportDDEhotlinks: false
+Transparent: false
+UUID: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+$SequenceNumber: 2
+Value: 0

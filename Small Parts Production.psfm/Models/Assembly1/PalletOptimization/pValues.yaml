@@ -1,0 +1,30 @@
+InternalClassType: DataTable
+Origin: 049de7e9-e7a4-465f-b9dc-5d92651778eb
+UUID: 33816e92-9207-4a6c-9c6d-d049f6a371a6
+$SequenceNumber: 58
+$CustomAttributes:
+-
+ Name: OutputValue
+ ID: 1
+ $DataType: string
+ Value: "root.Drain.statDeleted"
+-
+ Name: SQR
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747223
+-
+ Name: deleteTmpTables
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747222
+-
+ Name: tmpTables
+ ID: 4
+ $DataType: table
+ Value:
+  CommonFormat: false
+  Columns:
+$Data:
+ ShowComment: true
+ Columns:

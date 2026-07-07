@@ -1,0 +1,21 @@
+InternalClassType: Toolbar
+ChangePathCtrl:
+ConstructorCtrl:
+DestructorCtrl:
+Label: "Fluids"
+MoveToFolderCtrl:
+Name: Toolbar
+UUID: b11b8b08-2f16-46ba-81b2-03e0dc05e1f7
+Visible: true
+$SequenceNumber: 4294967295
+$Objects:
+- 612f95de-cd47-416c-8822-5587b5c7cf26
+- a04051c7-a737-4353-87ed-d49cf49720d1
+- 44148c64-5a97-4ba4-8a79-2466635b6304
+- 46825d4b-b13e-4786-858f-8ba186dfe1aa
+- e38eb33f-a0a6-42b4-8a37-ef3545f4485d
+- 272096a2-fcf0-4ee3-b253-90a76ba27c12
+- 93ae7ff8-6cee-4c35-88bd-0d617941fefa
+- f0d76140-5ef8-4023-ac74-5ee5e4624c0c
+- 28aad680-4664-4b4f-9d5f-88b1359f3804
+- 94d29961-6d1e-4621-95e1-20a743080749

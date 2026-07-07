@@ -1,0 +1,20 @@
+# Template only. Replace every __PLACEHOLDER__ before copying into a .psfm model.
+# Use Origin UUIDs from the library class files in the same model.
+InternalClassType: __CLASS_TYPE__
+Name: __OBJECT_NAME__
+Coordinate3D: [__X__, __Y_NEGATIVE__, 0]
+Origin: __CLASS_UUID_FROM_THIS_MODEL__
+UUID: __FRESH_OBJECT_UUID__
+$SequenceNumber: __SEQUENCE_NUMBER__
+
+# Optional outgoing connector. Remove this block for sinks like Drain.
+# $Successors:
+# -
+#  $Succ: __TARGET_OBJECT_UUID__
+#  Origin: __CONNECTOR_CLASS_UUID_FROM_THIS_MODEL__
+#  UUID: __FRESH_CONNECTOR_UUID__
+#  $SequenceNumber: __CONNECTOR_SEQUENCE_NUMBER__
+
+# Optional incoming connector list. Remove this block for sources.
+# $Predecessors:
+# - __CONNECTOR_UUID_FROM_PREDECESSOR__

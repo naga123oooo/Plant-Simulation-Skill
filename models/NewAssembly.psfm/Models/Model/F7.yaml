@@ -1,0 +1,20 @@
+InternalClassType: Conveyor
+Name: F7
+Coordinate3D: [24.0,-17.0,0]
+Width: 1
+Length: 2
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 7ae22adf-beab-4a72-9f59-4931f27d8fe4
+$SequenceNumber: 12
+$Successors:
+-
+ $Succ: 986c8e44-2dc0-4b6b-8c9c-e132ae6cf566
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: df7852e2-20a8-4fc4-a46d-9c2bdb8705ae
+ $SequenceNumber: 111
+$Predecessors:
+- 45d82261-6784-46a7-a288-8e54a57126d1
+$CurveSegments:
+- 0
+- [180,2,0]

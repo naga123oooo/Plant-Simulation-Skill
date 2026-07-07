@@ -1,0 +1,23 @@
+InternalClassType: Method
+Coordinate3D: [18,-9,0]
+Name: endSaveModel
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.22
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ 
+ // set Off icon
+ current.&AutoSaveModel.deleteMethCall
+ current.putIconToClipboard("Off")
+ current.setCurrIconFromClipboard("ClassLibrary")
+ current.IsExecuting := False
+RandomSeed: 1073746747
+UUID: 0f042b11-f30f-48ba-8b1b-302d603b126b
+$SequenceNumber: 9

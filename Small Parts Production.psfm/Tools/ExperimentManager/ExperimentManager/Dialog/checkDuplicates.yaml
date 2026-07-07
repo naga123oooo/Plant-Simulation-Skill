@@ -1,0 +1,23 @@
+InternalClassType: Method
+Coordinate3D: [1,7,0]
+Name: checkDuplicates
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ // Method checks for duplicated experiment names in the Experiment Table
+ -> boolean
+ var experiments := ~.ExpTable
+ 
+ for var l := 1 to experiments.yDim - 1
+ 	if experiments[0,l] /= ""
+ 		var cellValue := experiments[0,l]
+ 		for var j := l+1 to experiments.yDim
+ 			if cellValue ~= experiments[0,j]
+ 				return true
+ 			end
+ 		next
+ 	end
+ next
+ return false
+RandomSeed: 35
+UUID: a51583d1-da16-4dc4-b249-a19111e1341e
+$SequenceNumber: 19

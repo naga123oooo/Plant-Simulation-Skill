@@ -1,0 +1,27 @@
+InternalClassType: Station
+Name: MS5
+Coordinate3D: [20,-4,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: d8cc2811-8b96-4f5e-9310-53653d9ba175
+ProcTime: 20
+$SequenceNumber: 19
+$Successors:
+-
+ $Succ: 4af64f4e-83e6-451a-93e0-b475d1d189b2
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 37b2e30d-163e-4d5f-8512-54a43a52a09c
+ $SequenceNumber: 119
+$Predecessors:
+- 7fc3a114-854e-4a00-921d-f54ffe8dcf2e
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

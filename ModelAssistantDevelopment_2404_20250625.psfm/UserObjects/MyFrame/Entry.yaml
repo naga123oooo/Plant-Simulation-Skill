@@ -1,0 +1,17 @@
+InternalClassType: Interface
+Coordinate3D: [-6,0,0]
+ExitStrategyBlocking: true
+Name: Entry
+Origin: 0f5aa7b2-beaa-43f7-b11d-d8d330eb22e4
+RandomSeed: 1073746195
+UUID: 33700a42-4324-4f70-a863-69523b1f380c
+$SequenceNumber: 5
+$IconAttributes:
+ CurrIconNo: 4
+$Successors:
+-
+ $Succ: 90f1a14c-1dda-4e6d-91b9-283888d6576a
+ Name: Connector1
+ Origin: 974ca334-7e74-431e-8fb6-81cb24bb9404
+ UUID: 03716d2e-9c9c-49f9-b17e-f5af89b2d6e1
+ $SequenceNumber: 6

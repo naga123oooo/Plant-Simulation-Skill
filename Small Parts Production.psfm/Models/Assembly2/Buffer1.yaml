@@ -1,0 +1,23 @@
+InternalClassType: Buffer
+Capacity: 6
+Coordinate3D: [19,-8,0]
+Label: "B"
+Name: Buffer1
+Origin: 294a58de-c6b5-4504-aa87-a26d68cb216b
+RandomSeed: 582
+UUID: ec2d9b1c-e5d8-436b-acda-ca77b4f88be1
+$SequenceNumber: 106
+$IconAttributes:
+ Matrix: [-1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: d0cc3b67-98c0-4784-8455-62a09a2cf58c
+ Name: Connector6
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 2152040c-57b9-4b11-84dd-51f6f88cb8d9
+ $SequenceNumber: 108
+$Predecessors:
+- 643a48ad-78c6-4bd1-9133-00acc5ef9a7d
+InheritEntranceExitLockedOnReset: false

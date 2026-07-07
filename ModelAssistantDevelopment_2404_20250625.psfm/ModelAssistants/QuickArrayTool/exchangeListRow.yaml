@@ -1,0 +1,35 @@
+InternalClassType: Method
+Coordinate3D: [13,-15,0]
+Name: exchangeListRow
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : lstObj:object, changingRow:integer, exchangingRow:integer
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.20
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param lstObj:list, changingRow:integer, exchangingRow:integer -> boolean
+ 
+ -- defence
+ if lstObj = void then return False; end
+ if changingRow<1 or exchangingRow<1 then return False; end
+ if changingRow>lstObj.dim then return False; end 
+ if exchangingRow>lstObj.dim then return False; end
+ if changingRow = exchangingRow then return True; end
+ 
+ -- 
+ var minRow, maxRow:integer
+ minRow := min(changingRow, exchangingRow); maxRow := max(changingRow, exchangingRow)
+ --
+ lstObj.insert(maxRow, lstObj[minRow])
+ lstObj[minRow] := lstObj[maxRow+1]
+ lstObj.remove(maxRow+1)
+ 
+ return True
+RandomSeed: 1073746772
+UUID: c7cc6b06-908a-4b1a-9cc1-7b18a21189bd
+$SequenceNumber: 3

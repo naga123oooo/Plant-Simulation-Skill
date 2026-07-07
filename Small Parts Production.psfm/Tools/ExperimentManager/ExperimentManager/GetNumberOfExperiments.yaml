@@ -1,0 +1,26 @@
+InternalClassType: Method
+Coordinate3D: [55,-29,0]
+Name: GetNumberOfExperiments
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -> integer
+ 
+ var numExperiments:integer
+ 
+ if self.~.UsingTables
+ 	for var i := 1 to ExpTable.yDim
+ 		if ExpTable[1,i]
+ 			numExperiments += 1
+ 		end
+ 	next
+ else
+ 	numExperiments := 1
+ end
+ 
+ return numExperiments
+RandomSeed: 401
+UUID: b08a2d50-92ae-4b8d-b143-187073d5eff0
+$SequenceNumber: 115
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

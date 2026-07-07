@@ -1,0 +1,19 @@
+InternalClassType: Frame
+LockStructure: true
+Origin: 955edea6-b121-4e8c-b9af-dae04e80c7db
+ShowDisplayPanels: false
+ShowObjectLabels: false
+ShowObjectNames: true
+UUID: c095b5ca-deb3-42da-9caf-bf5985886cba
+ZoomFactor: 1
+$SequenceNumber: 11
+$GraphicObjects:
+- [R,0,0x0,0,20,20,0,0,0,0]
+- [T,0,0xc08000,0,40,40,"procedures called from",12]
+- [T,0,0xc08000,0,40,60,"simulation machine",12]
+- [T,0,0xc08000,0,40,80,"on local PC",12]
+- [R,0,0xc08000,0,20,20,520,180,3,0]
+- [R,0,0xff,0,160,220,380,120,3,0]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

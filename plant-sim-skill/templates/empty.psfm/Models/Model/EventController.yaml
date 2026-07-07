@@ -1,0 +1,11 @@
+InternalClassType: EventController
+Coordinate3D: [0,-2,0]
+Date: 2024-1-1 6:00:00
+LongEventInterval: 10
+Origin: 79d1c0f3-357f-41c0-b927-b96703e605d1
+RandomNumbersVariant: 1
+Realtime: true
+RealtimeScale: 3
+SkipLongEventIntervals: true
+UUID: 00bfa288-c42c-44dc-94cb-0d002e50da87
+$SequenceNumber: 1

@@ -1,0 +1,15 @@
+InternalClassType: Frame
+Coordinate3D: [23.200000000000003,-1.1499999999999986,0]
+Name: dialog
+Origin: b7059d9a-8ebf-4842-a696-821b0d846df2
+ShowDisplayPanels: true
+ShowObjectLabels: false
+ShowObjectNames: true
+UUID: 60400213-a671-4e6c-b7ba-2d5fa762f18a
+ZoomFactor: 1
+$SequenceNumber: 6
+$IconAttributes:
+ CurrIconNo: 0
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

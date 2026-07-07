@@ -1,0 +1,29 @@
+InternalClassType: Method
+Coordinate3D: [46,-26,0]
+Name: M_Split
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : split a string by a single-char separator
+ --| Parameter  : s:string, sep:string
+ --| Return     : string[]
+ --| Called     : M_ApplyFrame
+ --| Call       : strLPos, strCopy
+ --| Date       : 2026.06.07
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param s:string, sep:string
+ -> string[]
+ var res:string[]
+ var rest:string := s
+ var p:integer := strLPos(sep, rest)
+ while p > 0
+     res.append(strCopy(rest, 1, p - 1))
+     rest := strCopy(rest, p + 1, 1000000000)
+     p := strLPos(sep, rest)
+ end
+ res.append(rest)
+ return res
+RandomSeed: 1073747610
+UUID: a7c1e2d0-1111-4a01-9004-000000000001
+$SequenceNumber: 10

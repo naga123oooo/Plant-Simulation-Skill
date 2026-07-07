@@ -1,0 +1,20 @@
+InternalClassType: Source
+Coordinate3D: [-4,8,0]
+MUSelection: "Sequence Cyclical"
+Name: Source
+Origin: fbfa098c-71b5-49fa-af3c-7d2bb0995986
+Path: "Orders"
+RandomSeed: 112
+ResourceType: "Storage"
+ShiftcalendarObject: "ShiftCalendar"
+TimeOfGeneration: "Interval Adjustable"
+UUID: c186ae58-6bf0-4b34-92a0-8e9dfceb44ba
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: ff2bedd9-be6f-446f-bdc5-210ef95cdcf4
+ Name: Connector9
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 137daa3f-b586-44fd-a45e-3ee4c0401873
+ $SequenceNumber: 66
+InheritEntranceExitLockedOnReset: false

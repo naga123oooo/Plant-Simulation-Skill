@@ -1,0 +1,8 @@
+InternalClassType: DataTable
+Origin: 134b2f54-347a-45a4-8ff3-3340ca6f75f6
+UUID: 6e2afb88-1b5e-4c50-9693-cd3262dd8559
+$SequenceNumber: 36
+$Data:
+ ColumnIndex: [string,2,"Control value","root.Quantity"]
+ Columns:
+ - [0,string,8,"Exp 1","Exp 2","Exp 3","Requirement","Exp 5","Exp 6","Exp 7","Exp 8"]

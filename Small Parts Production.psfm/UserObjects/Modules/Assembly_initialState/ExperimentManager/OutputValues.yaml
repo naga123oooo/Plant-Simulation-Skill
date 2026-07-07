@@ -1,0 +1,30 @@
+InternalClassType: DataTable
+Origin: 5fa44ab2-a995-4e03-b761-68b9e2391412
+UUID: 570bb0a9-5b0c-4487-b359-63000c24604a
+$SequenceNumber: 35
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 10
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 39
+  -
+   Index: 1
+   DataType: real
+   Width: 10
+  -
+   Index: 2
+   Width: 10
+  -
+   Index: 3
+   Width: 10
+ ColumnIndex: [string,2,"Target value","root.Drain.statDeleted"]
+ Columns:
+ - [0,string,11,"Exp 01","Exp 02","Exp 03","Exp 04","Exp 05","Exp 06","Exp 07","Exp 08","Exp 09","Exp 10","Exp 11"]

@@ -1,0 +1,21 @@
+InternalClassType: Toolbar
+ChangePathCtrl:
+ConstructorCtrl:
+DestructorCtrl:
+Label: "User Interface"
+MoveToFolderCtrl:
+Name: Toolbar
+UUID: 66597c92-590b-431f-8cce-2ace1ff6e486
+Visible: true
+$SequenceNumber: 4294967295
+$Objects:
+- e3896835-0bbc-4003-8003-89d71fc1c4e1
+- 4b4ecf19-e258-4a28-9a32-dbbe46665411
+- f26afcae-befd-45e3-86d3-342b07600071
+- 6265b436-1da7-4f5c-b6ef-ca3ea954da13
+- 49fbb093-50c0-43bd-a80c-b57c296255d8
+- f6c9dd0c-8339-48e3-9bb9-a9d31cf8acb0
+- 75196ad5-c4eb-45e5-93e8-1c623f4bf662
+- d1251f96-f4ff-45fa-8bcc-d63a0a88086f
+- b7de5b3d-738d-47dc-bce7-0404eb65bc9d
+- 0f89aa17-eb8e-4ead-b2c6-26a467a8feb9

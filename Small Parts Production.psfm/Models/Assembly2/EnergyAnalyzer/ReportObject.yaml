@@ -1,0 +1,15 @@
+InternalClassType: HtmlReport
+Origin: 9f0510ab-9b4a-44bc-87cb-11d27542b274
+UUID: f60a7771-e74d-4049-8e8e-1baa4e8d3d66
+$SequenceNumber: 21
+$CustomAttributes:
+-
+ Name: DrainStatistics
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747432
+-
+ Name: zDrainStatistics
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747431

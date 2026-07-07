@@ -1,0 +1,15 @@
+InternalClassType: Toolbar
+ChangePathCtrl:
+ConstructorCtrl:
+DestructorCtrl:
+Label: "User Objects"
+MoveToFolderCtrl:
+Name: Toolbar
+UUID: 8acc8d78-14f6-4413-a329-adb15717d673
+Visible: true
+$SequenceNumber: 4294967295
+$Objects:
+- 7c612ff1-ce87-4b82-9bc6-419bf9b35b21
+- 78186ec4-bf3d-4c77-a465-0d17020e9ac7
+- b9be5ad3-3a63-461d-8fee-d5d49cb5429b
+- ae0f08db-9088-413f-b896-daa8ecb7040e

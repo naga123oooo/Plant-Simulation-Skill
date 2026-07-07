@@ -1,0 +1,22 @@
+InternalClassType: Method
+Coordinate3D: [10,10,0]
+Name: isNameUniqueEverywhere
+Origin: e774a1f8-dd61-43d2-b122-11110decf07f
+Program: |+1
+ -- called by: visualize
+ param frame : object, nameToCheck : string -> boolean
+ 
+ if not frame.isNameUnique(nameToCheck) then
+ 	return false
+ end
+ 
+ for var i := 1 to frame.numNodes
+ 	var n : object := frame.node(i)
+ 	if n.InternalClassName = "Network" AND (not isNameUniqueEverywhere(n, nameToCheck)) then
+ 		return false
+ 	end
+ next
+ return true
+RandomSeed: 35
+UUID: 44b933bc-6dfc-4a67-ace2-42ea2939fc4a
+$SequenceNumber: 24

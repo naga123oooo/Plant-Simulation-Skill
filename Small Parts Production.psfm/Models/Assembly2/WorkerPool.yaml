@@ -1,0 +1,7 @@
+InternalClassType: WorkerPool
+Origin: 8f0d2e31-1021-445a-87d2-c6651d080641
+RandomSeed: 152
+UUID: 9c76416e-663a-462b-beaf-49970c32e7d2
+WorkersCanWorkRemotely: false
+$SequenceNumber: 27
+InheritEntranceExitLockedOnReset: false

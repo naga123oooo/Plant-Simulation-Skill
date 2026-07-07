@@ -1,0 +1,11 @@
+InternalClassType: Method
+Origin: 2e95d18b-2492-4c1d-afa2-92e4ec9b0d8b
+RandomSeed: 1073747449
+UUID: 9bb2f244-9def-4066-86d2-931b418d09d2
+$SequenceNumber: 6
+$CustomAttributes:
+-
+ Name: ErrorHandler
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747448

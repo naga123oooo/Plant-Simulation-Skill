@@ -1,0 +1,22 @@
+InternalClassType: DataTable
+Coordinate3D: [17,-21,0]
+Name: TabLibraryBscObj
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 2f5534ab-c778-4435-9bab-486fe5326217
+$SequenceNumber: 4
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ Columns:
+ - [1,string,25,"Connector","Method","Variable","DataTable","Dialog","Frame","Interface","Source","Drain","Station","ParallelStation","AssemblyStation","DismantleStation","Buffer","ShiftCalendar","Trigger","Generator","AttributeExplorer","Comment","Display","Chart","HtmlReport","Part","Container","Transporter"]

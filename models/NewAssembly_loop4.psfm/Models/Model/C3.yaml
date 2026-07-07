@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: C3
+Coordinate3D: [18,-12,0]
+Width: 1
+Length: 6
+Speed: 1
+ObjectAngle: 0
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 772fa2f2-e7db-436d-85a2-ff78d9b4ae20
+$SequenceNumber: 111
+$Successors:
+-
+ $Succ: 24d945b4-8db9-415b-870c-072659a74807
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: acba0642-c52f-466a-bbc9-8b9f0d0b2054
+ $SequenceNumber: 112
+$Predecessors:
+- ec9e393e-3b34-4762-956f-56161aaaec0e

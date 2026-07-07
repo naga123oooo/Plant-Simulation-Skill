@@ -1,0 +1,9 @@
+InternalClassType: Station
+Coordinate3D: [3,-6,0]
+Origin: 4ff1b6a5-d156-4101-b41d-7c94d0b5afc2
+RandomSeed: 1073747485
+UUID: 19ed063f-6853-4165-b11c-5da905507513
+$SequenceNumber: 3
+$IconAttributes:
+ Matrix: [-0.5,-0.86602538824081421,0.86602538824081421,-0.5]
+ ChangedRotation: true

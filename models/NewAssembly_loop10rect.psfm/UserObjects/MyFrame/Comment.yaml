@@ -1,0 +1,8 @@
+InternalClassType: Comment
+Coordinate3D: [1,-2.5,0]
+Origin: e1c33d8d-0f92-49a8-8542-2547884b6668
+Text: |+1
+ This is a sample Frame that shows how to model user-defined objects.
+ You can insert this Frame into your model and connect it with Connectors.
+UUID: 03cb3dc7-900f-430a-a6b8-be12e617d064
+$SequenceNumber: 4

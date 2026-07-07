@@ -1,0 +1,54 @@
+InternalClassType: Method
+Coordinate3D: [13,-12,0]
+Name: findCandidate
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : FrameObj:object, replaceObj:object, targetObj:object := void, IsAll:boolean :=True, IsRoot:boolean := True 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.21
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param FrameObj:object, replaceObj:object, targetObj:object := void, IsAll:boolean :=True, IsRoot:boolean := True -> boolean
+ 
+ if FrameObj = void or replaceObj = void then return False; end
+ if FrameObj.InternalClassName /= "Network" then return False; end
+ if replaceObj.Class /= void then return False; end
+ if replaceObj = targetObj then return False; end
+ 
+ var obj:object
+ 
+ if IsRoot
+ 	current.TabCandidate.deleteContents
+ end
+ 
+ if targetObj = void
+ 	for var i := 1 to FrameObj.NumNodes
+ 		obj := FrameObj.node(i)
+ 		if obj.InternalClassName = replaceObj.InternalClassName
+ 			current.TabCandidate.appendRow(to_str(obj), True, False)
+ 		elseif IsAll and obj.InternalClassName = "Network"
+ 			-- get into child AIBot and replace
+ 			current.findCandidate(obj, replaceObj, targetObj, IsAll, False)
+ 		end
+ 	next
+ else
+ 	if targetObj.Class /= void then return False; end
+ 	for var i := 1 to FrameObj.NumNodes
+ 		obj := FrameObj.node(i)
+ 		if obj.Class = targetObj
+ 			current.TabCandidate.appendRow(to_str(obj), True, False)
+ 		elseif IsAll and obj.InternalClassName = "Network"
+ 			-- get into child AIBot and replace
+ 			current.findCandidate(obj, replaceObj, targetObj, IsAll, False)
+ 		end
+ 	next
+ end
+ 
+ return True
+RandomSeed: 1073746767
+UUID: def4a179-243f-400f-8238-f2f59d6b69c6
+$SequenceNumber: 5

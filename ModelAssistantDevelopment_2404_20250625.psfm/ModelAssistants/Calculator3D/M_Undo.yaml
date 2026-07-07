@@ -1,0 +1,44 @@
+InternalClassType: Method
+Coordinate3D: [34,-20,0]
+Name: M_Undo
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : Reback objects
+ --| Parameter  :
+ --| Return     :
+ --| Called     : Dialog.Btn_Undo
+ --| Call       :
+ --| Date       : 2024.02.15
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ 
+ if current.Tab_Log.ydim = 0 then current.Dialog.setSensitive("Btn_Undo", False); return; end
+ 
+ var i_row:integer := current.Tab_Log.ydim
+ var i_count:integer := 0
+ 
+ for var i := 1 to current.Tab_Log[1, i_row].ydim
+ 
+ 	var o_candidate:object := current.Tab_Log[1, i_row][0, i]
+ 
+ 	if o_candidate /= void
+ 
+ 		o_candidate._3D.Rotation :=  [current.Tab_Log[1, i_row][1, i], current.Tab_Log[1, i_row][2, i], current.Tab_Log[1, i_row][3, i], current.Tab_Log[1, i_row][4, i]]
+ 		i_count += 1
+ 
+ 	end
+ 
+ next
+ 
+ current.Tab_Log.cutRow(i_row)
+ 
+ if current.Tab_Log.ydim = 0
+ 	current.Dialog.setSensitive("Btn_Undo", False)
+ end
+ 
+ -- mention
+ messageBox(to_str("Have reback ", i_count, " objects sucessfully!"))
+RandomSeed: 1073747492
+UUID: d31a2afc-9458-475d-903f-096561ac10a0
+$SequenceNumber: 10

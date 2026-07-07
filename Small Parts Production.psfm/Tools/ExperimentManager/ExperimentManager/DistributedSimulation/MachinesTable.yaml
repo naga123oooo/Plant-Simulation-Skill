@@ -1,0 +1,13 @@
+InternalClassType: DataTable
+CloseCtrl:
+Origin: 9401095e-0f66-4c60-a7ad-fb9cba602806
+UUID: 5007992d-0b84-4bd6-a0c0-6f357082e78a
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: addLogging
+ ID: 2
+ $DataType: method
+ RandomSeed: 268
+$Data:
+ Columns:

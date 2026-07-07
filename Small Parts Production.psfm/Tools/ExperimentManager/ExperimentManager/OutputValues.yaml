@@ -1,0 +1,34 @@
+InternalClassType: DataTable
+Coordinate3D: [13,-6.0499999999999989,0]
+Name: OutputValues
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 5fa44ab2-a995-4e03-b761-68b9e2391412
+$SequenceNumber: 7
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 10
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 11
+  -
+   Index: 1
+   Width: 10
+  -
+   Index: 2
+   Width: 10
+  -
+   Index: 3
+   Width: 10
+  -
+   Index: 4
+   Width: 10
+ ColumnIndex: [string,1,"Target value"]
+ Columns:

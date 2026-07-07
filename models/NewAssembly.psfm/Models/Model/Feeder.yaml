@@ -1,0 +1,35 @@
+InternalClassType: Conveyor
+Name: Feeder
+Coordinate3D: [4,-8,0]
+Width: 1
+Length: 3
+Speed: 1
+AutomaticStop: true
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 1f18576b-1e92-488c-b6f3-745b405a1a77
+$SequenceNumber: 31
+$Predecessors:
+- f25145e8-5b9f-45dc-b7e5-1687e7f2a5d6
+$CustomAttributes:
+-
+ Name: stagePart
+ ID: 1
+ DataType: method
+ Value: |+1
+  -- SimTalk 2.0: offer the front part (@) to F0's loader, which loads it
+  -- onto the next empty pallet entering the assembly loop
+  current.F0.waitingPart := @
+ UsingNewSyntax: true
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ Position: 0.9
+ FromEnd: false
+ Control: "self.stagePart"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false

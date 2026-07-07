@@ -1,0 +1,23 @@
+InternalClassType: Frame
+Coordinate3D: [-5,5,0]
+Name: TestRibbonFrame
+Origin: ac330283-b5d3-4e8f-a04d-591a5abb672c
+UUID: f5dede84-02eb-4fdc-91ca-ce9195fa740a
+ZoomFactor: 1
+$SequenceNumber: 3
+$UserMenu:
+ Title: "Assistants"
+ $Entries:
+ - ["#Auto Saver",""]
+ - ["Open","Method"]
+ - ["Activate",""]
+ - ["Deactivate",""]
+ - ["#Class Assistant",""]
+ - ["Open",""]
+ - ["#Namer",""]
+ - ["Open",""]
+ - ["#Quick Array Gen",""]
+ - ["#",""]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

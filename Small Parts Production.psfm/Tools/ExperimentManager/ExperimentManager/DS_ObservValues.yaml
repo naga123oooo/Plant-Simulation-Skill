@@ -1,0 +1,68 @@
+InternalClassType: DataTable
+Coordinate3D: [49.5,-18.85,0]
+Name: DS_ObservValues
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 4a0fd7bf-0e8a-4287-99b6-7ee455d61dc2
+$SequenceNumber: 109
+$CustomAttributes:
+-
+ Name: deleteTmpTables
+ ID: 1
+ DataType: method
+ RandomSeed: 169
+ Value: |+1
+  -- called by:_prepareReport,_resetWizard
+  var t:table := self.~.tmpTables
+  for var j := 1 to t.yDim 
+  	if t[1,j] /= void 
+  		t[1,j].deleteObject
+  	end
+  next
+  t.delete
+-
+ Name: tmpTables
+ ID: 2
+ DataType: table
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   ShowDataType: true
+   ColumnFormat:
+   -
+    Index: 1
+    DataType: object
+  Columns:
+-
+ Name: OutputValue
+ ID: 3
+ DataType: string
+ Value: ""
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 12
+  DataType: string
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+   DataType: integer
+  -
+   Index: 2
+   DataType: integer
+  -
+   Index: 3
+   DataType: real
+  -
+   Index: 4
+   DataType: real
+  RowFormat:
+  -
+   Index: 0
+   DataType: string
+ ColumnIndex: [string,5,~,"ExpNo","ObservNo","OutputVal 1","OutputVal 2"]
+ Columns:

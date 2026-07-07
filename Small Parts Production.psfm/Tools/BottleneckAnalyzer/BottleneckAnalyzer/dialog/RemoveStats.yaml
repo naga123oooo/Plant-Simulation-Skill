@@ -1,0 +1,15 @@
+InternalClassType: Method
+Coordinate3D: [3,10,0]
+Name: RemoveStats
+Origin: 6739bd2e-b152-44db-b67d-c0cd3aa5424f
+Program: |+1
+ -- called by the context menu
+ dialog.callback("removestats")
+
+RandomSeed: 67
+UUID: 799b09a7-6c9b-46be-8df2-7864efea6115
+$SequenceNumber: 9
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true

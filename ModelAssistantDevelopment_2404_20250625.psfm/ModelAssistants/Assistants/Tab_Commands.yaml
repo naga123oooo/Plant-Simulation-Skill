@@ -1,0 +1,24 @@
+InternalClassType: DataTable
+Coordinate3D: [14,-31,0]
+Name: Tab_Commands
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 266825ba-6a61-44fa-bcac-630a0f84665e
+$SequenceNumber: 15
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 2
+  RowIndex: true
+  ShowDataType: true
+  RowFormat:
+  -
+   Index: 0
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,3,"Command","Method","Description"]
+ Columns:
+ - [0,string,9,"ClassAssistant","AutoSave","Namer","FrameReplacer","QuickArrary","FrameEncrypt","ClassAttrDepulicator","Calculator3D","AIBot"]
+ - [1,string,9,"ClassAssistant.OnOpen","AutoSave.OnOpen","Namer.OnOpen","FrameReplacer.OnOpen","QuickArrayTool.OnOpen","FrameEncrypt.OnOpen","ClassAttrDepulicator.OnOpen","Calculator3D.OnOpen","AIBot.OnOpen"]

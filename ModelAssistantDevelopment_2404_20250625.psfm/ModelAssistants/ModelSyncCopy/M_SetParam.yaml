@@ -1,0 +1,49 @@
+InternalClassType: Method
+Coordinate3D: [46,-18,0]
+Name: M_SetParam
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : create (if user attr) and set one attribute from serialized parts
+ --| Parameter  : owner:object, nm:string, tp:string, isUser:string, val:string
+ --| Return     : -
+ --| Called     : M_ApplyFrame
+ --| Call       : executeSilent
+ --| Date       : 2026.06.07
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param owner:object, nm:string, tp:string, isUser:string, val:string
+ if owner = void then return end
+ if isUser = "1"
+     if not owner.hasAttribute(nm) then owner.createAttr(nm, tp) end
+ end
+ var q:string := strChr(34)
+ var op:string := to_str(owner)
+ switch tp
+ case "string"
+     rootfolder.ModelSyncCopy.TmpStr := val
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", .ModelAssistants.ModelSyncCopy.TmpStr)"))
+ case "integer"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", round(str_to_num(", q, val, q, ")))"))
+ case "real"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", str_to_num(", q, val, q, "))"))
+ case "boolean"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", ", val, ")"))
+ case "time"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", str_to_time(", q, val, q, "))"))
+ case "length"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", str_to_length(", q, val, q, "))"))
+ case "speed"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", str_to_speed(", q, val, q, "))"))
+ case "weight"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", str_to_weight(", q, val, q, "))"))
+ case "date"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", str_to_date(", q, val, q, "))"))
+ case "datetime"
+     executeSilent(to_str(op, ".setAttribute(", q, nm, q, ", str_to_dateTime(", q, val, q, "))"))
+ else
+     -- unsupported type: skip
+ end
+RandomSeed: 1073747631
+UUID: a7c1e2d0-1111-4a01-9004-00000000000e
+$SequenceNumber: 26

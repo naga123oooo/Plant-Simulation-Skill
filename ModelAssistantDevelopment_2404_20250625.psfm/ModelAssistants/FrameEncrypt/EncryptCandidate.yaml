@@ -1,0 +1,33 @@
+InternalClassType: Method
+Coordinate3D: [13,-19,0]
+Name: EncryptCandidate
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.22
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param password:string, bol_encrypt:boolean := True 
+ 
+ for var i:= 1 to current.TabCandidate.ydim
+ 	var obj:object := current.TabCandidate[0, i]
+ 	
+ 	if Obj /= void
+ 		switch obj.InternalClassName
+ 		case "Network"
+ 			current.EncryptFrame(Obj, password, bol_encrypt)
+ 		case "Method"
+ 			current.EncryptMethod(Obj, password, bol_encrypt)
+ 		else
+ 			debug
+ 		end
+ 	end
+ next
+RandomSeed: 1073746781
+UUID: a6247918-5910-44dc-9c5f-260033d89d60
+$SequenceNumber: 4

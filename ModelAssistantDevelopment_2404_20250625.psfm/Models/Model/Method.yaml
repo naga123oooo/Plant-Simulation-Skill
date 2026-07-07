@@ -1,0 +1,9 @@
+InternalClassType: Method
+Coordinate3D: [11,-2,0]
+Origin: b64a4f3d-6785-436b-a060-17b244a98d8b
+Program: |+1
+ 
+ .ModelAssistants.Calculator3D.M_Convert(.Models.Model.Station, 90, -63.2, 381.8)
+RandomSeed: 1073747484
+UUID: c93f967f-0fde-497a-95dd-2a396e4553b7
+$SequenceNumber: 2

@@ -1,0 +1,28 @@
+InternalClassType: Method
+Coordinate3D: [21,-20,0]
+Name: M_RefreshResults
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : Refresh converted results in Dialog
+ --| Parameter  : Rotation:real[4]
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2024.02.15
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param Rotation:real[4], o_candidate:object := void
+ 
+ if o_candidate /= void
+ 
+ end
+ 
+ -- refresh results in dialog
+ current.Dialog.setCaption("Angle", to_str(round(Rotation[1], 2)))
+ current.Dialog.setCaption("AxisX", to_str(round(Rotation[2], 6)))
+ current.Dialog.setCaption("AxisY", to_str(round(Rotation[3], 6)))
+ current.Dialog.setCaption("AxisZ", to_str(round(Rotation[4], 6)))
+RandomSeed: 1073747490
+UUID: fd4a294a-fe8c-4bbb-9716-a2370acffba0
+$SequenceNumber: 8

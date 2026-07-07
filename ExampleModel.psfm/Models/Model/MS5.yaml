@@ -1,0 +1,21 @@
+InternalClassType: Station
+Name: MS5
+Coordinate3D: [40,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 5d6c1ce5-e43a-4477-8908-9869a75fad13
+ProcTime: 15
+ExitCtrl: ".Models.Model.QualityCheck"
+$SequenceNumber: 10
+$Successors:
+-
+ $Succ: 910c6895-f3fc-4140-80d0-110b9dd50505
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 51a41250-61b1-49ed-bfdf-cc989421672c
+ $SequenceNumber: 109
+-
+ $Succ: 1f0aa540-83a2-4d32-a5b3-cd502c7b47df
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 219e2790-f384-4101-8005-084f8033017a
+ $SequenceNumber: 120
+$Predecessors:
+- 8928bc0d-23b3-405f-9ede-7633160aa30e

@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: Ctop
+Coordinate3D: [38,-4,0]
+Width: 1
+Length: 38
+Speed: 1
+ObjectAngle: 180
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 7a428867-1cd7-41c4-9ada-6e7e762d94a4
+$SequenceNumber: 121
+$Successors:
+-
+ $Succ: f4e71a76-e917-4737-a9d6-7ea60cdb7e1d
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: b8c150d4-89b6-4373-a87a-8d16f62e26ad
+ $SequenceNumber: 122
+$Predecessors:
+- 661f306c-4897-484e-8015-116b29cf4580

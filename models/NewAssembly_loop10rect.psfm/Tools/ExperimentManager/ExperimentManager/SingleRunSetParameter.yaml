@@ -1,0 +1,26 @@
+InternalClassType: Method
+Coordinate3D: [55,-36,0]
+Name: SingleRunSetParameter
+Origin: fed7ab31-047a-4a54-af6f-c7c0051dc6eb
+Program: |+1
+ -- Called by reset
+ -- This process is started for the simulation of a single observation.
+ evalExpTable(currExpNo) -- set the input values defined in 'ExtTable'
+ 
+ DefSeed4Run(currExpNo, currRunNo)
+ 
+ if strLen(UserConfigMethod) > 0 --_UsingUserMethod
+ 	if strLpos(".",UserConfigMethod) = 1
+ 		str_to_method(UserConfigMethod).execute(currExpNo)
+ 	else
+ 		str_to_method(to_str(~,".",UserConfigMethod)).execute(currExpNo)
+ 	end
+ end
+ 
+ eventController.start --WithoutAnimation
+RandomSeed: 209
+UUID: 4ea31bf0-40a9-4909-932d-ab3b511345a8
+$SequenceNumber: 72
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

@@ -1,0 +1,35 @@
+InternalClassType: PickAndPlace
+Capacity: 1
+Coordinate3D: [-4.4500000663101673,0.65000000968575478,0]
+Origin: b88c8925-c1b0-4f4b-93da-4c76ec6e796e
+RandomSeed: 46
+UUID: ea7cb5f6-ca50-4443-9df6-752fd148e316
+$SequenceNumber: 31
+$Successors:
+-
+ $Succ: 2727a06b-1495-4472-b2f6-f35e49719c37
+ Name: Connector1
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 7ea69d19-3ab3-4cc2-8ed9-70a4f0f2d84c
+ $SequenceNumber: 33
+$Predecessors:
+- a99c9f76-eae6-4797-87b2-e9b388f45f6f
+InheritEntranceExitLockedOnReset: false
+$Failures:
+-
+ Name: Failure
+ ID: 1
+ Active: true
+ Mode: SimulationTime
+ AvailabilityOn: true
+ Start: 0
+ Stop: 0
+ Interval: [Negexp,1D56M59.999999999913]
+ Duration: [Erlang,3:00,2:07.27922061357856]
+$Angles:
+- ["AS8",0]
+- ["AS9",180]
+$Times:
+- [0,0,2]
+- [0,0,2]
+- [0,12,0]

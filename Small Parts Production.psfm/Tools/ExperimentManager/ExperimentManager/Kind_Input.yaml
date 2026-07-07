@@ -1,0 +1,35 @@
+InternalClassType: DataTable
+Coordinate3D: [21.45,-3.25,0]
+Name: Kind_Input
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 9b38ef48-1e25-44d5-bb22-fa219d04be84
+$SequenceNumber: 39
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 3
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 28
+  -
+   Index: 1
+   Alignment: "Center"
+   Width: 7
+  -
+   Index: 3
+   DataType: boolean
+   Width: 11
+  RowFormat:
+  -
+   Index: 0
+   Alignment: "Center"
+   Hidden: false
+ ColumnIndex: [string,4,"Input values","set by","Original Value","Inherited"]
+ Columns:

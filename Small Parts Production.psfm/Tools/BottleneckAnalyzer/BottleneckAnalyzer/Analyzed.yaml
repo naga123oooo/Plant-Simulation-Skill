@@ -1,0 +1,10 @@
+InternalClassType: Variable
+Coordinate3D: [17.5,-7.3,0]
+DataType: boolean
+HasInitValue: false
+Name: Analyzed
+Origin: 1c071839-70fa-4cd6-9036-bfa5983b2120
+ShowDataType: false
+UUID: 6dc8fa9a-45e4-4705-b4f8-b5aaf2244fa4
+$SequenceNumber: 16
+Value: false

@@ -1,0 +1,10 @@
+InternalClassType: Variable
+Comment: "more than 1 min"
+Coordinate3D: [9,-6,0]
+DataType: boolean
+HasInitValue: false
+Name: StopMethodExecution
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: 5c1f9b67-e04f-4023-8138-2ef76f68d600
+$SequenceNumber: 4
+Value: false

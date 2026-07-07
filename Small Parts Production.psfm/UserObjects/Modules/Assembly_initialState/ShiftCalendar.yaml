@@ -1,0 +1,26 @@
+InternalClassType: ShiftCalendar
+Active: true
+Coordinate3D: [8,2,0]
+CreateIn3D: true
+Label: "ShiftCalendar"
+Name: ShiftCalendar
+Origin: f98d8b0d-91fb-4dde-a1d9-f86e1e3412ce
+UUID: b3ae7c22-0c4c-4a17-ae2f-6ce1f4e50780
+$SequenceNumber: 28
+$Resources:
+- 8f0d2e31-1021-445a-87d2-c6651d080641
+- 5eb13d3c-1f14-4426-a149-cc580cf6b1e8
+- c186ae58-6bf0-4b34-92a0-8e9dfceb44ba
+- 10f61c53-1269-459d-b4ca-4bfd3801da29
+- 7b5f3b1c-a92a-4561-95ec-132717ba4dfc
+- 49bb88da-f031-4758-9678-dca2983730b8
+- 7adc0277-33c3-49fa-b53f-f70a18a59559
+- 11a6512a-5c78-485e-aff2-3ad4a6c9f98a
+- c6640247-551b-4091-a2ad-b1ae2d9124e6
+- 20639c6d-664e-4e7d-baf9-5ff8175375d1
+- 61c0f6e9-942d-4781-9eda-31a5c1bc1e56
+- b3d921fd-3838-40a4-8d51-659c9c565cc7
+- 8d771054-69bd-433c-ac39-6870a13f71bc
+$ShiftPlan:
+- ["Shift-1",6:00:00,14:00:00,true,true,true,true,true,true,null,"9:00-9:15; 12:00-12:45"]
+- ["Shift-2",14:00:00,22:00:00,true,true,true,true,true,null,null,"18:00-18:30; 20:30-21:00"]

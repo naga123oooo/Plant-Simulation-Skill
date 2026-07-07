@@ -1,0 +1,14 @@
+InternalClassType: Buffer
+Name: Buffer1
+Coordinate3D: [25,-8,0]
+Origin: dd39b8c9-9e3c-41b2-a2e7-1ca67c2c555e
+UUID: 0fe1f9dc-27f7-4089-b8de-f63b35398258
+$SequenceNumber: 7
+$Successors:
+-
+ $Succ: a7c3aa11-b6e0-4eb0-9e2b-9ef6c92c7200
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: f3b22c47-8e8e-4985-b66a-2a7a42d8bf13
+ $SequenceNumber: 106
+$Predecessors:
+- 0e4cd97e-ce0e-4722-9f08-47f98c249141

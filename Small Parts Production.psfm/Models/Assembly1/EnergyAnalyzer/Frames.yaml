@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: a5b6ada2-29d7-4675-a711-8ac7058eb05c
+UUID: f65b704e-ba6f-4822-881a-a5e046fdeef3
+$SequenceNumber: 22
+$CustomAttributes:
+-
+ Name: reg
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747004
+$Data:

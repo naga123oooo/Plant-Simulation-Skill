@@ -1,0 +1,22 @@
+InternalClassType: Toolbar
+ChangePathCtrl:
+ConstructorCtrl:
+DestructorCtrl:
+Label: "Resources"
+MoveToFolderCtrl:
+Name: Toolbar
+UUID: 5c361348-7b39-4993-953d-e994d52f73ff
+Visible: true
+$SequenceNumber: 4294967295
+$Objects:
+- 974ca334-7e74-431e-8fb6-81cb24bb9404
+- 0e6b2e43-83e9-4499-b1b0-a692e0ea59d7
+- 91331b10-6244-4dd3-85d7-b56ccec52bde
+- 6878cc07-9388-4f54-a316-ff90c688bcf6
+- d41768d9-278c-4cbd-93b9-ae9f2ad88d4b
+- 99b553df-7b26-43df-9245-327195948d2e
+- 530cf6ce-5a57-400b-9da8-ee60d32912be
+- b81c7225-82a9-4aae-bacd-68f778c0424c
+- 55214238-e06a-4bbc-887e-56b935e2127e
+- de93fdcc-2144-43c4-a1db-dfeec7711ec0
+- ef24bfdc-3601-4adc-9ce8-4bf493b7abe7

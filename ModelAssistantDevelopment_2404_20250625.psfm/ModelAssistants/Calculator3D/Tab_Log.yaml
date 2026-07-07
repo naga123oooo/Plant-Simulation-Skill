@@ -1,0 +1,38 @@
+InternalClassType: DataTable
+Coordinate3D: [27,-16,0]
+Name: Tab_Log
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 202f485f-786a-4a4b-9887-c7b675892066
+$SequenceNumber: 7
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: table
+  MaxXDim: 1
+  ShowDataType: true
+  Prototype:
+   EditorPermissions: 12
+   ListFormat:
+    ColumnIndex: true
+    ColumnWidth: 20
+    DataType: real
+    FormatString: "-15.2"
+    MaxXDim: 4
+    RowIndex: true
+    ShowDataType: true
+    RowFormat:
+    -
+     Index: 0
+     DataType: string
+     FastIndexAccess: true
+   ColumnIndex: [string,5,"Path","Angle","AxisX","AxisY","AxisZ"]
+   Columns:
+  RowFormat:
+  -
+   Index: 0
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,2,~,"Record"]
+ Columns:

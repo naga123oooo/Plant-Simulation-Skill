@@ -1,0 +1,51 @@
+InternalClassType: Method
+Coordinate3D: [-8.05,13,0]
+Name: ValidExp
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- The current experment number is compared with the input string
+ -- called by: 'evalRules' via "execute"
+ param s:string -> boolean
+  -- s:=" 1;2;4-6;  8; 10; 12 - 14; 18"
+ var currExp:integer := ~.currExpNo
+ 
+ var a:integer[] := splitStringToNum(s,";")
+ if strLen(s) < 1 OR splitStringToNum(s,";").contains(currExp)
+ 	return true
+ end
+ -- currExp := 15
+ 
+ 
+ while strLpos("-",s) > 0
+ 	var s1:string := strCopy(s,1,strLpos("-",s)-1)
+ 	a := splitStringToNum(s1,";")
+ 	if a.contains(currExp)
+ 		result := true
+ 		exitloop
+ 	else
+ 		var f:integer := a[a.dim]
+ 		s := strCopy(s, strLpos("-",s)+1, strLen(s))
+ 		a := splitStringToNum(s,";")
+ 		if a.contains(currExp)
+ 			result := true
+ 			exitloop
+ 		end
+ 		var t:integer := a[1]
+ 		if f < currExp AND currExp < t
+ 			result := true
+ 			exitloop
+ 		end
+ 	end
+ end
+ 
+ if strLen(s) < 1 OR splitStringToNum(s,";").contains(currExp)
+ 	result := true
+ end
+ --print currExp," ", result
+ --print
+RandomSeed: 296
+UUID: 1cd37885-dd6d-417b-9c30-c89778cd4cff
+$SequenceNumber: 10
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

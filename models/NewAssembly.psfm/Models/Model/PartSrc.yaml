@@ -1,0 +1,15 @@
+InternalClassType: Source
+Name: PartSrc
+Coordinate3D: [2,-7,0]
+Origin: 290c1326-a7fe-4562-9acc-e33f80b85de0
+UUID: b35bd6f9-8596-4c61-a0f1-19cdadef8b21
+Interval: 20
+MUSelection: "Constant"
+Path: c4faa451-6945-470f-90f0-af81a70f6c2f   # .MUs.Part (workpieces to load onto the pallets)
+$SequenceNumber: 30
+$Successors:
+-
+ $Succ: 1f18576b-1e92-488c-b6f3-745b405a1a77   # Feeder
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: f25145e8-5b9f-45dc-b7e5-1687e7f2a5d6
+ $SequenceNumber: 130

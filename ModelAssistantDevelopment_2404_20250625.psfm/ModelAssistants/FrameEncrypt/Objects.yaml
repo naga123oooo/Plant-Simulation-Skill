@@ -1,0 +1,69 @@
+InternalClassType: DataTable
+Coordinate3D: [13,-15,0]
+Name: Objects
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+PlausibilityCtrl: "self.OnPlausibility"
+UUID: 4c95c8cc-f3d8-4409-b195-8b97f8e0cfcb
+$SequenceNumber: 6
+$CustomAttributes:
+-
+ Name: OnDragDrop
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746779
+ Value: |+1
+  param draggedObjects: object[] --[, dropPosition: length, lane : string]  -- drop position and lane on length oriented object
+  
+  -- @,?: drop target
+  
+  for var i := 1 to draggedObjects.dim
+  	var obj : object := draggedObjects[i]
+  	print obj
+  next
+-
+ Name: OnPlausibility
+ ID: 2
+ DataType: method
+ RandomSeed: 1073746778
+ Value: |+1
+  
+  var obj:object; var objArr:object[]
+  var classArr:string[] := ["Network", "Method"]
+  for var i := current.Objects.ydim downto 1
+  	obj := current.Objects[1, i]
+  	if obj = void then current.Objects.cutRow(i); else
+  		if not classArr.contains(obj.InternalClassName) then current.Objects.cutRow(i); else
+  			if objArr.contains(obj) then current.Objects.cutRow(i); else
+  				objArr.append(obj)
+  			end
+  		end
+  	end
+  next
+  
+  current.transformObjects
+  current.DialogEncrypt.m_refreshList
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: true
+  -
+   Index: 1
+   DataType: string
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,2,~,"Named Objects"]
+ Columns:
+ - [1,string,1,".Models.Model"]

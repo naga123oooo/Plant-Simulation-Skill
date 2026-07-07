@@ -1,0 +1,18 @@
+InternalClassType: Socket
+CallbackMethod: "self.Callback"
+Coordinate3D: [15,6,0]
+Origin: 667ea5b8-f967-4fbd-b6cc-df537e73aa25
+ServerSocket: false
+UUID: 6ad25e89-fb2c-43c2-83fc-9ac811e2b4e5
+$SequenceNumber: 5
+$CustomAttributes:
+-
+ Name: callback
+ ID: 61625702
+ DataType: method
+ RandomSeed: 1073747501
+ Value: |+1
+  param channelNo: integer, message: string -- TCP
+  -- param ip: string, message: string -- UDP
+  
+  rootfolder.Assistants.M_CallInternalMethod(message)

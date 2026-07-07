@@ -1,0 +1,45 @@
+InternalClassType: Method
+Coordinate3D: [0,11,0]
+Name: DeleteRule
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ var rulesTab:object;var ruleNo,j,k:integer;var str:string;var lst:list[string];var ruleName:string
+ 
+ --- "Do you really want to delete this Rule?"
+ if messagebox(rootfolder.Localization.getText(219),48,12)=16
+ 
+ 	rulesTab := ~.Rules.Rules
+ 	ruleNo := @.getIndex("Ruleselect_Pop")
+ 	ruleName := rulesTab[2,ruleNo]
+ 	rulesTab[4,ruleNo].deleteObject
+ 	rulesTab[6,ruleNo].deleteObject
+ 	rulesTab.cutRow(ruleNo)
+ 	
+ 	lst.create
+ 	if rulesTab.yDim > 0 
+ 		
+ 		lst.insertList(1, rulesTab.copy({2,1}..{2,*}))
+ 		@.activeRuleName:= rulesTab[2,1]
+ 	else
+ 		lst.insert(1, rootfolder.Localization.getText(220))-- "No rule"
+ 	end
+ 	
+ 	@.setList("Ruleselect_Pop",lst)
+ 	@.setIndex("Ruleselect_Pop",1)
+ 	@.setCaption("Valid_Inp",rulesTab[9,1])
+ 	@.RuleSpecified
+ 	
+ 	for j:=1 to rulesTab.ydim 
+ 		k := 10 + 100*(j-1)
+ 		rulesTab[4,j].xPos := k
+ 		rulesTab[6,j].xPos := k
+ 	next
+ end
+ 
+
+RandomSeed: 326
+UUID: 7199871b-a436-455a-876e-29795ea8667b
+$SequenceNumber: 3
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

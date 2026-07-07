@@ -1,0 +1,34 @@
+InternalClassType: Method
+Coordinate3D: [7,-12,0]
+Name: replaceCandidate
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.21
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param FrameObj:object, replaceObj:object, targetObj:object := void, IsAll:boolean :=True -> boolean
+ 
+ if FrameObj = void or replaceObj = void then return False; end
+ if FrameObj.InternalClassName /= "Network" then return False; end
+ if replaceObj.Class /= void then return False; end
+ if replaceObj = targetObj then return True; end
+ 
+ var obj:object
+ 
+ for var i := 1 to current.TabCandidate.ydim
+ 	obj := current.TabCandidate[0, i]
+ 	if obj /= void and current.TabCandidate[1, i]
+ 		replaceObj.replace(obj)
+ 		current.TabCandidate[2, i] := True
+ 		current.DialogReplacer.setTable("TabCandidateListView", current.TabCandidate)
+ 	end
+ next
+RandomSeed: 1073746766
+UUID: c2c4f65e-3030-45a2-9af8-1c0b53c5f61c
+$SequenceNumber: 6

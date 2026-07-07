@@ -1,0 +1,38 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [0,-8.0000001,0]
+Length: 8.1415926535897931
+Name: F11
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 102
+UUID: 01006c19-1d03-40b5-a681-22eab1b30a56
+Width: 1
+$SequenceNumber: 14
+$Successors:
+-
+ $Succ: aab4c1ea-7338-43ca-81a8-8b3d8181ae67
+ Name: Connector22
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: b0b8bf63-0dfe-4454-b75d-396990f81549
+ $SequenceNumber: 15
+$Predecessors:
+- 189f3ba2-b6b1-4c8d-9412-46346c128b76
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 2
+ $CreatedHere: true
+ PositionAbs: 5.2
+ FromEnd: false
+ Control: "TransferStation.PartSensorControl"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+$CurveSegments:
+- 0
+- [180,90,1.9999999999999998,0]
+- [0,5,0]

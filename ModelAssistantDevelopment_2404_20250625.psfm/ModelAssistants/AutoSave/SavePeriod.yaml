@@ -1,0 +1,9 @@
+InternalClassType: Variable
+Comment: "more than 1 min"
+Coordinate3D: [3,-6,0]
+DataType: real
+Name: SavePeriod
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: ffecce06-1c87-4170-bf93-65f9173e9af7
+$SequenceNumber: 1
+Value: 600

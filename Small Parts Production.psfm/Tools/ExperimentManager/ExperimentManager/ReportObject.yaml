@@ -1,0 +1,38 @@
+InternalClassType: HtmlReport
+Content: ""
+Coordinate3D: [1.6499999999999986,-35.900000000000006,0]
+Label: "ExperimentManager"
+Name: ReportObject
+Origin: b13f2062-53f8-43d8-98c2-a254a958ded8
+TocLevels: 3
+UUID: e9f91d5a-5b7a-4827-80f4-f08a4eef0041
+$SequenceNumber: 74
+$CustomAttributes:
+-
+ Name: DrainStatistics
+ ID: 1
+ $DataType: method
+ RandomSeed: 207
+-
+ Name: zDrainStatistics
+ ID: 2
+ $DataType: method
+ RandomSeed: 206
+-
+ Name: SaveToDirectory
+ ID: 3
+ DataType: string
+ Value: ""
+-
+ Name: Informations
+ ID: 4
+ DataType: table
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   ShowDataType: true
+  Columns:
+$WindowSize: [861,482]

@@ -1,0 +1,8 @@
+InternalClassType: Method
+Name: LoadCtrl
+Coordinate3D: [1,-5,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: a24e1a85-f50f-4593-be23-dce86f615ce8
+$SequenceNumber: 41
+Program: |+1
+ current.LoadedCount := current.LoadedCount + 1

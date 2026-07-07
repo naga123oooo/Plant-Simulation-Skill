@@ -1,0 +1,20 @@
+InternalClassType: Button
+Control: "self.OnClicked"
+Coordinate3D: [-13.65,6.15,0]
+Label: "Start"
+Origin: 109099cc-349f-4dfa-af40-5e0bc5305ec2
+UUID: 644f786d-ce7c-47eb-b0cc-95079e1198f2
+$SequenceNumber: 82
+$CustomAttributes:
+-
+ Name: OnClicked
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746729
+ Value: |+1
+  is
+  do
+  	eventController.start;
+  end;
+
+ UsingNewSyntax: false

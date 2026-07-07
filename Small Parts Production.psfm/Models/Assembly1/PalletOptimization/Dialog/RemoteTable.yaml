@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: 4c2349e9-d671-40f7-8a32-21a3dd7b132c
+UUID: 48283fd4-a23c-4ffb-8bd9-1a77e580acd3
+$SequenceNumber: 14
+$CustomAttributes:
+-
+ Name: setRemoteInDialog
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747257
+$Data:

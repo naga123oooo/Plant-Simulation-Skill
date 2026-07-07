@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: ProductionLine
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 7f0fdb42-cefc-428f-81f0-2b5e08f7e920
+$SequenceNumber: 1

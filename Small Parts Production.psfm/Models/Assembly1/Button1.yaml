@@ -1,0 +1,10 @@
+InternalClassType: Button
+Origin: 1c85664e-97d4-4fb8-bbb3-af590b667165
+UUID: f3e4c009-5956-4a17-9a29-40c191de27cc
+$SequenceNumber: 83
+$CustomAttributes:
+-
+ Name: OnClicked
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747141

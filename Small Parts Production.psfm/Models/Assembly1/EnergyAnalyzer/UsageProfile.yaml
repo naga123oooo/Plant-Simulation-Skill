@@ -1,0 +1,43 @@
+InternalClassType: Chart
+Label: "Usage Profiles"
+Origin: 45ce9a67-ae01-406f-aff4-8ac27b897b4c
+Title: "Energy Consumption of the Selected Resources"
+UUID: 82178f1d-669b-43bb-96e5-1a747de2b0ff
+$SequenceNumber: 13
+$CustomAttributes:
+-
+ Name: UtilizationTable
+ ID: 1
+ $DataType: table
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnIndex: true
+   ColumnWidth: 20
+   DataType: real
+   FormatString: "-15.2"
+   RowIndex: true
+   ShowDataType: true
+   ColumnFormat:
+   -
+    Index: 0
+    ReadOnly: false
+    Hidden: false
+    Width: 18
+   RowFormat:
+   -
+    Index: 0
+    Alignment: "Left"
+    Hidden: false
+    DataType: string
+  ColumnIndex: [string,32,~,"F0","F1","F2","F3","F4","F5","F7","F8","F9","F11","MS5","MS2","MS1","MS4","AS5","AS1","AS2","AS3","AS4","F10","PreProduction.MS6","PreProduction.AS7","PreProduction.AS8","PreProduction.F0","PreProduction.F1","PreProduction.F2","PreProduction.F3","PreProduction.AS6","Line1","Line2","F6"]
+  Columns:
+  - [0,string,11,"Setting-up","Operational","Failed","Standby","Off","Evaluate","","","","",""]
+  - [1,real,6,~5,0]
+-
+ Name: translate
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747013
+$WindowRect: [1370,157,420,380]

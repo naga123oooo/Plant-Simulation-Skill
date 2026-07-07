@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Coordinate3D: [7,-12.65,0]
+DataType: json
+Name: JSOutput
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: ddcf36b9-361a-464e-8190-3d8e03e274ea
+$SequenceNumber: 8
+Value: "{ \"AutoSave\": -1, \"ClassAssistant\": -1, \"Namer\": -1, \"FrameReplacer\": -1, \"QuickArray\": 1, \"Others\": \"\" }"

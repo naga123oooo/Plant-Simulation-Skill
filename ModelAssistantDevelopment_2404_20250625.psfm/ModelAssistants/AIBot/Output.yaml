@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Coordinate3D: [7,-11.350000000000001,0]
+DataType: string
+Name: Output
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: b0e8d22d-6b00-453e-96b9-84ef72d3cf9d
+$SequenceNumber: 4
+Value: "{\"AutoSave\":-1,\"ClassAssistant\":-1,\"Namer\":-1,\"FrameReplacer\":-1,\"QuickArray\":1,\"Others\":\"\"}"

@@ -1,0 +1,50 @@
+InternalClassType: Method
+Coordinate3D: [60,-30,0]
+Name: M_FrameMeta
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : serialize a frame's control methods (G) + custom-attr methods (A)
+ --| Parameter  : frame:object, relPath:string  (relPath "" = root frame)
+ --| Return     : string  (RS-prefixed G/A records; FS=chr(1), RS=chr(2))
+ --| Called     : M_BuildFrame (root), M_BuildNodes (sub-frames)
+ --| Call       : (executeSilent + TmpStr for dynamic-name reads)
+ --| Date       : 2026.06.08
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param frame:object, relPath:string
+ -> string
+ var FS:string := strChr(1)
+ var RS:string := strChr(2)
+ var out:string := ""
+ var fp:string := to_str(frame)
+ var i:integer
+ var an:string
+ var at:string
+ var v:string
+ var ctrls := MakeArray("OpenCtrl", "CloseCtrl", "InitCtrl", "ConstructorCtrl", "DestructorCtrl", "FailCtrl", "DragDropCtrl", "SelectCtrl", "RenameCtrl", "RelabelCtrl")
+ -- custom attributes first (A): emit before G so the OnOpen method exists before OpenCtrl points to it
+ for i := 1 to frame.NumAttr
+     an := frame.getAttrName(i)
+     at := frame.getAttrType(i)
+     if at = "method"
+         .ModelAssistants.ModelSyncCopy.TmpStr := ""
+         executeSilent(to_str(".ModelAssistants.ModelSyncCopy.TmpStr := ", fp, ".&", an, ".Program"))
+         out := to_str(out, RS, "A", FS, relPath, FS, an, FS, at, FS, .ModelAssistants.ModelSyncCopy.TmpStr)
+     else
+         out := to_str(out, RS, "A", FS, relPath, FS, an, FS, at, FS, to_str(frame.getAttribute(an)))
+     end
+ next
+ -- control-method strings (G): read safely via executeSilent (unknown ctrls stay empty -> skipped)
+ for i := 1 to ctrls.Dim
+     .ModelAssistants.ModelSyncCopy.TmpStr := ""
+     executeSilent(to_str(".ModelAssistants.ModelSyncCopy.TmpStr := to_str(", fp, ".", ctrls[i], ")"))
+     v := .ModelAssistants.ModelSyncCopy.TmpStr
+     if v /= "" and v /= "VOID"
+         out := to_str(out, RS, "G", FS, relPath, FS, ctrls[i], FS, v)
+     end
+ next
+ return out
+RandomSeed: 1073747670
+UUID: a7c1e2d0-1111-4a01-9004-000000000016
+$SequenceNumber: 40

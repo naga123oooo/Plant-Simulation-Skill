@@ -1,0 +1,12 @@
+InternalClassType: Method
+Coordinate3D: [1.6999999999999993,-5.5,0]
+Name: reset
+Origin: 6739bd2e-b152-44db-b67d-c0cd3aa5424f
+Program: |+1
+ removeStats
+
+RandomSeed: 63
+UUID: 982536ad-d346-4e66-94c9-03db6605ac26
+$SequenceNumber: 12
+$IconAttributes:
+ CurrIconNo: 7

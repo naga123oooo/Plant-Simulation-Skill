@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: ScrapCount
+Coordinate3D: [30,-2,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: 74443f63-8438-45b1-98d3-d9a7510070be
+$SequenceNumber: 17
+$DataType: integer
+Value: 0

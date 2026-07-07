@@ -1,0 +1,19 @@
+InternalClassType: Frame
+Name: Assembly1
+Origin: 65505aaf-9a26-446a-8f79-f3db62b99e4a
+ShowDisplayPanels: true
+ShowObjectLabels: true
+ShowObjectNames: false
+UUID: 93d22813-63f7-4dd3-ba14-4e329909405d
+ZoomFactor: 1
+$SequenceNumber: 1
+$GraphicObjects:
+- [R,0,0x80ffff,0,0,0,943,71,-1,0]
+- [R,0,0xfff,0,14,132,107,168,3,0]
+- [T,0,0xfff,0,27,147,"Simulation:",12]
+- [R,0,0xf0caa6,0,420,228,232,72,-1,0]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true
+$BlockedOrigins:
+- 0caecbb1-0414-49b1-907f-2bc56fa75971

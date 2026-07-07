@@ -1,0 +1,12 @@
+InternalClassType: Method
+Name: OnAssembly
+Coordinate3D: [24,-4,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: c7ce0549-6918-4d23-9af0-7a172d50138b
+$SequenceNumber: 23
+Program: |+1
+ ------------------------------------------------------------
+ --| Function : EntranceCtrl of the AssemblyStation - counts assembled units
+ --| Called   : Assembly.EntranceCtrl  (@ = the entering MU)
+ ------------------------------------------------------------
+ current.AssembledCount := current.AssembledCount + 1

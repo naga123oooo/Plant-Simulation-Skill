@@ -1,0 +1,21 @@
+InternalClassType: Source
+Coordinate3D: [7.1500001065433025,13.700000204145908,0]
+Interval: [Uniform,58,1:01]
+Name: Source_Parts
+Origin: fbfa098c-71b5-49fa-af3c-7d2bb0995986
+Path: ".MUs.Cap"
+RandomSeed: 59
+UUID: 0a826b4d-ddeb-43dd-a29d-1e119e3599a5
+$SequenceNumber: 1
+$IconAttributes:
+ Matrix: [0,-1,1,0]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: 50dec44f-510f-4c5a-85f7-f7466d69c794
+ Name: Connector5
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: a85834fb-116f-499f-9d1f-e8ce940b63f8
+ $SequenceNumber: 15
+InheritEntranceExitLockedOnReset: false

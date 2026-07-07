@@ -1,0 +1,35 @@
+InternalClassType: Method
+Coordinate3D: [55,-26,0]
+Name: FactAnal
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- called only by the menu: "Analysis of factors"
+ -- the calculation is done in the method 'EndOfAllExperiments'
+ if Design4FactorialAnalysis AND DetailedResults.ydim /= pow(2,Input.yDim) 
+ 	-- No 2-level experimental design for the factorial design was defined.
+ 	messageBox(Rootfolder.Localization.getText(334),1,1) -- error
+ 	return
+ end
+ 
+ Design.selectResultValue -- The attribute factorDesignValue is set.
+ 
+ if Design4FactorialAnalysis AND strLen(factorDesignValue) > 0
+ 	FactorialAnalysis(factorDesignValue)
+ 
+ 	var effTab:object := Effects
+ /*  Results of the Factorial design for the selected result value:
+ 	H1,... = Main effects: Average change due to moving the factor from the lower to the upper level.
+ 	W12,... = Interaction effects: Average change due to simultaneously moving of 2 factor.
+ 	*/
+ 	effTab.comment := to_str(Rootfolder.Localization.getText(331)," ",ValueDescriptions.get(factorDesignValue), strChr(13),strChr(10),
+ 		Rootfolder.Localization.getText(332),strChr(13),strChr(10),
+ 		Rootfolder.Localization.getText(333))
+ 	
+ 	effTab.openDialogBox(true)
+ end
+RandomSeed: 234
+UUID: fb80dd12-6fc6-48b5-b832-a57550bdb500
+$SequenceNumber: 55
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

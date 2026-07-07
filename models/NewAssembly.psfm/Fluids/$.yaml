@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [2,-2,0.05]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: Fluids
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: cf5cc5c4-d57a-4033-a259-d2ccdba81984
+$SequenceNumber: 2

@@ -1,0 +1,12 @@
+InternalClassType: Frame
+Coordinate3D: [19,13.5,0]
+Label: "Bottlenecks"
+LockStructure: true
+Name: BottleneckAnalyzer
+Origin: eff7d703-db3a-4417-9446-b7f90ca2e4c4
+UUID: 7c6f4262-a553-4ff5-a923-81b16635e1c9
+ZoomFactor: 1
+$SequenceNumber: 111
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

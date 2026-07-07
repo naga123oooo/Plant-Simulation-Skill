@@ -1,0 +1,28 @@
+InternalClassType: Method
+Coordinate3D: [1.6999999999999993,-2.1999999999999993,0]
+Name: analyzeModel
+Origin: 6739bd2e-b152-44db-b67d-c0cd3aa5424f
+Program: |+1
+ -- called by: dialog (also showStats)
+ if current.class /= void 
+ 	removeStats
+ 	-- animIcon(TRUE) -- removed since there is no reason for it
+ 	
+ 	analyzeFrame(~)
+ 	
+ 	if is3Dopen and current._3D.exists  
+ 		current._3D.deleteStatistics
+ 	end
+ 	-- current.sendMessage("statistics", "0");
+ 	
+ 	Analyzed := true
+ else
+ 	-- The Bottlenck Analyzer must be inserted before use.
+ 	messagebox(rootfolder.Localization.getText(9),1,11)
+ end
+  -- markBottleneckObject
+RandomSeed: 76
+UUID: fb5f74b2-e32e-49b2-b5f8-f52cb18893df
+$SequenceNumber: 3
+$IconAttributes:
+ CurrIconNo: 0

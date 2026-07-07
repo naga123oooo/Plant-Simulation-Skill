@@ -1,0 +1,36 @@
+ApplicationVersion: "24.4.12.3221"
+ModelFormat: 1
+CompactFormat: false
+UUID: f1642be0-7eb2-4520-8797-9bd90660fd74
+ModelSettings:
+ Language: "English"
+ DateFormat: 1
+ ConnectorDrawing: false
+ AutoConnect: true
+ GridXY: [20,20]
+ AccessToComputer: true
+ InterpStack: 5000
+ InterpChain: 5000
+ InterpSuspended: 500
+ Epsilon: 1e-08
+ FPS: 50
+ DisplayPanelFPSDivider: 3
+ MaxSamples: 10
+ LoopTimeout: 7000
+ UnitLU: 1
+ TimeScale: [1,24,60,60]
+ DayLight: [3,-1,0,2,10,-1,0,3]
+ BaseYear: 1970
+ Units: [1,1,1,0,0]
+ MoneyUnit: $
+ ScreenCoverageThreshold: 1
+ GridConfiguration:
+  AxisColor: 0xf0
+  BasePlateMaterial: [0xbfbebebe,0x0,0x0,0x0]
+  LineSets:
+  - [0.1,0xaaaaaa,true]
+  - [1,0x6e6e6e,true]
+  - [10,0x0,true]
+  GridSnapLineSet: 2
+  SnapMode: 3
+Animation: true

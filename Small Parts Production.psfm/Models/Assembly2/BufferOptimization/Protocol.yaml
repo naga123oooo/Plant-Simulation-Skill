@@ -1,0 +1,10 @@
+InternalClassType: DataTable
+Origin: 65e67562-e911-4bc3-b4da-525f512ade24
+UUID: 71ea78e4-8577-4084-a1d2-017d1584e0fd
+$SequenceNumber: 39
+$Data:
+ Comment: "Overview of all executed experiments and their parametrizations."
+ ShowComment: true
+ ColumnIndex: [string,5,"Experiments","Random Number Seed Values","Static Parameterization","Configuration method","Dynamic Parameterization"]
+ Columns:
+ - [0,string,8,"Exp 1","Exp 2","Exp 3","Exp 4","Exp 5","Exp 6","Exp 7","Exp 8"]

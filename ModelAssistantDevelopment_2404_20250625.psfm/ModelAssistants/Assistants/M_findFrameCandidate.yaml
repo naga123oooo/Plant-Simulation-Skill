@@ -1,0 +1,45 @@
+InternalClassType: Method
+Coordinate3D: [6,-19,0]
+Name: M_findFrameCandidate
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : find candidate
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param rootObj:object, bol_added:boolean := True
+ 
+ if rootObj = void then return; end
+ if rootObj = rootfolder then return; end
+ 
+ switch rootObj.InternalClassName
+ case "NwObjFolder"
+ 	for var i := 1 to rootObj.NumNodes
+ 		var obj := rootObj.node(i)
+ 		switch obj.InternalClassName
+ 		case "NwObjFolder", "Network"
+ 			current.M_findFrameCandidate(obj, bol_added)
+ 		else
+ 			continue
+ 		end
+ 	next
+ 
+ case "Network"
+ 	if bol_added
+ 		current.M_AddUserMenu(rootObj)
+ 		current.M_CreateIcon(rootObj)
+ 	else
+ 		current.M_DeleteUserMenu(rootObj)
+ 		current.M_DeleteIcon(rootObj)
+ 	end
+ else
+ 	return
+ end
+RandomSeed: 1073747252
+UUID: af70d2b1-1b6b-4c6e-a464-3aff8976d06a
+$SequenceNumber: 4

@@ -1,0 +1,31 @@
+InternalClassType: Method
+Origin: 7646ae66-0b11-487b-9ae8-3a7d0b0e0acd
+RandomSeed: 1073747833
+UUID: 6300881e-8e3d-41f1-ad31-fb94dc7d5865
+$SequenceNumber: 18
+$CustomAttributes:
+-
+ Name: setting_Realtime
+ ID: 2
+ $DataType: boolean
+ Value: false
+-
+ Name: setting_RandomNumbersVariant
+ ID: 3
+ $DataType: integer
+ Value: 1
+-
+ Name: setting_simSpeed
+ ID: 4
+ $DataType: integer
+ Value: 100
+-
+ Name: setting_IncrRNVariant
+ ID: 5
+ $DataType: boolean
+ Value: false
+-
+ Name: setting_SummaryReport
+ ID: 6
+ $DataType: boolean
+ Value: false

@@ -1,0 +1,28 @@
+InternalClassType: DataTable
+Origin: 8d374146-d1c6-4aae-9a5d-86f220506731
+UUID: 15a7a331-0f53-48b0-8f07-eeda1a9759a1
+$SequenceNumber: 22
+$CustomAttributes:
+-
+ Name: WarningGiven
+ ID: 1
+ $DataType: boolean
+ Value: false
+-
+ Name: OnClose
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747602
+-
+ Name: getListOfNumericOutput
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747601
+$Data:
+ Comment: "Specify the output values for the simulation study."
+ ShowComment: true
+ ColumnIndex: [string,4,~,"Output Values","Description","High Values are Better"]
+ Columns:
+ - [1,string,1,"root.Drain.statDeleted"]
+ - [2,string,1,"Throughput"]
+ - [3,boolean,1,1]

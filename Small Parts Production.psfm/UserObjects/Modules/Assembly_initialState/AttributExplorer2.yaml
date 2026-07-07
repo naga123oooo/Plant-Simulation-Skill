@@ -1,0 +1,31 @@
+InternalClassType: AttributeExplorer
+Comment: "Manual Stations"
+Coordinate3D: [-9,13.5,0]
+CreateIn3D: true
+Label: "ManuParameters"
+Name: AttributExplorer2
+Origin: 4d42f082-53ca-4eac-b071-8a1bf822a8d9
+UUID: ed1ec9d1-f5a1-4be7-b1b1-54d2c6e0044f
+$SequenceNumber: 85
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746726
+$Objects:
+- ["MS1"]
+- ["MS2"]
+- ["MS3"]
+- ["MS4"]
+- ["MS5"]
+- ["PreProduction.MS6"]
+$Attributes:
+- ["procTime.type","Cycle time type"]
+- ["procTime.mu","Mean Cycle time"]
+- ["procTime.sigma","Standard deviation"]
+- ["procTime.lowerBound","Lower bound"]
+- ["procTime.upperBound","Upper bound"]
+- ["Availability","Availability"]
+- ["MTTR","Mean time to repair"]
+$ColumnWidths: [1,15]

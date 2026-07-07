@@ -1,0 +1,28 @@
+InternalClassType: Method
+Coordinate3D: [46,-34,0]
+Name: M_SkipAttr
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : decide whether an attribute should be skipped during copy
+ --| Parameter  : nm:string, tp:string
+ --| Return     : boolean (true = skip)
+ --| Date       : 2026.06.07
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param nm:string, tp:string
+ -> boolean
+ switch tp
+ case "integer", "real", "boolean", "string", "time", "length", "speed", "weight", "date", "datetime"
+     -- serializable scalar type, continue to name check
+ else
+     return true
+ end
+ switch nm
+ case "Name", "Selected", "XPos", "YPos", "NumAnimationEvents", "Failed", "Stopped", "EnergyCurrentState", "EnergyTargetState", "CurrIcon", "CurrIconNo", "CurrIconTransparent", "Coordinate3D", "Label"
+     return true
+ end
+ return false
+RandomSeed: 1073747630
+UUID: a7c1e2d0-1111-4a01-9004-00000000000d
+$SequenceNumber: 25

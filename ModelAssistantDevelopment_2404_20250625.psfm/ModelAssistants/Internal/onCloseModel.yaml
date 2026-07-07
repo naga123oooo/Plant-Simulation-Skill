@@ -1,0 +1,17 @@
+InternalClassType: Method
+Coordinate3D: [3,-3,0]
+Label: "On Close"
+Name: onCloseModel
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ param onExitApplication: boolean
+ -- cleanup here
+ /*if not .ModelAssistants.AutoSave.IsContiuned
+ 	.ModelAssistants.AutoSave.endSaveModel
+ end*/
+ 
+ rootFolder.AutoSave.Dialog.setCheckBox("OffAutoSave", True)
+ rootFolder.AutoSave.Dialog.callback("Apply")
+RandomSeed: 1073746795
+UUID: f11adb60-dfd1-4638-9641-ed1bd6250b88
+$SequenceNumber: 1

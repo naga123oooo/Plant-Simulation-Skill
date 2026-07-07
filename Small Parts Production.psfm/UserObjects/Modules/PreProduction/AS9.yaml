@@ -1,0 +1,28 @@
+InternalClassType: AssemblyStation
+AssemblyMode: "Attach MUs"
+Coordinate3D: [-7.0000001043081284,0.70000001043081284,0]
+Label: "AS9"
+Name: AS9
+Origin: 134cdde7-07e4-46e4-8ff8-035de5fdeb6a
+PartListMode: "Predecessors"
+ProcTime: [Uniform,58,1:02]
+RandomSeed: 49
+UUID: 2727a06b-1495-4472-b2f6-f35e49719c37
+$SequenceNumber: 19
+$IconAttributes:
+ Matrix: [-1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true
+$Successors:
+-
+ $Succ: 3818feaf-ebfe-463c-b90b-cc9ef754dcd3
+ Name: Connector4
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 903a34d1-7718-4512-958d-cd08add7e317
+ $SequenceNumber: 20
+$Predecessors:
+- a27e1190-f0b4-4afb-a037-ccee611a97af
+- 7ea69d19-3ab3-4cc2-8ed9-70a4f0f2d84c
+InheritEntranceExitLockedOnReset: false
+$AssemblyTable:
+- [2,6]

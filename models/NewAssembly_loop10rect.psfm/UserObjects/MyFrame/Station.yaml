@@ -1,0 +1,8 @@
+InternalClassType: Station
+Coordinate3D: [1,0,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+RandomSeed: 35
+UUID: c89ba973-7d88-4d82-b7ba-4444fdc7a7a6
+$SequenceNumber: 1
+$Predecessors:
+- fc3a46e1-c88f-4677-a13a-6dc43988d985

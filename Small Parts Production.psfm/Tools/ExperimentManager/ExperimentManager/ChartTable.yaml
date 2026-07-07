@@ -1,0 +1,26 @@
+InternalClassType: DataTable
+Coordinate3D: [45,-0.8,0]
+Name: ChartTable
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: af93362a-cd61-4042-9d0e-ea9d48acb5d8
+$SequenceNumber: 122
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+  CellFormat:
+  -
+   Index: 1
+   Rows:
+   -
+    Index: 3
+    FontColor: 0x0
+ Columns:

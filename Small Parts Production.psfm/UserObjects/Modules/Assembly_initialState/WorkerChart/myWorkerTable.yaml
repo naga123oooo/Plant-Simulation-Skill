@@ -1,0 +1,20 @@
+InternalClassType: DataTable
+Origin: 4e5ab202-2377-4b9b-a9f2-ffeec3cc58cd
+UUID: d0b84251-e00a-4bf4-8506-f294f372a40d
+$SequenceNumber: 8
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+   Alignment: "Right"
+   DataType: object
+   Width: 24
+ ColumnIndex: [string,2,~,"Worker"]
+ Columns:

@@ -1,0 +1,30 @@
+InternalClassType: Station
+Coordinate3D: [14,6,0]
+Label: "AS2"
+Name: AS2
+Origin: 682dd7c7-6d7b-4233-b7d5-86c4aedbccd2
+PowerInputFailed: 0.5
+PowerInputOperational: 0.7
+PowerInputStandby: 0.3
+PowerInputWorking: 2.5
+RandomSeed: 85
+ShiftcalendarObject: "ShiftCalendar"
+UUID: 49bb88da-f031-4758-9678-dca2983730b8
+$SequenceNumber: 50
+$Successors:
+-
+ $Succ: d2c8f138-4d34-44c8-9fa6-5265933d5393
+ Name: Connector30
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: f45cc89c-3aa6-40d2-a503-efc88eea22fa
+ $SequenceNumber: 52
+$Predecessors:
+- 84811613-2cac-4270-b9e2-d2135bc9ad47
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true
+$Failures:
+-
+ $Name: Failure
+ ID: 1
+ Interval: [Negexp,8:15:00]
+ Duration: [Erlang,5:00,3:32.13203435596424]

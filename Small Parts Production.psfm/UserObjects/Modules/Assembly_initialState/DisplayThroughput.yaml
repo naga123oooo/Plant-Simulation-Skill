@@ -1,0 +1,12 @@
+InternalClassType: Display
+Active: true
+Color: 33023
+Comment: "Throughput:"
+Coordinate3D: [-10.600000000000001,-5.8500000000000005,0]
+Font: 4
+Name: DisplayThroughput
+Origin: 01c4c8a6-0ac4-4fed-b8d4-e8d200c48593
+Path: "Drain.statDeleted"
+Transparent: true
+UUID: b790f87f-b950-41fb-9d19-53d747c8a5b6
+$SequenceNumber: 80

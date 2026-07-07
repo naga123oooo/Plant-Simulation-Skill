@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: F2
+Coordinate3D: [19.0,-3.3,0]
+Width: 1
+Length: 3.0
+Speed: 1
+ObjectAngle: 0
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 65c13d39-d8e3-4914-adbd-db7bc0825990
+$SequenceNumber: 5
+$Successors:
+-
+ $Succ: f94ae35e-c4a8-4e9a-9453-92e95b9d458f
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 8cbfab8a-9e93-44ee-a3ab-bcfb286941ba
+ $SequenceNumber: 105
+$Predecessors:
+- 04fd2638-f66e-446f-841f-a62cc0a61ac6

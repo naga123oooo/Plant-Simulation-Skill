@@ -1,0 +1,17 @@
+InternalClassType: DataTable
+Origin: ceb1e7ea-506d-4f7e-bf15-991a615e2025
+UUID: 41660895-e4c9-49f8-8771-6315f5931acc
+$SequenceNumber: 97
+$CustomAttributes:
+-
+ Name: removeSVGtables
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746758
+-
+ Name: prepareTables
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073746757
+$Data:
+ Columns:

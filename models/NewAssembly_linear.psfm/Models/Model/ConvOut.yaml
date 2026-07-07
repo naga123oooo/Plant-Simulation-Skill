@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: ConvOut
+Coordinate3D: [64,-8,0]
+Width: 1
+Length: 6
+Speed: 1
+Accumulating: true
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 4ef85810-8b45-4a66-9371-a50259eeaecd
+$SequenceNumber: 206
+$Successors:
+-
+ $Succ: ee873efd-3523-4ba3-bd4c-88887947d035
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 7de2a380-e3cb-451a-a51e-62d45e97d44b
+ $SequenceNumber: 216
+$Predecessors:
+- e85356c6-230f-4ab4-8df9-47ea38655a83

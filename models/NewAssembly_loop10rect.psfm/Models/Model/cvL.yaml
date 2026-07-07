@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: cvL
+Coordinate3D: [0,-6,0]
+Width: 1
+Length: 18
+Speed: 1
+ObjectAngle: 270
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: ad3868c3-c14b-4a90-b62e-77d935ce6b19
+$SequenceNumber: 24
+$Successors:
+-
+ $Succ: b2e28711-63df-405f-9f31-1f7a15e27a03
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 68958473-9e61-422f-8de5-7f30428be390
+ $SequenceNumber: 124
+$Predecessors:
+- 3ac2ead1-2bda-4f21-ac7f-9d73106f1b56

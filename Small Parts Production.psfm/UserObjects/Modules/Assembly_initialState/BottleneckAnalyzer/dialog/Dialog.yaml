@@ -1,0 +1,35 @@
+InternalClassType: Dialog
+Label: "Bottleneck Analyzer"
+Origin: 253ad49b-0b1b-46f8-9245-68a0a6325074
+UUID: 49812a67-47b5-4b5e-9a38-4a6883f56e8e
+$SequenceNumber: 5
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746595
+$Elements:
+-
+ Type: Menu
+ Name: "Navigate_Menu"
+-
+ Type: Menu
+ Name: "Help_men"
+-
+ Type: TabControl
+ Name: "Register"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Analyze"
+ -
+  Type: TabPage
+  Name: "Configuration"
+  $Elements:
+  -
+   Type: CheckBox
+   Name: "transp_chk"
+  -
+   Type: CheckBox
+   Name: "stor_chk"

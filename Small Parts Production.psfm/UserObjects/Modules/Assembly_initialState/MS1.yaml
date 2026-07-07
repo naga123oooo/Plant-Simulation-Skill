@@ -1,0 +1,49 @@
+InternalClassType: Station
+Coordinate3D: [4,6,0]
+EnergyActive: true
+EnergyPauseEndState: "Previous state"
+EnergyPausePowerUpEarly: true
+EnergyPauseStartState: "Standby"
+EnergyUnplannedEndState: "Previous state"
+EnergyUnplannedPowerUpEarly: true
+EnergyUnplannedStartState: "Off"
+Label: "MS1"
+Name: MS1
+Origin: 54049e8a-1824-44ef-87d8-6d677c3a9773
+PowerInputFailed: 0.4
+PowerInputOff: 0
+PowerInputOperational: 0.4
+PowerInputSettingUp: 1
+PowerInputStandby: 0.1
+PowerInputWorking: 1.5
+ProcTime: [Normal,1:00,15,40,1:25]
+RandomSeed: 89
+ShiftcalendarObject:
+TransitionTimeOffToOperational: 0
+TransitionTimeOffToStandby: 0
+TransitionTimeOperationalToOff: 0
+TransitionTimeOperationalToStandby: 0
+TransitionTimeStandbyToOff: 0
+TransitionTimeStandbyToOperational: 0
+UUID: de0fbef6-d864-4dc5-80e5-1d3c71291694
+$SequenceNumber: 41
+$Successors:
+-
+ $Succ: 0ba58310-9e89-464f-8046-59ee404ec283
+ Name: Connector8
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: dfd23b86-08c1-49a8-abf2-2defb17066ce
+ $SequenceNumber: 43
+$Predecessors:
+- 2f62128d-a919-4f84-85e1-a14943b3df98
+InheritEntranceExitLockedOnReset: false
+$Failures:
+-
+ $Name: Failure
+ ID: 1
+ AvailabilityOn: true
+ Interval: [Negexp,2:43:19.99999999999]
+ Duration: [Erlang,3:20,2:21.42135623730951]
+$ProcImp:
+ Services:
+ - [~,["assemble",1]]

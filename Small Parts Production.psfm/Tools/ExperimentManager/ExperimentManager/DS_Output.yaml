@@ -1,0 +1,18 @@
+InternalClassType: DataTable
+Coordinate3D: [49.35,-16.05,0]
+Name: DS_Output
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: ef9759b3-a76c-4c3a-aeec-60499de20ee4
+$SequenceNumber: 108
+$Data:
+ Comment: " "
+ ListFormat:
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+   Width: 44
+ Columns:

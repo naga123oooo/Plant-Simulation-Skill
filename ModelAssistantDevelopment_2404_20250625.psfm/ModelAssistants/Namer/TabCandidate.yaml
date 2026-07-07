@@ -1,0 +1,42 @@
+InternalClassType: DataTable
+Coordinate3D: [14,-11,0]
+DragDropCtrl: "self.OnDragDrop"
+Name: TabCandidate
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 0efc4f77-a45f-497c-b796-1e75b6e85237
+$SequenceNumber: 2
+$CustomAttributes:
+-
+ Name: OnDragDrop
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746763
+ Value: |+1
+  param draggedObjects: object[] --[, dropPosition: length, lane : string]  -- drop position and lane on length oriented object
+  
+  -- @,?: drop target
+  
+  for var i := 1 to draggedObjects.dim
+  	var obj : object := draggedObjects[i]
+  	print obj
+  next
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,1,"Path"]
+ Columns:

@@ -1,0 +1,34 @@
+InternalClassType: Toolbar
+ChangePathCtrl:
+ConstructorCtrl:
+DestructorCtrl:
+Label: "Material Flow"
+MoveToFolderCtrl:
+Name: Toolbar
+UUID: 5bc97d41-9577-47f9-8e3b-a616de9e1bfc
+Visible: true
+$SequenceNumber: 4294967295
+$Objects:
+- 612f95de-cd47-416c-8822-5587b5c7cf26
+- 79d1c0f3-357f-41c0-b927-b96703e605d1
+- 04b2db5b-34db-406d-86d2-74f6d29a3e33
+- 64cb7169-e51a-43a7-8524-4ff88a4d913b
+- 290c1326-a7fe-4562-9acc-e33f80b85de0
+- 83ea6789-70da-420d-88f3-e81570cd4876
+- 5cdcfda0-aa22-413c-be9d-584ce54d1904
+- 300afeb6-bf59-441a-b6d6-48b7f61cb871
+- cac30d0d-6a0b-4a25-848d-6a6e56a283f9
+- dc2aa436-c7ff-4d31-ab01-1e2a950e5cb4
+- 076b90af-8049-4671-bb2e-9a7a585da441
+- 0464b150-fa3f-4528-b2fb-32d91c20fa53
+- dd39b8c9-9e3c-41b2-a2e7-1ca67c2c555e
+- 7c1e49e8-6268-4efd-834d-f8b1e32114f4
+- 160d9eeb-feb9-45b7-970e-8fafda287bd9
+- 41205fa7-2771-4630-b108-29d4ca47d313
+- 559ff17b-0765-4cf7-bbc0-265e567d39d7
+- 1c5ffcaf-06d6-41cd-9a37-9b049719a56d
+- b801b98f-1a68-45a8-b066-8da22c9e6896
+- 06e495f2-6ab3-4f21-906a-47984e891534
+- e593e0c4-5aa9-446a-8774-46930fad8ffe
+- 11f798d7-ce6a-403c-9230-0bd8a82797d6
+- 2abec017-aac0-4743-9bcb-7e6f5c1feb83

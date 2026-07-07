@@ -1,0 +1,11 @@
+InternalClassType: Broker
+Coordinate3D: [16,2,0]
+CreateIn3D: true
+Label: "Broker"
+Origin: 7fe01f78-6372-448f-9973-dae05c2c274b
+UUID: 9d34fce7-16cb-4402-9ada-c2fd7d28bbaf
+$SequenceNumber: 34
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedRotation: true
+ ChangedScaling: true

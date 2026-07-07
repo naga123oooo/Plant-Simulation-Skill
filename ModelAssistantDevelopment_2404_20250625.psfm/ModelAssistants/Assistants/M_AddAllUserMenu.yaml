@@ -1,0 +1,19 @@
+InternalClassType: Method
+Coordinate3D: [6,-15,0]
+Name: M_AddAllUserMenu
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ current.M_TransCtrl()
+ current.M_findFrameCandidate(Basis)
+RandomSeed: 1073747253
+UUID: fd3a8073-ab85-4e25-836a-883e91a53498
+$SequenceNumber: 6

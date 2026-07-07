@@ -1,0 +1,20 @@
+InternalClassType: Method
+Coordinate3D: [-3,4,0]
+Name: Act_Meth
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ var rName:string := @.activeRuleName
+ var rTab:object := ~.Rules.Rules
+ rTab.setCursor(2,1)
+ rTab.find({2,1}..{2,*},rName)
+ var row:integer := rTab.cursorY
+ if rTab[6,row] /= void 
+ 	rTab[6,row].openDialog
+ end
+
+RandomSeed: 323
+UUID: 13f2bcbe-0a08-4077-a62c-bf7f09ed10d1
+$SequenceNumber: 6
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

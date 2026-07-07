@@ -1,0 +1,15 @@
+InternalClassType: Station
+Name: LoadStation
+Coordinate3D: [10.0,-0.7,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 6c2613eb-adb0-4543-a6bf-c2017f3df308
+ProcTime: 15
+$SequenceNumber: 2
+$Successors:
+-
+ $Succ: 8a390eb2-000e-4f59-89dd-d77ea9f3d849
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 1d42ab71-705f-44a9-b382-4ff330ac4862
+ $SequenceNumber: 102
+$Predecessors:
+- fd8c2d9a-6dc7-44aa-a1e0-45c3926e5e83

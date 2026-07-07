@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: cvTAS3
+Coordinate3D: [40,-4,0]
+Width: 1
+Length: 6
+Speed: 1
+ObjectAngle: 180
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 1c60d8be-add9-4abd-a8b8-977329d5f087
+$SequenceNumber: 14
+$Successors:
+-
+ $Succ: 60895451-d125-4ec2-a17d-77a93321558e
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 7842e7ed-0566-40fe-9dd3-d2f1182d49c7
+ $SequenceNumber: 114
+$Predecessors:
+- 386c4fe5-0374-44a9-83b6-c494dd83b6bc

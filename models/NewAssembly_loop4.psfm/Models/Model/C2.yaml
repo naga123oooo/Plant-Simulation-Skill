@@ -1,0 +1,18 @@
+InternalClassType: Conveyor
+Name: C2
+Coordinate3D: [9,-12,0]
+Width: 1
+Length: 6
+Speed: 1
+ObjectAngle: 0
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: df2f27f7-b17c-4216-a990-e0c8f0306892
+$SequenceNumber: 107
+$Successors:
+-
+ $Succ: 34e49c56-746d-4809-9a07-ee1285f6d14c
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: cce5a1dc-e99d-4b7d-bae2-1ade6169980e
+ $SequenceNumber: 108
+$Predecessors:
+- ee47bfde-24de-4674-b68d-9553d71a502e

@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: 49c3df9a-1e1e-458e-883b-ae745b0e3f62
+UUID: 5f666151-0fee-4e10-899b-f3653586d946
+$SequenceNumber: 87
+$Data:
+ ColumnIndex: [string,4,"Input values","set by","Original Value","Technical Notation"]
+ Columns:
+ - [0,string,1,"Number of pallets"]
+ - [1,string,1,"Tab"]
+ - [2,string,1,"35"]
+ - [3,string,1,"root.Quantity"]

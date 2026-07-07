@@ -1,0 +1,13 @@
+InternalClassType: DataTable
+Origin: ede89302-0189-4c49-9b17-cf57d5c9ded1
+UUID: 47a096ff-6a33-4af9-bea6-2c4285b08ac6
+$SequenceNumber: 11
+$CustomAttributes:
+-
+ Name: OnPlausibility
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747441
+$Data:
+ ColumnIndex: [string,2,"Energieverbraucher","Energy Consumers"]
+ Columns:

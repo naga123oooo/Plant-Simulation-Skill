@@ -1,0 +1,31 @@
+InternalClassType: AssemblyStation
+Name: Assembly
+Coordinate3D: [48,-8,0]
+Origin: cac30d0d-6a0b-4a25-848d-6a6e56a283f9
+UUID: c1184e85-7262-416a-9201-74168012a468
+ProcTime: 18
+MainMU: 1
+AssemblyMode: "Delete MUs"
+EntranceCtrl: ".Models.Model.OnAssembly"
+$SequenceNumber: 7
+$Successors:
+-
+ $Succ: 52d87ce7-c994-4124-9fca-fbd1ee15ac8a
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 5f49bff5-7a9d-4de8-b502-ba8db9611c2d
+ $SequenceNumber: 106
+$Predecessors:
+- e4d630cb-50be-4134-8430-365c235df8a8
+- 7ca2116c-8c0d-47f7-9416-7cff60a2bb8d
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

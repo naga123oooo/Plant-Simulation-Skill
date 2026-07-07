@@ -1,0 +1,244 @@
+InternalClassType: Dialog
+Coordinate3D: [16,-16,0]
+Label: "Calculator3D"
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: false
+UUID: c999dbcc-d5f0-43d1-aa93-04d13d23ce28
+$SequenceNumber: 3
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747487
+ Value: |+1
+  param action: string
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  
+  	if ?.getValue("x_input") = "" then ?.setCaption("x_input", "0"); end
+  	if ?.getValue("y_input") = "" then ?.setCaption("y_input", "0"); end
+  	if ?.getValue("z_input") = "" then ?.setCaption("z_input", "0"); end
+  	self.~.setTable("TabCandidate", to_str(current.Tab_Candidate))
+  
+  	current.M_Convert(str_to_num(?.getValue("x_input")), str_to_num(?.getValue("y_input")), str_to_num(?.getValue("z_input")))
+  
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  case "Automatic"
+  	current.bol_Automatic := ?.GetCheckBox("Checkbox_Automatic")
+  case "AddedCurrent"
+  	current.bol_AddedCurrent := ?.GetCheckBox("CheckBox_AddedCurrent")
+  case "Insert"
+  
+  	var s_candidate:string := ?.getValue("Candidate_input")
+  	if existsObject(s_candidate)
+  		current.Tab_Candidate.setCursor(1,1)
+  		if not current.Tab_Candidate.find({1,1}..{1,*}, s_candidate)
+  			current.Tab_Candidate.appendRow(s_candidate)
+  		end
+  	else
+  		messageBox("Please check your input and make sure it is the right path")
+  	end
+  
+  	-- refresh view of table
+  	self.~.setTable("TabCandidate", to_str(current.Tab_Candidate))
+  
+  case "EditAll"
+  
+  	current.Tab_Candidate.OpenDialogBox(True)
+  
+  case "Clear"
+  
+  	current.Tab_Candidate.deleteContents
+  	?.setCaption("Candidate_input", "")
+  
+  	current.Tab_Log.deleteContents
+  	self.~.setSensitive("Btn_Undo", False)
+  
+  	-- refresh view of table
+  	self.~.setTable("TabCandidate", to_str(current.Tab_Candidate))
+  
+  case "AddIntoTable"
+  
+  
+  case "Undo"
+  
+  	current.M_Undo
+  
+  case "Rotate"
+  
+  	current.M_Convert(str_to_num(?.getValue("x_input")), str_to_num(?.getValue("y_input")), str_to_num(?.getValue("z_input")), True)
+  
+  end
+$Elements:
+-
+ Type: GroupBox
+ Name: "Degrees_gbx"
+ Caption: "Euler Angles Rotations"
+ Rect: [0,0,25,5]
+ $Elements:
+ -
+  Type: Drop-Down
+  Name: "Options_droplist"
+  Caption: ["XYZ","XZY","YXZ","YZX","ZXY","ZYX"]
+  Rect: [0,0,20,0]
+  SelectionIndex: 1
+ -
+  Type: StaticText
+  Name: "x_txt"
+  Caption: "Degree X:"
+  Rect: [0,1,0,0]
+ -
+  Type: EditText
+  Name: "x_input"
+  Caption: "0"
+  Rect: [10,1,10,0]
+  DataType: 9
+  Password: false
+ -
+  Type: StaticText
+  Name: "y_txt"
+  Caption: "Degree Y:"
+  Rect: [0,2,0,0]
+ -
+  Type: EditText
+  Name: "y_input"
+  Caption: "0"
+  Rect: [10,2,10,0]
+  DataType: 9
+  Password: false
+ -
+  Type: StaticText
+  Name: "z_txt"
+  Caption: "Degree Z:"
+  Rect: [0,3,0,0]
+ -
+  Type: EditText
+  Name: "z_input"
+  Caption: "0"
+  Rect: [10,3,10,0]
+  DataType: 9
+  Password: false
+-
+ Type: GroupBox
+ Name: "Axis_gbx"
+ Caption: "Axis-Angle Results"
+ Rect: [27,0,25,5]
+ $Elements:
+ -
+  Type: StaticText
+  Name: "Angle_txt"
+  Caption: "Angle:"
+ -
+  Type: StaticText
+  Name: "Angle"
+  Caption: "0"
+  Rect: [8,0,0,0]
+ -
+  Type: StaticText
+  Name: "Axisx_txt"
+  Caption: "Axis X:"
+  Rect: [0,1,0,0]
+ -
+  Type: StaticText
+  Name: "AxisX"
+  Caption: "-1"
+  Rect: [8,1,0,0]
+ -
+  Type: StaticText
+  Name: "AxisY_txt"
+  Caption: "Axis Y:"
+  Rect: [0,2,0,0]
+ -
+  Type: StaticText
+  Name: "AxisY"
+  Caption: "0"
+  Rect: [8,2,0,0]
+ -
+  Type: StaticText
+  Name: "AxisZ_txt"
+  Caption: "Axis Z:"
+  Rect: [0,3,0,0]
+ -
+  Type: StaticText
+  Name: "AxisZ"
+  Caption: "0"
+  Rect: [8,3,0,0]
+-
+ Type: StaticText
+ Name: "RotatedObject_txt"
+ Caption: "Rotated Object:"
+ Rect: [0,5,0,0]
+-
+ Type: CheckBox
+ Name: "Checkbox_Automatic"
+ Caption: "Automatic Rotation"
+ Rect: [15,5,0,0]
+ CallbackArgument: "Automatic"
+ IsChecked: true
+-
+ Type: CheckBox
+ Name: "CheckBox_AddedCurrent"
+ Caption: "Added Current"
+ Rect: [37,5,0,0]
+ CallbackArgument: "AddedCurrent"
+ IsChecked: true
+-
+ Type: EditText
+ Name: "Candidate_input"
+ Rect: [0,6,40,0]
+ DataType: 1
+ Password: false
+-
+ Type: Button
+ Name: "Btn_insert"
+ Caption: "Insert"
+ Rect: [41,6,11,0]
+ CallbackArgument: "Insert"
+-
+ Type: ListView
+ Name: "TabCandidate"
+ Rect: [0,7,40,4]
+ CallbackArgument: "AddIntoTable"
+ Table: ".ModelAssistants.Calculator3D.Tab_Candidate"
+-
+ Type: Button
+ Name: "Btn_EditAll"
+ Caption: "Edit All"
+ Rect: [41,7,11,0]
+ CallbackArgument: "EditAll"
+-
+ Type: Button
+ Name: "Btn_Clear"
+ Caption: "Clear"
+ Rect: [41,8,11,0]
+ CallbackArgument: "Clear"
+-
+ Type: Button
+ Name: "Btn_Undo"
+ Caption: "Undo"
+ Rect: [41,9,11,0]
+ CallbackArgument: "Undo"
+ Enable: false
+-
+ Type: Button
+ Name: "Btn_Rotate"
+ Caption: "Rotate"
+ Rect: [41,10,11,0]
+ CallbackArgument: "Rotate"
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,11,0,0]
+ Enable: false

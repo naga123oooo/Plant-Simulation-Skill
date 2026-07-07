@@ -1,0 +1,26 @@
+InternalClassType: Station
+Label: "MS6"
+Name: MS6
+Origin: 82a7d711-ca40-44cd-b133-fe1d9997117f
+PowerInputFailed: 0.4
+PowerInputOperational: 0.4
+PowerInputStandby: 0.1
+PowerInputWorking: 1.5
+RandomSeed: 76
+UUID: f80848fd-1770-47e9-8133-f775ba905ed3
+$SequenceNumber: 2
+$IconAttributes:
+ CurrIconNo: 1
+$Successors:
+-
+ $Succ: 61c0f6e9-942d-4781-9eda-31a5c1bc1e56
+ Origin: 5eaf2d3f-479e-44d6-9b96-8532d175b597
+ UUID: 8968377e-a9ef-4f62-af3c-fcefd9449938
+ $SequenceNumber: 11
+$Predecessors:
+- 1b1e0a15-7070-4710-8ea0-458b089ac437
+InheritEntranceExitLockedOnReset: false
+$EnergyActive: true
+$ProcImp:
+ Active: true
+ BrokerPath: "~.Broker"

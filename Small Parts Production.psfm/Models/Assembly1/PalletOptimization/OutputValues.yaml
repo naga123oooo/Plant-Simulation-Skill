@@ -1,0 +1,31 @@
+InternalClassType: DataTable
+Origin: 570bb0a9-5b0c-4487-b359-63000c24604a
+UUID: 041abd45-965f-4568-bb78-efd26f47b636
+$SequenceNumber: 35
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 10
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 39
+  -
+   Index: 1
+   DataType: real
+   Width: 10
+  -
+   Index: 2
+   DataType: real
+   Width: 10
+  -
+   Index: 3
+   Width: 10
+ ColumnIndex: [string,3,"Target value","root.Drain.statDeleted","root.MS5.statEnergyTotalConsumption"]
+ Columns:
+ - [0,string,8,"Exp 1","Exp 2","Exp 3","Requirement","Exp 5","Exp 6","Exp 7","Exp 8"]

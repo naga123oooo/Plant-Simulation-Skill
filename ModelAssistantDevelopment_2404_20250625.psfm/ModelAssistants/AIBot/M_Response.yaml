@@ -1,0 +1,71 @@
+InternalClassType: Method
+Coordinate3D: [8,-20,0]
+Name: M_Response
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+   ------------------------------------------------------------
+ --| Function   : Print
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2024.12.31
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ 
+ var js_Output:json
+ current.JsOutput := js_output.parse(current.Output)
+ 
+ var s_message:string
+ 
+ s_message += to_str(current.JsOutput["Others"])
+ s_message += "\\
+ "
+ 
+ switch js_output["AutoSave"]
+ case 0
+ 	-- Close autosave
+ 	rootfolder.AutoSave.Dialog.callback("OffAutoSave")
+ 	rootfolder.AutoSave.Dialog.callback("Apply")
+ 
+ 	s_message += "Closing AutoSaver. Please wait for interval awaking"
+ 	s_message += "\\
+ "
+ 
+ case 1
+ 	-- Open autosave
+ 	rootfolder.AutoSave.Dialog.callback("OnAutoSave")
+ 	rootfolder.AutoSave.Dialog.callback("Apply")
+ 
+ 	s_message += "Openning AutoSaver."
+ 	s_message += "\\
+ "
+ 
+ case -1
+ 	-- ignore
+ 
+ 
+ else
+ 	debug
+ end
+ 
+ switch js_output["QuickArray"]
+ case 1
+ 	-- Open autosave
+ 	rootfolder.QuickArrayTool.DialogArraryTool.Open
+ 	s_message += "Openning QuickArrayTool."
+ 	s_message += "\\
+ "
+ 
+ case -1
+ 	-- ignore
+ 
+ 
+ else
+ 	debug
+ end
+ 
+ print to_str("^o^y: ",  s_message)
+RandomSeed: 1073747478
+UUID: 7511b061-d52e-46e4-8a16-a1991d1da9e7
+$SequenceNumber: 6

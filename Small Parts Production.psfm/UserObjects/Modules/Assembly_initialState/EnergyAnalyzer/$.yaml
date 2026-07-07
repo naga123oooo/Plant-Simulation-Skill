@@ -1,0 +1,92 @@
+InternalClassType: Frame
+Coordinate3D: [10,13.5,0]
+Label: "Energy Analyzer"
+LockStructure: true
+Name: EnergyAnalyzer
+Origin: 96e9b8d4-3cf3-45a8-bff2-5da025bb6dab
+UUID: 0caecbb1-0414-49b1-907f-2bc56fa75971
+ZoomFactor: 1
+$SequenceNumber: 107
+$Dashboard:
+ Active: true
+$CustomAttributes:
+-
+ Name: Consumption
+ ID: 2
+ $DataType: real
+ Value: 0
+-
+ Name: OnOpen
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073746614
+-
+ Name: maxPowerConsumption
+ ID: 4
+ $DataType: real
+ Value: 0
+-
+ Name: powerConsumption
+ ID: 5
+ $DataType: real
+ Value: 0
+-
+ Name: openTable
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073746613
+-
+ Name: openPlotter
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073746612
+-
+ Name: showChart
+ ID: 8
+ $DataType: method
+ RandomSeed: 1073746611
+-
+ Name: OnDragDrop
+ ID: 10
+ $DataType: method
+ RandomSeed: 1073746610
+-
+ Name: ObjectsWithObserver
+ ID: 12
+ $DataType: list
+ Value:
+  CommonFormat: false
+  Column: [object,17,7b5f3b1c-a92a-4561-95ec-132717ba4dfc,49bb88da-f031-4758-9678-dca2983730b8,7adc0277-33c3-49fa-b53f-f70a18a59559,11a6512a-5c78-485e-aff2-3ad4a6c9f98a,c6640247-551b-4091-a2ad-b1ae2d9124e6,de0fbef6-d864-4dc5-80e5-1d3c71291694,7572d31b-7b7e-4c2d-b7a3-ad7ecc403a42,14f654da-5a2a-4256-9e14-fe69eb423ddd,011bc88a-bc3c-4ec8-8c63-c7c23fe7f347,20639c6d-664e-4e7d-baf9-5ff8175375d1,61c0f6e9-942d-4781-9eda-31a5c1bc1e56,b3d921fd-3838-40a4-8d51-659c9c565cc7,686059bd-1bde-4139-9b80-66624c2b5068,6d471392-ca2c-4962-9067-3a25bce792c0,47bbb8b7-44cc-47ec-91fa-7aa50ef6616c,753a98d1-572e-49ff-84a5-c9db0e855d57,f80848fd-1770-47e9-8133-f775ba905ed3]
+-
+ Name: ConsumptionOperational
+ ID: 14
+ $DataType: real
+ Value: 0
+-
+ Name: OnDelete
+ ID: 15
+ $DataType: method
+ RandomSeed: 1073746609
+-
+ Name: OnCreate
+ ID: 16
+ $DataType: method
+ RandomSeed: 1073746608
+-
+ Name: PeakTime
+ ID: 17
+ $DataType: time
+ Value: 0
+-
+ Name: showVisualization
+ ID: 24
+ $DataType: method
+ RandomSeed: 1073746607
+-
+ Name: removeAllPowerInputObserver
+ ID: 25
+ $DataType: method
+ RandomSeed: 1073746606
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

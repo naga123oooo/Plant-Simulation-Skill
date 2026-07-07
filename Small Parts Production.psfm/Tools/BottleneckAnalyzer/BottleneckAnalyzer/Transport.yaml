@@ -1,0 +1,9 @@
+InternalClassType: Variable
+Coordinate3D: [17.5,-5.2999999999999989,0]
+DataType: boolean
+Name: Transport
+Origin: 1c071839-70fa-4cd6-9036-bfa5983b2120
+ShowDataType: false
+UUID: 052a3bcd-81ea-4ed4-9ecb-b6f2d7f3cb4e
+$SequenceNumber: 8
+Value: true

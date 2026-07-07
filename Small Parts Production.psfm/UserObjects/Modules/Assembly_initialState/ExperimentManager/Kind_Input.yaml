@@ -1,0 +1,10 @@
+InternalClassType: DataTable
+Origin: 9b38ef48-1e25-44d5-bb22-fa219d04be84
+UUID: 8dbd144c-1183-448c-bfdd-3e453faea57c
+$SequenceNumber: 3
+$Data:
+ ShowComment: true
+ ColumnIndex: [string,3,"Input values","set by","Original Value"]
+ Columns:
+ - [0,string,1,"root.Quantity"]
+ - [1,string,1,"Tab"]

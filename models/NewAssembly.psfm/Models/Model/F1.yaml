@@ -1,0 +1,20 @@
+InternalClassType: Conveyor
+Name: F1
+Coordinate3D: [15.0,-3.0,0]
+Width: 1
+Length: 3
+Speed: 1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 523c66ff-c27a-4886-b847-d648ce881ddc
+$SequenceNumber: 6
+$Successors:
+-
+ $Succ: 7c82a009-e3c9-4f43-8c85-04c638715eba
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 0f5c04bb-dff2-48ef-a050-c866e3891d50
+ $SequenceNumber: 105
+$Predecessors:
+- 27803b03-4e48-48da-8234-c1ba383a0487
+$CurveSegments:
+- 0
+- [0,3,0]

@@ -1,0 +1,29 @@
+InternalClassType: Frame
+Origin: 67f95a64-5908-4db7-93cf-ab347dc9911b
+ShowDisplayPanels: false
+ShowObjectLabels: false
+ShowObjectNames: true
+UUID: e8aa6614-bc5c-402e-972c-fdc60940640e
+ZoomFactor: 1
+$SequenceNumber: 41
+$CustomAttributes:
+-
+ Name: startDateExpRun
+ ID: 1
+ $DataType: datetime
+ Value: 2011-8-17 16:28:14.7090001
+-
+ Name: showProgressByIcon
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073746827
+-
+ Name: StudyExecuted
+ ID: 4
+ $DataType: boolean
+ Value: false
+$GraphicObjects:
+- [R,0,0x0,0,20,400,300,100,0,0]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

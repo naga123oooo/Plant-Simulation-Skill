@@ -1,0 +1,10 @@
+InternalClassType: DataTable
+Origin: 49659685-5dab-4f38-a025-dd9196fb7f9f
+UUID: ecd66527-b2ca-4c0f-bfcb-e098a3fa42f6
+$SequenceNumber: 86
+$Data:
+ ColumnIndex: [string,3,"Target value","evaluated by","Technical Notation"]
+ Columns:
+ - [0,string,1,"Throughput"]
+ - [1,string,1,"Tab"]
+ - [2,string,1,"root.Drain.statDeleted"]

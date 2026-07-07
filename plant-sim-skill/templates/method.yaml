@@ -1,0 +1,15 @@
+# Template only. Replace every __PLACEHOLDER__ before copying into a .psfm model.
+# Use the Method Origin UUID from InformationFlow/Method.yaml in the same model.
+InternalClassType: Method
+Name: __METHOD_NAME__
+Coordinate3D: [__X__, __Y_NEGATIVE__, 0]
+Origin: __METHOD_CLASS_UUID_FROM_THIS_MODEL__
+UUID: __FRESH_METHOD_UUID__
+$SequenceNumber: __SEQUENCE_NUMBER__
+Program: |+1
+ ------------------------------------------------------------
+ --| Function : __SHORT_PURPOSE__
+ --| Called   : __CALL_CONTEXT__
+ ------------------------------------------------------------
+ -> string
+ return "ok"

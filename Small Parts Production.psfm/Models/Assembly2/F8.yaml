@@ -1,0 +1,31 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+EnergyActive: true
+EnergyPauseEndState: "Previous state"
+EnergyPausePowerUpEarly: true
+EnergyPauseStartState: "No change"
+EnergyUnplannedEndState: "Previous state"
+EnergyUnplannedPowerUpEarly: true
+EnergyUnplannedStartState: "No change"
+ExitLocked: false
+Origin: 4bc346a8-a5fe-4a20-a1e0-97029a7a5dc5
+PowerInputFailed: 1
+PowerInputOff: 0
+PowerInputOperational: 0
+PowerInputWorking: 1
+RandomSeed: 159
+TransferLengthToObject: false
+TransitionTimeOffToOperational: 0
+TransitionTimeOperationalToOff: 0
+UUID: 467398a7-0425-4430-aeb8-f78e6736c41f
+Width: 1
+$SequenceNumber: 11
+$Successors:
+-
+ $Succ: 04a6279a-f6f7-4e18-8853-49a6b2f893ed
+ Origin: 40570c9f-cb56-4785-b332-0874142cbb48
+ UUID: bcde271b-6b47-44e6-ade8-fa0870629567
+ $SequenceNumber: 56
+$Predecessors:
+- d1c68be2-bbc8-4f65-b9be-815f520b56a0
+InheritEntranceExitLockedOnReset: false

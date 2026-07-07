@@ -1,0 +1,30 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+Coordinate3D: [14,-8,0]
+ExitCtrl: "self.transfer2test"
+Origin: 707deb5c-359c-4447-ba2a-371a8e27e8d8
+RandomSeed: 160
+TransferLengthToObject: false
+UUID: 44ac191a-706a-4b18-9088-ac8a005039ad
+Width: 1
+$SequenceNumber: 10
+$CustomAttributes:
+-
+ Name: transfer2test
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747991
+$Successors:
+-
+ $Succ: 467398a7-0425-4430-aeb8-f78e6736c41f
+ Origin: d129fe47-d6ab-4318-be80-061214b859db
+ UUID: d1c68be2-bbc8-4f65-b9be-815f520b56a0
+ $SequenceNumber: 12
+-
+ $Succ: dbd35bd8-4bf2-4756-9674-5b052b997ff6
+ Origin: 4a2d19dd-1a85-4eea-8946-59986013de7e
+ UUID: 054f1ca9-679e-4be9-85cf-9b815f2bbd78
+ $SequenceNumber: 98
+$Predecessors:
+- 0f21a1f9-f8cf-4170-a74c-37eae2d8fc53
+InheritEntranceExitLockedOnReset: false

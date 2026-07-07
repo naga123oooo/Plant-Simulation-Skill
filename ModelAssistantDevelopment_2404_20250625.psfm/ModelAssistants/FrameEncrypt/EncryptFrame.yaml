@@ -1,0 +1,44 @@
+InternalClassType: Method
+Coordinate3D: [8,-15,0]
+Name: EncryptFrame
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.22
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param FrameObj:object, password:string, bol_encrypt:boolean := True -> boolean
+ 
+ if FrameObj = void then return False; end
+ if FrameObj.InternalClassName /= "Network" then return False; end
+ 
+ if FrameObj.OpenCtrl /= void 
+ 	return EncryptMethod(FrameObj.&OpenCtrl, password, bol_encrypt)
+ else
+ 	if bol_encrypt
+ 		if to_str(FrameObj.OpenCtrl) = "VOID" 
+ 			var openName:string := "OnOpen"; var No:integer := 1
+ 			while FrameObj.hasAttribute(openName)
+ 				openName := "OnOpen_" + to_str(No)
+ 				No += 1
+ 			end
+ 			FrameObj.createAttr(openName, "Method")
+ 			FrameObj.OpenCtrl := to_str(FrameObj, ".", openName)
+ 		end
+ 		return EncryptMethod(str_to_method(FrameObj.OpenCtrl, FrameObj), password, bol_encrypt)
+ 	else
+ 		if to_str(FrameObj.OpenCtrl) = VOID
+ 			return True
+ 		else
+ 			return EncryptMethod(str_to_method(FrameObj.OpenCtrl, FrameObj), password, bol_encrypt)
+ 		end
+ 	end
+ end
+RandomSeed: 1073746783
+UUID: b22c30b9-7fe6-4247-a928-20277abd6101
+$SequenceNumber: 2

@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Comment: "Row in the JobsTable"
+Coordinate3D: [11.850000000000001,-3.7,0]
+Font: 2
+Name: JobId
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+UUID: d10dd776-294a-4cb5-bb30-29f87227491f
+$SequenceNumber: 4

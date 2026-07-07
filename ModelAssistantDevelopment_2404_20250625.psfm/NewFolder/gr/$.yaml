@@ -1,0 +1,10 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: gr
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 5865339b-d82b-4407-8cd2-6b6668491b87
+$SequenceNumber: 11

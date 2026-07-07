@@ -1,0 +1,14 @@
+InternalClassType: Checkbox
+Coordinate3D: [14.100000000000001,-1,0]
+Origin: b94e697e-98c1-44c3-8acd-42a22303deae
+UUID: 0b3c4c7e-8d96-4a71-8b26-f6d7a6c0f51a
+Value: false
+$SequenceNumber: 108
+$IconAttributes:
+ CurrIconNo: 1
+$CustomAttributes:
+-
+ Name: OnChangedValue
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747052

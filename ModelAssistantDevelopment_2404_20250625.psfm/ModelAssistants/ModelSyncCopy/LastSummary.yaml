@@ -1,0 +1,9 @@
+InternalClassType: Variable
+Comment: "structured result of the last apply: created/missing counts"
+Coordinate3D: [4,-54,0]
+DataType: string
+Name: LastSummary
+Origin: a64956c8-c87b-4df7-845e-e31a0cbdd807
+UUID: a7c1e2d0-1111-4a01-9002-000000000013
+$SequenceNumber: 54
+Value: ""

@@ -1,0 +1,26 @@
+InternalClassType: DataTable
+Origin: 12ef495b-e4dd-456c-8a07-cf63a086aebf
+UUID: b1154938-b086-4af5-a113-2793f121251a
+$SequenceNumber: 64
+$CustomAttributes:
+-
+ Name: get
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747521
+-
+ Name: reg
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747520
+-
+ Name: getOrig
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747519
+$Data:
+ ColumnIndex: [string,3,"Path of the Value","Description","Type of the value"]
+ Columns:
+ - [0,string,2,"root.Buffer1.capacity","root.Drain.statDeleted"]
+ - [1,string,2,"Capacity of buffer","Throughput"]
+ - [2,string,2,"Input","Output"]

@@ -1,0 +1,18 @@
+InternalClassType: Method
+Coordinate3D: [4,-16.8,0]
+Name: EndSim
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- for a non-distributed simulation make the evaluations of the run
+ -- distributed simulation the remote process has State = "ready", that is, it is not called
+ 
+ if (NOT usingRemote) AND (state ="running" OR state ="wait4stop")  
+ 	&endOfSim.executeNewCallChain(false) -- not stopped experiment
+ end
+ 
+ if SingleRun 
+ 	&SingleRunFinished.executeNewCallChain
+ end
+RandomSeed: 188
+UUID: 04ab2c83-7ca6-4899-908b-5758ec4782dc
+$SequenceNumber: 91

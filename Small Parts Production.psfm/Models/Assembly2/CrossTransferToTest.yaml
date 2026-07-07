@@ -1,0 +1,37 @@
+InternalClassType: Track
+Origin: 574cddff-f8fb-46ae-8f6c-5c609ff67a74
+RandomSeed: 169
+TransferLengthToObject: false
+UUID: dbd35bd8-4bf2-4756-9674-5b052b997ff6
+Width: 1
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: Init
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747997
+-
+ Name: unloadPart
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747996
+-
+ Name: loadPart
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747995
+-
+ Name: ready4Loading
+ ID: 4
+ $DataType: boolean
+ Value: true
+$Successors:
+-
+ $Succ: cc32fbe7-fc37-402b-b5a5-ccb55afede7b
+ Origin: 7dd442d7-10ef-480a-b5b3-ff8aec1ae53e
+ UUID: 157a8356-4af8-43bd-b687-547b209d800e
+ $SequenceNumber: 96
+$Predecessors:
+- 054f1ca9-679e-4be9-85cf-9b815f2bbd78
+InheritEntranceExitLockedOnReset: false

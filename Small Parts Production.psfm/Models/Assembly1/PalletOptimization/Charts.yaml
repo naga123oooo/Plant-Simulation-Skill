@@ -1,0 +1,25 @@
+InternalClassType: DataTable
+Origin: fa706219-7e94-4161-8183-56934d91e91a
+UUID: 26cc7416-d36d-4602-bccb-d5ab592a0363
+$SequenceNumber: 110
+$CustomAttributes:
+-
+ Name: PlausCharts
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748264
+-
+ Name: replace_dot
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073748262
+-
+ Name: deleteVoidEntries
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073748260
+$Data:
+ Comment: "Showing the results of the first observation of each experiment"
+ ShowComment: true
+ ColumnIndex: [string,2,"Label of the Chart","Chart"]
+ Columns:

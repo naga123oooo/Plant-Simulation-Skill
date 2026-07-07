@@ -1,0 +1,26 @@
+InternalClassType: Dialog
+Label: "Energy Analyzer in the Frame 'Assembly_initialState'"
+Origin: 659fa696-55ad-4ed7-865d-e3e46692c6b4
+UUID: 5714ba77-c1f7-4e28-8577-2a548dbda3fa
+$SequenceNumber: 7
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746633
+-
+ Name: setObjectTable
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073746632
+-
+ Name: VisualizationON
+ ID: 3
+ $DataType: boolean
+ Value: false
+-
+ Name: translateDisplayPanel
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073746631

@@ -1,0 +1,14 @@
+InternalClassType: EventController
+Coordinate3D: [-14.000000208616257,14.000000208616257,0]
+Date: 2005-1-1
+End: 8:11.4
+LongEventInterval: 10
+Name: EventController
+Origin: 005d82d0-d04d-4871-80eb-eb5d2f0dd28a
+RandomNumbersVariant: 1
+RealtimeScale: 10
+SkipLongEventIntervals: true
+UUID: 39287771-89db-4be3-812d-2cb97f85f250
+$SequenceNumber: 18
+$IconAttributes:
+ CurrIconNo: 1

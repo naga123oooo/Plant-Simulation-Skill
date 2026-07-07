@@ -1,0 +1,42 @@
+InternalClassType: Method
+Coordinate3D: [12,-17,0]
+Name: searchFolder
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : 
+ ------------------------------------------------------------
+ param FolderObj:object, targetfolderName:string := "UserDefined"
+ 
+ -- defence
+ if FolderObj = void or FolderObj.InternalClassName /= "NwObjFolder" then return; end
+ 
+ -- 
+ for var i := 1 to FolderObj.NumNodes
+ 	var obj := FolderObj.node(i)
+ 	if obj.InternalClassName = "NwObjFolder" 
+ 		-- ignore Library
+ 		if obj.getLibraryInfo then continue; end
+ 		-- find
+ 		switch obj.Name
+ 		case "MaterialFlow", "Fluids", "Resources", "InformationFlow", "UserInterface", "MUs"
+ 			current.searchFolder(obj, obj.Name)
+ 		else
+ 			current.searchFolder(obj)
+ 		end
+ 	else
+ 		-- ignore Toolbar
+ 		if  obj.InternalClassName = "NwToolbar" then continue; end
+ 		-- record
+ 		current.TabCandidate.appendRow(obj.Name, to_str(FolderObj), targetfolderName)
+ 	end	
+ next
+RandomSeed: 1073746739
+UUID: 7799acaa-46c3-4b4a-b719-5b93680b4e41
+$SequenceNumber: 5

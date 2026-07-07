@@ -1,0 +1,25 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [5,6,0]
+Length: 3
+Name: F1
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 110
+ResStatOn: true
+UUID: 0ba58310-9e89-464f-8046-59ee404ec283
+Width: 1
+$SequenceNumber: 5
+$Successors:
+-
+ $Succ: 7b5f3b1c-a92a-4561-95ec-132717ba4dfc
+ Name: Connector12
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 3616d0e1-c1a3-4823-85b9-e1f43ed1f9ef
+ $SequenceNumber: 48
+$Predecessors:
+- dfd23b86-08c1-49a8-abf2-2defb17066ce
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,3,0]

@@ -1,0 +1,32 @@
+InternalClassType: Dialog
+Label: "Worker chart of  'WorkerPool'"
+Origin: e58a4eb5-32b6-45ef-a8f6-80f4008e0ee7
+UUID: b967a041-efbd-4535-b497-d1e5019483f9
+$SequenceNumber: 7
+$Elements:
+-
+ Type: EditText
+ Name: "WorkerPool_Inp"
+ Caption: "WorkerPool"
+-
+ Type: TabControl
+ Name: "TabControl"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "TabChart"
+  $Elements:
+  -
+   Type: GroupBox
+   Name: "SelectionBox"
+   $Elements:
+   -
+    Type: RadioButton
+    Name: "Pool"
+   -
+    Type: RadioButton
+    Name: "Worker"
+    IsSelected: true
+ -
+  Type: TabPage
+  Name: "TabConfiguration"

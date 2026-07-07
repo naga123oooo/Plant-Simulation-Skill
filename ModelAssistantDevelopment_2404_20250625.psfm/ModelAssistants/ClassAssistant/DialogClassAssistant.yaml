@@ -1,0 +1,520 @@
+InternalClassType: Dialog
+Coordinate3D: [7,-9,0]
+Label: "Class Assistant"
+Name: DialogClassAssistant
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: false
+UUID: 215230bc-c0a6-4f1a-ba22-61571eda677e
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746742
+ Value: |+1
+  param action: string
+  
+  var Editstr:string; var obj:object
+  var path:object
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	
+  	// Model
+  	self.~.setCaption("ModelPathEdit", self.~.a_ModelRootPath)
+  	self.~.setCaption("ModelNameEdit", self.~.a_ModelDefalutName)
+  	self.~.setCheckBox("IsWorkshopCheckBox", self.~.a_ModelFolderWorkshop)
+  	self.~.setCheckBox("IsLayerCheckBox", self.~.a_ModelFolderLayer)
+  	self.~.setCheckBox("IsLineCheckBox", self.~.a_ModelFolderLine)
+  	
+  	// Lib
+  	self.~.setCaption("LibraryPathEdit", self.~.a_libRootPath)
+  	self.~.setCaption("LibraryNameEdit", self.~.a_libDefalutName)
+  	self.~.setCheckBox("OnCloseModelCheckBox", self.~.a_libInternalOnClose)
+  	self.~.setCheckBox("autoexecCheckBox", self.~.a_libInternalAutoexec)
+  	self.~.setCheckBox("autoexecLoadCheckBox", self.~.a_libInternalAutoexecLoad)
+  	
+  	// Sort
+  	self.~.setCaption("SortPathEdit", self.~.a_sortTargetPath)
+  	switch self.~.a_SortOrderFile
+  	case "Up"
+  		self.~.setIndex("SorderFileOrderDownList", 1)
+  	case "Down"
+  		self.~.setIndex("SorderFileOrderDownList", 2)
+  	else
+  		debug
+  	end
+  	switch self.~.a_SortOrderName
+  	case "Up"
+  		self.~.setIndex("SorderNameOrderDownList", 1)
+  	case "Down"
+  		self.~.setIndex("SorderNameOrderDownList", 2)
+  	else
+  		debug
+  	end
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  
+  //
+  case "OpenBscEditorLib"
+  	current.DialogBsc.a_bscType := "Library"
+  	current.DialogBsc.Open
+  case "OpenBscEditorModel"
+  	current.DialogBsc.a_bscType := "Model"
+  	current.DialogBsc.Open
+  
+  //
+  case "ModelPath"
+  	Editstr := self.~.getValue("ModelPathEdit")
+  	if self.~.m_checkPathVaild(Editstr)
+  		self.~.a_ModelRootPath := Editstr
+  	else
+  		messageBox("Please check if root path is vaild", 1, 1)
+  	end
+  	-- update ModelRootInfoListView
+  	if self.~.a_ModelRootPath = "" then path := Basis; else path := self.~.a_ModelRootPath; end
+  	current.getFolderInfo(path, current.&TabModelRootInfo)
+  	self.~.setTable("ModelRootInfoListView", current.TabModelRootInfo)
+  case "LibraryPath"
+  	Editstr := self.~.getValue("LibraryPathEdit")
+  	if self.~.m_checkPathVaild(Editstr)
+  		self.~.a_libRootPath := Editstr
+  	else
+  		messageBox("Please check if root path is vaild", 1, 1)
+  	end
+  	-- update LibRootInfoListView
+  	if self.~.a_libRootPath = "" then path := Basis; else path := self.~.a_libRootPath; end
+  	current.getFolderInfo(path, current.&TabLibRootInfo)
+  	self.~.setTable("LibRootInfoListView", current.TabLibRootInfo)
+  case "SortPath"
+  	Editstr := self.~.getValue("SortPathEdit")
+  	if self.~.m_checkPathVaild(Editstr)
+  		self.~.a_sortTargetPath := Editstr
+  	else
+  		messageBox("Please check if root path is vaild", 1, 1)
+  	end
+  	-- update SortTargetInfoListView
+  	if self.~.a_libRootPath = "" then path := Basis; else path := self.~.a_libRootPath; end
+  	current.getFolderInfo(path, current.&TabSortFolderInfo)
+  	self.~.setTable("SortTargetInfoListView", current.TabSortFolderInfo)
+  
+  //
+  case "ModelName"
+  	Editstr := self.~.getValue("ModelNameEdit")
+  	obj := current.AIBot.&TestNameObject
+  	if obj.setName(Editstr)
+  		self.~.a_ModelDefalutName := Editstr
+  	else
+  		self.~.a_ModelDefalutName := "DefaultModel"
+  		self.~.setCaption("ModelNameEdit", self.~.a_ModelDefalutName)
+  	end
+  	obj.setName("TestNameObject")
+  case "LibraryName"
+  	Editstr := self.~.getValue("LibraryNameEdit")
+  	obj := current.AIBot.&TestNameObject
+  	if obj.setName(Editstr)
+  		self.~.a_libDefalutName := Editstr
+  	else
+  		self.~.a_libDefalutName := "DefaultLibrary"
+  		self.~.setCaption("LibraryNameEdit", self.~.a_libDefalutName)
+  	end
+  	obj.setName("TestNameObject")
+  
+  //
+  case "IsWorkshop"
+  	self.~.a_ModelFolderWorkshop := self.~.getCheckBox("IsWorkshopCheckBox")
+  case "IsLayer"
+  	self.~.a_ModelFolderLayer := self.~.getCheckBox("IsLayerCheckBox")
+  case "IsLine"
+  	self.~.a_ModelFolderLine := self.~.getCheckBox("IsLineCheckBox")
+  --
+  case "OnCloseModel"
+  	self.~.a_libInternalOnClose := self.~.getCheckBox("OnCloseModelCheckBox")
+  case "autoexec"
+  	self.~.a_libInternalAutoexec := self.~.getCheckBox("autoexecCheckBox")
+  case "autoexecLoad"
+  	self.~.a_libInternalAutoexecLoad := self.~.getCheckBox("autoexecLoadCheckBox")
+  --
+  case "SorderFileOrder"
+  	self.~.a_SortOrderFile := self.~.getValue("SorderFileOrderDownList")
+  case "SorderNameOrder"
+  	self.~.a_SortOrderName := self.~.getValue("SorderNameOrderDownList")
+  case "IsAll"
+  	self.~.a_SortAll := self.~.getCheckBox("IsAllCheckBox")
+  
+  //
+  case "GeneratesModel"
+  	if self.~.a_ModelRootPath = "" then path := Basis; else path := self.~.a_ModelRootPath; end
+  	current.AddNewModel(path, self.~.a_ModelDefalutName, self.~.a_ModelFolderWorkshop, self.~.a_ModelFolderLayer, self.~.a_ModelFolderLine)
+  	-- update ModelRootInfoListView
+  	current.getFolderInfo(path, current.&TabModelRootInfo)
+  	self.~.setTable("ModelRootInfoListView", current.TabModelRootInfo)
+  case "GeneratesLibrary"
+  	if self.~.a_libRootPath = "" then path := Basis; else path := self.~.a_libRootPath; end
+  	current.AddNewLibrary(path, self.~.a_libDefalutName, self.~.a_libInternalOnClose, self.~.a_libInternalAutoexec, self.~.a_libInternalAutoexecLoad)
+  	-- update LibRootInfoListView
+  	current.getFolderInfo(path, current.&TabLibRootInfo)
+  	self.~.setTable("LibRootInfoListView", current.TabLibRootInfo)
+  case "Sort"
+  	if self.~.a_sortTargetPath = "" then path := Basis; else path := self.~.a_sortTargetPath; end
+  	current.AutoSorter(path, self.~.a_sortOrderName, self.~.a_sortOrderFile, self.~.a_SortAll)
+  	-- update SortTargetInfoListView
+  	current.getFolderInfo(path, current.&TabSortFolderInfo)
+  	self.~.setTable("SortTargetInfoListView", current.TabSortFolderInfo)
+  end
+-
+ Name: a_libRootPath
+ ID: 2
+ DataType: string
+ Value: ""
+-
+ Name: a_ModelDefalutName
+ ID: 3
+ DataType: string
+ Value: "DefaultModel"
+-
+ Name: a_libDefalutName
+ ID: 4
+ DataType: string
+ Value: "DefaultLibrary"
+-
+ Name: a_ModelRootPath
+ ID: 5
+ DataType: string
+ Value: ""
+-
+ Name: a_sortTargetPath
+ ID: 6
+ DataType: string
+ Value: ""
+-
+ Name: a_SortOrderFile
+ ID: 7
+ DataType: string
+ Value: "Up"
+-
+ Name: a_SortOrderName
+ ID: 8
+ DataType: string
+ Value: "Up"
+-
+ Name: m_checkPathVaild
+ ID: 9
+ DataType: method
+ RandomSeed: 1073746741
+ Value: |+1
+  ------------------------------------------------------------
+  --| Function   : 
+  --| Parameter  : 
+  --| Return     : 
+  --| Called     : 
+  --| Call       : 
+  --| Date       : 2023.02.17
+  --| Programmer : 
+  ------------------------------------------------------------
+  param checkingPath: string -> boolean
+  
+  if checkingPath = "" then return True; end
+  
+  if existsObject(checkingPath)
+  	var obj:object := checkingPath
+  	if obj.InternalClassName = "NwObjFolder"
+  		return not obj.getLibraryInfo
+  	end
+  end
+  
+  return False
+-
+ Name: tab_librootInfo
+ ID: 10
+ DataType: table
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   ShowDataType: true
+  Columns:
+-
+ Name: tab_modelrootInfo
+ ID: 11
+ DataType: table
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   ShowDataType: true
+  Columns:
+-
+ Name: tab_sortInfo
+ ID: 12
+ DataType: table
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   ShowDataType: true
+  Columns:
+-
+ Name: a_libInternalOnClose
+ ID: 13
+ DataType: boolean
+ Value: false
+-
+ Name: a_libInternalAutoexec
+ ID: 14
+ DataType: boolean
+ Value: false
+-
+ Name: a_libInternalAutoexecLoad
+ ID: 15
+ DataType: boolean
+ Value: false
+-
+ Name: a_ModelFolderWorkshop
+ ID: 16
+ DataType: boolean
+ Value: true
+-
+ Name: a_ModelFolderLayer
+ ID: 17
+ DataType: boolean
+ Value: true
+-
+ Name: a_ModelFolderLine
+ ID: 18
+ DataType: boolean
+ Value: true
+-
+ Name: a_sortAll
+ ID: 19
+ DataType: boolean
+ Value: true
+$Elements:
+-
+ Type: TabControl
+ Name: "TabContorl"
+ Rect: [0,0,80,13]
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Model_tab"
+  Caption: "New Model"
+  $Elements:
+  -
+   Type: StaticText
+   Name: "ModelPath_txt"
+   Caption: "Root Path  :"
+  -
+   Type: EditText
+   Name: "ModelPathEdit"
+   Rect: [15,0,61,0]
+   CallbackArgument: "ModelPath"
+   DataType: 1
+   Password: false
+  -
+   Type: StaticText
+   Name: "ModelName_txt"
+   Caption: "Model Name  :"
+   Rect: [0,1,0,0]
+  -
+   Type: EditText
+   Name: "ModelNameEdit"
+   Caption: "DefaultModel"
+   Rect: [15,1,20,0]
+   CallbackArgument: "ModelName"
+   DataType: 1
+   Password: false
+  -
+   Type: CheckBox
+   Name: "IsWorkshopCheckBox"
+   Caption: "WorkShop"
+   Rect: [37,1,0,0]
+   CallbackArgument: "IsWorkshop"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "IsLayerCheckBox"
+   Caption: "Layer"
+   Rect: [51,1,0,0]
+   CallbackArgument: "IsLayer"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "IsLineCheckBox"
+   Caption: "Production Line"
+   Rect: [61,1,0,0]
+   CallbackArgument: "IsLine"
+   IsChecked: true
+  -
+   Type: ListView
+   Name: "ModelRootInfoListView"
+   Rect: [0,2,76,7]
+  -
+   Type: StaticText
+   Name: "caution_txt"
+   Caption: "* Information of Root Folder"
+   Rect: [0,9,0,0]
+  -
+   Type: Button
+   Name: "BscEditorBtn"
+   Caption: "BasicObjects Editor"
+   Rect: [42,10,18,0]
+   CallbackArgument: "OpenBscEditorModel"
+  -
+   Type: Button
+   Name: "GeneratesBtn"
+   Caption: "Generates"
+   Rect: [61,10,15,0]
+   CallbackArgument: "GeneratesModel"
+ -
+  Type: TabPage
+  Name: "Library_tab"
+  Caption: "New Library"
+  $Elements:
+  -
+   Type: StaticText
+   Name: "LibraryPath_txt"
+   Caption: "Root Path  :"
+  -
+   Type: EditText
+   Name: "LibraryPathEdit"
+   Rect: [15,0,60,0]
+   CallbackArgument: "LibraryPath"
+   DataType: 1
+   Password: false
+  -
+   Type: StaticText
+   Name: "LibraryName_txt"
+   Caption: "Library Name:"
+   Rect: [0,1,0,0]
+  -
+   Type: EditText
+   Name: "LibraryNameEdit"
+   Caption: "DefaultLibrary"
+   Rect: [15,1,20,0]
+   CallbackArgument: "LibraryName"
+   DataType: 1
+   Password: false
+  -
+   Type: CheckBox
+   Name: "OnCloseModelCheckBox"
+   Caption: "OnCloseModel"
+   Rect: [36,1,0,0]
+   CallbackArgument: "OnCloseModel"
+  -
+   Type: CheckBox
+   Name: "autoexecCheckBox"
+   Caption: "autoexec"
+   Rect: [51,1,0,0]
+   CallbackArgument: "autoexec"
+  -
+   Type: CheckBox
+   Name: "autoexecLoadCheckBox"
+   Caption: "autoexecLoad"
+   Rect: [62,1,0,0]
+   CallbackArgument: "autoexecLoad"
+  -
+   Type: ListView
+   Name: "LibRootInfoListView"
+   Rect: [0,2,76,7]
+   Table: ac22f5dd-3677-4450-ba34-364418b70ba9
+   SelectionIndex: 1
+  -
+   Type: StaticText
+   Name: "caution_txt"
+   Caption: "* Information of Root Folder"
+   Rect: [0,9,0,0]
+  -
+   Type: Button
+   Name: "BscEditorBtn"
+   Caption: "BasicObjects Editor"
+   Rect: [42,10,18,0]
+   CallbackArgument: "OpenBscEditorLib"
+  -
+   Type: Button
+   Name: "GeneratesBtn"
+   Caption: "Generates"
+   Rect: [61,10,15,0]
+   CallbackArgument: "GeneratesLibrary"
+ -
+  Type: TabPage
+  Name: "Sort_tab"
+  Caption: "Sort"
+  $Elements:
+  -
+   Type: StaticText
+   Name: "FolderPath_txt"
+   Caption: "Folder Path:"
+  -
+   Type: EditText
+   Name: "SortPathEdit"
+   Rect: [15,0,61,0]
+   CallbackArgument: "SortPath"
+   DataType: 1
+   Password: false
+  -
+   Type: StaticText
+   Name: "SortFileOrder_txt"
+   Caption: "Sort File Order :"
+   Rect: [0,1,0,0]
+  -
+   Type: Drop-Down
+   Name: "SorderFileOrderDownList"
+   Caption: ["Up","Down"]
+   Rect: [15,1,10,0]
+   CallbackArgument: "SorderFileOrder"
+   SelectionIndex: 1
+  -
+   Type: StaticText
+   Name: "SortNameOrder_txt"
+   Caption: "Sort Name Order:"
+   Rect: [30,1,0,0]
+  -
+   Type: Drop-Down
+   Name: "SorderNameOrderDownList"
+   Caption: ["Up","Down"]
+   Rect: [46,1,10,0]
+   CallbackArgument: "SorderNameOrder"
+   SelectionIndex: 1
+  -
+   Type: CheckBox
+   Name: "IsAllCheckBox"
+   Caption: "Sort All Children"
+   Rect: [60,1,0,0]
+   CallbackArgument: "IsAll"
+  -
+   Type: ListView
+   Name: "SortTargetInfoListView"
+   Rect: [0,2,76,7]
+   Table: "TabSortFolderInfo"
+  -
+   Type: StaticText
+   Name: "caution_txt"
+   Caption: "* Information of Target Folder"
+   Rect: [0,9,0,0]
+  -
+   Type: Button
+   Name: "SortBtn"
+   Caption: "Sort"
+   Rect: [61,10,15,0]
+   CallbackArgument: "Sort"
+-
+ Type: StaticText
+ Name: "Right_txt"
+ Caption: "* Restricted | © Siemens |  RC-CN DI DE "
+ Rect: [0,13,0,0]
+ Enable: false

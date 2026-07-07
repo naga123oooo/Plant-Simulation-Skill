@@ -1,0 +1,16 @@
+InternalClassType: Method
+Coordinate3D: [3.3999999999999986,-27.5,0]
+Name: writeValue
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- set AttrStr := Values
+ -- called by:_evalExpTable
+ param AttrStr:string, newVal:any -> boolean
+ 
+ return executeSilent(to_str("param a:any -> boolean ",AttrStr,":= a; return true"), newVal)
+RandomSeed: 250
+UUID: 93dc80b7-d737-4f9e-84e1-0381a27e1d1c
+$SequenceNumber: 37
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

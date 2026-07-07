@@ -1,0 +1,38 @@
+InternalClassType: Method
+Coordinate3D: [8.5784,0.0113,0]
+Name: checkExpParameters
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -> boolean
+ 
+ var col:integer := 2
+ var invalidParameter := false
+ while ExpTable[col,0]/=void  -- scan the column index
+ 	var str: string := ExpTable[col,0]
+ 	var AttrStr:string := ValueDescriptions.getOrig(str)
+ 	var AttrVal:any
+ 	for var row := 1 to ExpTable.yDim
+ 		if ExpTable[col, row]/=void
+ 			AttrVal := ExpTable[col, row]
+ 			var oldVal := readValue(AttrStr)
+ 			if NOT writeValue(AttrStr, AttrVal)
+ 				messageBox("Setting input value for experiment "+row+": '"+AttrStr+" := "+AttrVal+"' was impossible",1,1)
+ 				invalidParameter := true
+ 				exitloop
+ 			end
+ 			writeValue(AttrStr, oldVal)
+ 			forget oldVal
+ 		end
+ 	next
+ 	forget AttrVal
+ 	col += 1
+ end
+ 
+ if invalidParameter
+ 	result := false
+ else
+ 	result := true
+ end
+RandomSeed: 35
+UUID: afa1412b-cc6c-4deb-bbbf-53868371b220
+$SequenceNumber: 128

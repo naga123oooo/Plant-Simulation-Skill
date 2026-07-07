@@ -1,0 +1,35 @@
+InternalClassType: Method
+Coordinate3D: [4,-9,0]
+Name: AutoSaveModel
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : Save model automatically in period
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : current.MSaveModel
+ --| Date       : 2023.02.14
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ 
+ if current.IsExecuting = True then return; end 
+ 
+ // set on icon
+ current.putIconToClipboard("On")
+ current.setCurrIconFromClipboard("ClassLibrary")
+ current.IsExecuting := True
+ 
+ // save process
+ while current.IsContiuned
+ 	if not current.MSaveModel(current.StopMethodExecution, current.UseNewName) then exitloop; end
+ 	sleep(current.SavePeriod, False)
+ end
+ 
+ // set Off icon
+ current.putIconToClipboard("Off")
+ current.setCurrIconFromClipboard("ClassLibrary")
+ current.IsExecuting := False
+RandomSeed: 1073746749
+UUID: 2052b497-722d-434c-a297-4be57de76528
+$SequenceNumber: 6

@@ -1,0 +1,14 @@
+InternalClassType: Method
+Coordinate3D: [62,-29,0]
+Name: GetNumberOfObservations
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -> integer
+ 
+ return numRuns
+RandomSeed: 480
+UUID: a316501e-f491-415b-bee2-27ff862cc6cd
+$SequenceNumber: 116
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

@@ -1,0 +1,46 @@
+InternalClassType: WorkerPool
+BrokerPath: "Broker"
+Coordinate3D: [12,2,0]
+Label: "Worker Pool"
+Name: WorkerPool
+Origin: c4df8693-ef02-40fa-8d6f-fedcb6e161cf
+RandomSeed: 97
+ShiftcalendarObject: "ShiftCalendar"
+UUID: 8f0d2e31-1021-445a-87d2-c6651d080641
+$SequenceNumber: 27
+$IconArray:
+-
+-
+ AniObjects:
+ -
+  Coords: [3,4]
+ -
+  Coords: [20,4]
+ -
+  Coords: [36,4]
+ -
+  Coords: [3,12]
+ -
+  Coords: [20,12]
+ -
+  Coords: [36,12]
+ -
+  Coords: [3,29]
+ -
+  Coords: [20,29]
+ -
+  Coords: [36,30]
+ -
+  Coords: [3,37]
+ -
+  Coords: [20,37]
+ -
+  Coords: [36,37]
+InheritEntranceExitLockedOnReset: false
+$WorkersToCreate:
+- [6e8f4c41-8f49-47ea-8cb6-251248867e7d,1,"Shift-1",-1,-1,"",[]]
+- [95f4753e-0e30-4e8e-b7af-20d2fbb1fc10,4,"Shift-1",-1,-1,"",[]]
+- [c017d14c-13df-4a1f-a97e-599bf32fa8e7,1,"Shift-1",-1,-1,"",[]]
+- [6e8f4c41-8f49-47ea-8cb6-251248867e7d,1,"Shift-2",-1,-1,"",[]]
+- [95f4753e-0e30-4e8e-b7af-20d2fbb1fc10,4,"Shift-2",-1,-1,"",[]]
+- [c017d14c-13df-4a1f-a97e-599bf32fa8e7,1,"Shift-2",-1,-1,"",[]]

@@ -1,0 +1,53 @@
+InternalClassType: Method
+Coordinate3D: [9,-19,0]
+Name: transformObjects
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.20
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ 
+ // initialize TabCandidate by Objects
+ var objArr:string[]; objArr.copyFromTableColumn(current.Objects, 1)
+ var obj:object
+ for var i := current.TabCandidate.ydimIndex downto 1
+ 	obj := current.TabCandidate[0, i]
+ 	if obj = void then current.TabCandidate.cutRow(i) else
+ 		if objArr.contains(to_str(obj))
+ 			objArr.deleteValue(to_str(obj))	
+ 		else
+ 			current.TabCandidate.cutRow(i)
+ 		end
+ 	end
+ next
+ -- left and put them behind
+ for var i := 1 to objArr.Dim
+ 	current.TabCandidate[0, current.TabCandidate.YDimIndex+1] := objArr[i]
+ next
+ -- xdim index 
+ current.TabCandidate.delete({1,0}..{*,0})
+ for var i := 1 to current.TabSelectedSortKey.ydim
+ 	current.TabCandidate[i, 0] := current.TabSelectedSortKey[1, i]
+ next
+ -- delete contents
+ current.TabCandidate.delete({1,1}..{*,*})
+ 
+ // fill the table
+ for var i := 1 to current.TabCandidate.YDimIndex
+ 	obj := current.TabCandidate[0, i]; if obj = void then return; end
+ 	for var j:= 1 to current.TabCandidate.XDimIndex
+ 		var attrName:string := current.TabCandidate[j, 0]
+ 		if obj.hasAttribute(attrName)
+ 			current.TabCandidate[j, i] := to_str(obj.getAttribute(attrName))
+ 		end
+ 	next
+ next
+RandomSeed: 1073746753
+UUID: 0090e48e-dc98-4d95-ae39-40d2853ba03b
+$SequenceNumber: 10

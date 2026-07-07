@@ -1,0 +1,15 @@
+InternalClassType: Workplace
+Coordinate3D: [7.1500001065433025,6.70000009983778,0]
+LoadingTime: 0
+Origin: d79ec4b7-f005-4911-9248-94356ff3a5ba
+RandomSeed: 53
+Station: "MS"
+UnloadingTime: 0
+UUID: 336e6af6-2910-44ba-8266-419e08863b0a
+$SequenceNumber: 7
+$IconAttributes:
+ CurrIconNo: 0
+ Matrix: [-1,0,0,-1]
+ ChangedRotation: true
+ ChangedScaling: true
+InheritEntranceExitLockedOnReset: false

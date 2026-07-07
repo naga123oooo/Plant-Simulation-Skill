@@ -1,0 +1,41 @@
+InternalClassType: Conveyor
+Name: stageBelt
+Coordinate3D: [6,-10,0]
+Width: 1
+Length: 6
+Speed: 1
+AutomaticStop: true
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 624475ce-9c9a-4d30-8010-68e24566a754
+$SequenceNumber: 6
+$Predecessors:
+- 90c25d5f-1d93-4181-b78f-f922a0653d6b
+$CustomAttributes:
+-
+ Name: nReg
+ ID: 1
+ DataType: integer
+ Value: 0
+-
+ Name: registerCarrier
+ ID: 2
+ DataType: method
+ Value: |+1
+  -- SimTalk 2.0. The arriving carrier (@) parks here (AutomaticStop) and offers
+  -- itself to the main belt; the main belt's sensor pulls it across on its turn.
+  ?.nReg := ?.nReg + 1
+  current.mainBelt.waitingCarrier := @
+ UsingNewSyntax: true
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ Position: 0.9
+ FromEnd: false
+ Control: "self.registerCarrier"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false

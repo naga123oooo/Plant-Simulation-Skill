@@ -1,0 +1,61 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [14,-8,0]
+ExitCtrl: "self.transfer2test"
+ExitStrategy: "Percentage"
+ExitStrategyPercentageValues: [60,40]
+Length: 2
+Name: F7
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 105
+ResStatOn: true
+UUID: 707deb5c-359c-4447-ba2a-371a8e27e8d8
+Width: 1
+$SequenceNumber: 10
+$CustomAttributes:
+-
+ Name: transfer2test
+ ID: 1
+ DataType: method
+ RandomSeed: 1073746987
+ Value: |+1
+  is
+  do
+  	if z_uniform(1,0,100) < 40 then -- 40 % will be tested
+  		local CT:object := ?.succ(2); -- Cross transfer
+  		if CT.ready4Loading then -- custom attribute of the CSC
+  			local CSC:object := CT.cont; -- cross-cliding car
+  			@.move(CSC); -- load
+  			CT.ready4Loading := false;
+  			CSC.backwards := false;
+  			CSC.stopped := false;
+  		else
+  			@.stopped := true;
+  		end;
+  	else
+  		@.move(1);	
+  	end;
+  	
+  end;
+
+ UsingNewSyntax: false
+$Successors:
+-
+ $Succ: 4bc346a8-a5fe-4a20-a1e0-97029a7a5dc5
+ Name: Connector15
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: d129fe47-d6ab-4318-be80-061214b859db
+ $SequenceNumber: 12
+-
+ $Succ: 574cddff-f8fb-46ae-8f6c-5c609ff67a74
+ Name: Connector4
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 4a2d19dd-1a85-4eea-8946-59986013de7e
+ $SequenceNumber: 104
+$Predecessors:
+- d0e93574-2a29-4ff6-8f9f-d7af0b920278
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [180,2,0]

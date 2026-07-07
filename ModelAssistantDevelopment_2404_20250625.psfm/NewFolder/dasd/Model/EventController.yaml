@@ -1,0 +1,13 @@
+InternalClassType: EventController
+Coordinate3D: [2,-2,0]
+Date: 2019-1-1 6:00:00
+LongEventInterval: 10
+Name: EventController
+Origin: 4a958c32-3927-4b2e-95c1-22115a6c8763
+RandomNumbersVariant: 1
+RealtimeScale: 3
+SkipLongEventIntervals: true
+UUID: b43299ae-e595-45d5-b3ad-cc81bf9936fd
+$SequenceNumber: 1
+$IconAttributes:
+ CurrIconNo: 1

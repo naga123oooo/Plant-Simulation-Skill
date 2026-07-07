@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: 9b38ef48-1e25-44d5-bb22-fa219d04be84
+UUID: 2115f05c-bd29-484d-b7b3-2aef7c9bb3a6
+$SequenceNumber: 3
+$Data:
+ ShowComment: true
+ ColumnIndex: [string,4,"Input values","set by","Original Value","Inherited"]
+ Columns:
+ - [0,string,1,"root.Buffer1.capacity"]
+ - [1,string,1,"Tab"]
+ - [2,string,1,"6"]

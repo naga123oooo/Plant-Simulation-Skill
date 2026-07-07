@@ -1,0 +1,14 @@
+InternalClassType: DataTable
+Origin: e4fe48fc-cdae-452f-98c4-9fe67a496822
+UUID: 24982636-a14e-4ed4-a6f8-1f71c7ffa616
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: OnClose
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747454
+$Data:
+ ColumnIndex: [string,10,"Energy Consumers","Energy [kWh]","Energy operational [kWh]","Current power input [kW]","Working","Setting-up","Operational","Failed","Standby","Off"]
+ Columns:
+ - [0,string,30,"F0","F1","F2","F3","F4","F5","F7","F8","F9","F11","MS5","MS2","MS1","MS4","AS5","AS1","AS2","AS3","AS4","F10","PreProduction.MS6","PreProduction.AS7","PreProduction.AS8","PreProduction.F0","PreProduction.F1","PreProduction.F2","PreProduction.F3","PreProduction.AS6","Line1","Line2"]

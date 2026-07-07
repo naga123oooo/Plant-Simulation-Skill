@@ -1,0 +1,49 @@
+# Python COM harness (`psim.py`)
+
+Drive Plant Simulation headless from Python via the RemoteControl COM interface — the
+same automation the PowerShell scripts use, for when you want Python (multi-process
+orchestration, KPI analysis, comparing two models in one script).
+
+## Requirements
+
+- Windows + Plant Simulation installed (COM RemoteControl registered).
+- `pywin32`: `py -m pip install pywin32`
+
+## CLI
+
+```powershell
+py psim.py version
+py psim.py validate "D:\path\Model.psfm\$.spp"
+py psim.py run      "D:\path\Model.psfm\$.spp" "->integer; return version"
+py psim.py sim      "D:\path\Model.psfm\$.spp" --frame .Models.Model --end 24:00:00 --drain Drain
+```
+
+> The `$` in `$.spp` is a normal character to Python, but **PowerShell** will try to
+> expand it — wrap the path in **single quotes** when calling from PowerShell, or pass
+> it from a `.py` file (see `scripts/*.py` for examples that avoid all shell quoting).
+
+## Library
+
+```python
+from psim import PlantSim
+with PlantSim() as ps:                       # SetNoMessageBox/Visible(false)/etc. applied
+    ps.load(r"D:\models\MyLine.psfm\$.spp")
+    print(ps.int("->integer; return version") if False else ps.int("version"))
+    ps.simulate(".Models.Model", "24:00:00") # Realtime off, reset, StartSimulation, poll
+    print("throughput:", ps.int(".Models.Model.Drain.StatNumIn"))
+```
+
+Helpers: `st(code)` (raw SimTalk; value-returning code needs `->type;`), `int/real/str`
+(typed reads), `simulate(frame, end)` (returns True if it finished), `load`/`close`.
+
+## The golden rule still applies
+
+`LoadModel` does not catch SimTalk method-body errors — a broken method silently
+returns `void`. Always functionally test with `st(...)` / `int(...)` and assert the
+result; never trust "it loaded." See `../reference/gotchas.md`.
+
+## Worked examples
+
+`scripts/baseline_assembly1.py`, `scripts/introspect_assembly1.py`, and
+`scripts/run_newassembly.py` (repo root) use this module to baseline the Siemens demo,
+learn its parameters, and run a from-scratch analog for comparison.

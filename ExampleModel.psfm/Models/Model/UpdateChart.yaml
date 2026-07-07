@@ -1,0 +1,22 @@
+InternalClassType: Method
+Name: UpdateChart
+Coordinate3D: [25,-2,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 9d4cd32c-7e23-4428-a26a-d7f91f433859
+$SequenceNumber: 25
+Program: |+1
+ ------------------------------------------------------------
+ --| Function : live output monitoring - fills UtilData with station
+ --|            utilization every hour and reschedules itself
+ --| Called   : scheduled from Init via &self.executeIn
+ ------------------------------------------------------------
+ var t:object := current.UtilData
+ t.setDataType(1, "string")
+ t.setDataType(2, "real")
+ t[1,1] := "MS1";      t[2,1] := current.MS1.StatWorkingPortion * 100
+ t[1,2] := "MS2";      t[2,2] := current.MS2.StatWorkingPortion * 100
+ t[1,3] := "MS3";      t[2,3] := current.MS3.StatWorkingPortion * 100
+ t[1,4] := "MS4";      t[2,4] := current.MS4.StatWorkingPortion * 100
+ t[1,5] := "MS5";      t[2,5] := current.MS5.StatWorkingPortion * 100
+ t[1,6] := "Assembly"; t[2,6] := current.Assembly.StatWorkingPortion * 100
+ current.&UpdateChart.executeIn(3600)

@@ -1,0 +1,27 @@
+InternalClassType: Conveyor
+AutomaticStop: true
+BaseHeight: 1
+Coordinate3D: [22.05,-8,0]
+ExitStrategy: "Percentage"
+ExitStrategyPercentageValues: [60,40]
+Length: 2
+Name: F6
+Origin: 2424c07f-cc7a-4128-b441-6b4e3b7abfa9
+RandomSeed: 61
+ResStatOn: true
+UUID: 9cf00fcb-aaf1-4335-8609-77b29e21db1f
+Width: 1
+$SequenceNumber: 98
+$Successors:
+-
+ $Succ: 14f654da-5a2a-4256-9e14-fe69eb423ddd
+ Name: Connector2
+ Origin: f58e507c-3e3e-4fb4-a722-12ca1b402a13
+ UUID: 10e459d4-1545-4f4e-ad49-ad957bbaf42b
+ $SequenceNumber: 100
+$Predecessors:
+- 9395a4dc-e4cb-4c3e-9264-72fd63546f50
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [180,2,0]

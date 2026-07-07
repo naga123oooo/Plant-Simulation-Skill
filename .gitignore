@@ -1,0 +1,25 @@
+# Large local reference binaries. Keep these outside normal GitHub pushes.
+references/Plant Simulation Help.pdf
+references/Revolutionize your modeling workflow with model assistant agents_20250630.pptx
+
+# Generated/local Plant Simulation artifacts.
+*.bak
+*.tmp
+*.log
+desktop.ini
+
+# Python/runtime caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and OS metadata.
+.vscode/
+.idea/
+Thumbs.db
+
+# Local secrets/config copies.
+*.local.json
+*.secrets.json
+.env
+.env.*

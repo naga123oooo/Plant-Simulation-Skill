@@ -1,0 +1,21 @@
+InternalClassType: DataTable
+Coordinate3D: [14,-15,0]
+Name: TabSelectedSortKey
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: f8597733-e08c-4109-99ef-8663a12bfb58
+$SequenceNumber: 8
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ Columns:

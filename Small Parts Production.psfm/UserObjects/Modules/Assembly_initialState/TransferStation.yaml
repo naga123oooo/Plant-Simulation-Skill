@@ -1,0 +1,554 @@
+InternalClassType: ParallelStation
+Coordinate3D: [-5,-4,0]
+Label: "UnloadStation"
+Name: TransferStation
+Origin: e4aecf63-91e6-4dc3-9b4d-dbac5ba4227d
+ProcTime: 20
+RandomSeed: 62
+RecoveryTime: 0
+SetupAfterNPartsMode: "Before Next Part"
+SetupAfterNumParts: 0
+UUID: 0ad4daa6-15b0-41e2-adf3-054659ec12df
+XDim: 2
+$SequenceNumber: 95
+$IconAttributes:
+ CurrIconNo: 1
+ Matrix: [0,1,-1,0]
+ ChangedRotation: true
+ ChangedScaling: true
+$CustomAttributes:
+-
+ Name: WaitingParts
+ ID: 1
+ $DataType: list
+ Value:
+  CommonFormat: false
+  Column: [object,1,""]
+-
+ Name: OnDragDrop
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073746724
+-
+ Name: OnDelete
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073746723
+-
+ Name: PartSensorID
+ ID: 4
+ $DataType: integer
+ Value: 2
+-
+ Name: PartStation
+ ID: 5
+ $DataType: object
+ Value: "F11"
+-
+ Name: PartSensorControl
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073746722
+-
+ Name: OnExit
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073746721
+-
+ Name: Init
+ ID: 8
+ $DataType: method
+ RandomSeed: 1073746720
+-
+ Name: Blocksize
+ ID: 9
+ $DataType: integer
+ Value: 2
+-
+ Name: OpenedDialog
+ ID: 10
+ $DataType: object
+ Value: ""
+-
+ Name: TargetSensorControl
+ ID: 13
+ $DataType: method
+ RandomSeed: 1073746719
+-
+ Name: TargetSensorID
+ ID: 14
+ $DataType: integer
+ Value: 0
+-
+ Name: TargetStation
+ ID: 15
+ $DataType: object
+ Value: "Buffer"
+-
+ Name: WaitingTargets
+ ID: 16
+ $DataType: list
+ Value:
+  CommonFormat: false
+  Column:
+-
+ Name: TargetIsContainer
+ ID: 17
+ $DataType: boolean
+ Value: false
+-
+ Name: unloadPartcontainer
+ ID: 18
+ $DataType: boolean
+ Value: true
+-
+ Name: stopObject
+ ID: 19
+ $DataType: method
+ RandomSeed: 1073746718
+-
+ Name: setParameter
+ ID: 20
+ $DataType: method
+ RandomSeed: 1073746717
+-
+ Name: MovedBlocks
+ ID: 22
+ $DataType: integer
+ Value: 0
+-
+ Name: HomogeneousTarget
+ ID: 23
+ $DataType: boolean
+ Value: false
+-
+ Name: BlocksizePart
+ ID: 25
+ $DataType: object
+ Value: ""
+-
+ Name: movePartToStation
+ ID: 26
+ $DataType: method
+ RandomSeed: 1073746716
+-
+ Name: parttypeToStation
+ ID: 27
+ $DataType: method
+ RandomSeed: 1073746715
+-
+ Name: checkNumberOfPartsWithType
+ ID: 28
+ $DataType: method
+ RandomSeed: 1073746714
+-
+ Name: Parttype
+ ID: 29
+ $DataType: string
+ Value: ""
+-
+ Name: checkType
+ ID: 30
+ $DataType: method
+ RandomSeed: 1073746713
+-
+ Name: getParameterTable
+ ID: 31
+ $DataType: method
+ RandomSeed: 1073746712
+-
+ Name: setStationParameter
+ ID: 32
+ $DataType: method
+ RandomSeed: 1073746711
+-
+ Name: finishLoading
+ ID: 33
+ $DataType: method
+ RandomSeed: 1073746710
+-
+ Name: ContinueTarget
+ ID: 34
+ $DataType: boolean
+ Value: false
+-
+ Name: StartMoveInUserMethod
+ ID: 35
+ $DataType: method
+ RandomSeed: 1073746709
+-
+ Name: Status
+ ID: 36
+ $DataType: string
+ Value: "working"
+-
+ Name: successfulExit
+ ID: 37
+ $DataType: method
+ RandomSeed: 1073746708
+-
+ Name: exitStation
+ ID: 38
+ $DataType: method
+ RandomSeed: 1073746707
+-
+ Name: readyForWorking
+ ID: 39
+ $DataType: method
+ RandomSeed: 1073746706
+-
+ Name: StatusTable
+ ID: 40
+ $DataType: table
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnIndex: true
+   ColumnWidth: 20
+   DataType: string
+   MaxXDim: 7
+   ShowDataType: true
+   ColumnFormat:
+   -
+    Index: 1
+    DataType: string
+    Width: 10
+   -
+    Index: 2
+    Alignment: "Right"
+    DataType: integer
+    Width: 10
+   -
+    Index: 3
+    Alignment: "Right"
+    DataType: time
+    Width: 12
+   -
+    Index: 4
+    Alignment: "Right"
+    DataType: real
+    FormatString: "-15.2"
+    Width: 10
+   -
+    Index: 5
+    Alignment: "Right"
+    DataType: real
+    FormatString: "-15.2"
+    Width: 10
+   -
+    Index: 6
+    Alignment: "Right"
+    DataType: time
+    Width: 12
+   -
+    Index: 7
+    Alignment: "Right"
+    DataType: time
+    Width: 14
+  ColumnIndex: [string,8,~,"Value","Frequency","Duration","%_Frequency","%_Duration","Mean Duration","Standard Deviation"]
+  Columns:
+  - [1,string,1,"waiting"]
+  - [2,integer,1,1]
+  - [3,time,1,0]
+  - [4,real,1,100]
+  - [5,real,1,0]
+  - [6,time,1,0]
+  - [7,time,1,0]
+-
+ Name: checkTarget
+ ID: 41
+ $DataType: method
+ RandomSeed: 1073746705
+-
+ Name: checkSensorID
+ ID: 42
+ $DataType: method
+ RandomSeed: 1073746704
+-
+ Name: OnConnect
+ ID: 43
+ $DataType: method
+ RandomSeed: 1073746703
+-
+ Name: PartExitControl
+ ID: 44
+ $DataType: method
+ RandomSeed: 1073746702
+-
+ Name: TargetExitControl
+ ID: 45
+ $DataType: method
+ RandomSeed: 1073746701
+-
+ Name: UserPartExitCtrl
+ ID: 46
+ $DataType: string
+ Value: ""
+-
+ Name: UserTargetExitCtrl
+ ID: 47
+ $DataType: string
+ Value: ""
+-
+ Name: exitPartStation
+ ID: 48
+ $DataType: method
+ RandomSeed: 1073746700
+-
+ Name: exitTargetStation
+ ID: 49
+ $DataType: method
+ RandomSeed: 1073746699
+-
+ Name: checkContainer
+ ID: 50
+ $DataType: method
+ RandomSeed: 1073746698
+-
+ Name: checkReachingBlocksize
+ ID: 51
+ $DataType: method
+ RandomSeed: 1073746697
+-
+ Name: targetFull
+ ID: 52
+ $DataType: method
+ RandomSeed: 1073746696
+-
+ Name: checkStationClass
+ ID: 53
+ $DataType: method
+ RandomSeed: 1073746695
+-
+ Name: checkExitCtrl
+ ID: 54
+ $DataType: method
+ RandomSeed: 1073746694
+-
+ Name: errorMessage
+ ID: 55
+ $DataType: method
+ RandomSeed: 1073746693
+-
+ Name: OnRename
+ ID: 56
+ $DataType: method
+ RandomSeed: 1073746692
+-
+ Name: resetUserStation
+ ID: 57
+ $DataType: method
+ RandomSeed: 1073746691
+-
+ Name: OnFail
+ ID: 58
+ $DataType: method
+ RandomSeed: 1073746690
+-
+ Name: OnPause
+ ID: 59
+ $DataType: method
+ RandomSeed: 1073746689
+-
+ Name: OnUnplanned
+ ID: 60
+ $DataType: method
+ RandomSeed: 1073746688
+-
+ Name: waitForReadyStation
+ ID: 61
+ $DataType: method
+ RandomSeed: 1073746687
+-
+ Name: checkUserExitCtrl
+ ID: 63
+ $DataType: method
+ RandomSeed: 1073746686
+-
+ Name: userCtrlMethodTemplate
+ ID: 64
+ $DataType: method
+ RandomSeed: 1073746685
+-
+ Name: ConfigurationError
+ ID: 65
+ $DataType: boolean
+ Value: false
+-
+ Name: errorHandler
+ ID: 66
+ $DataType: method
+ RandomSeed: 1073746684
+-
+ Name: setPartStation
+ ID: 67
+ $DataType: method
+ RandomSeed: 1073746683
+-
+ Name: setTargetStation
+ ID: 68
+ $DataType: method
+ RandomSeed: 1073746682
+-
+ Name: setStationtype
+ ID: 69
+ $DataType: method
+ RandomSeed: 1073746681
+-
+ Name: setBlocksize
+ ID: 70
+ $DataType: method
+ RandomSeed: 1073746680
+-
+ Name: getBlocksize
+ ID: 71
+ $DataType: method
+ RandomSeed: 1073746679
+-
+ Name: getStationtype
+ ID: 72
+ $DataType: method
+ RandomSeed: 1073746678
+-
+ Name: getPartStation
+ ID: 73
+ $DataType: method
+ RandomSeed: 1073746677
+-
+ Name: getTargetStation
+ ID: 74
+ $DataType: method
+ RandomSeed: 1073746676
+-
+ Name: TypeTable
+ ID: 76
+ $DataType: table
+ Value:
+  CommonFormat: false
+  Columns:
+-
+ Name: Containertype
+ ID: 77
+ $DataType: string
+ Value: ""
+-
+ Name: checkLength
+ ID: 78
+ $DataType: method
+ RandomSeed: 1073746674
+-
+ Name: createSensor
+ ID: 79
+ $DataType: method
+ RandomSeed: 1073746673
+-
+ Name: readyPartStation
+ ID: 80
+ $DataType: method
+ RandomSeed: 1073746672
+-
+ Name: ReadyTargets
+ ID: 82
+ $DataType: list
+ Value:
+  CommonFormat: false
+  Column:
+-
+ Name: getInternalClassType
+ ID: 83
+ $DataType: method
+ RandomSeed: 1073746670
+-
+ Name: getSensorPosition
+ ID: 84
+ $DataType: method
+ RandomSeed: 1073746669
+-
+ Name: getStationLength
+ ID: 85
+ $DataType: method
+ RandomSeed: 1073746668
+-
+ Name: getSensorActivate
+ ID: 86
+ $DataType: method
+ RandomSeed: 1073746667
+-
+ Name: TargetSensorLane
+ ID: 87
+ $DataType: integer
+ Value: 1
+-
+ Name: PartSensorLane
+ ID: 88
+ $DataType: integer
+ Value: 1
+-
+ Name: laneStringToInt
+ ID: 89
+ $DataType: method
+ RandomSeed: 1073746666
+-
+ Name: setSensorPosition
+ ID: 90
+ $DataType: method
+ RandomSeed: 1073746665
+-
+ Name: setSensorActivate
+ ID: 91
+ $DataType: method
+ RandomSeed: 1073746664
+-
+ Name: setSensorCtrl
+ ID: 92
+ $DataType: method
+ RandomSeed: 1073746663
+-
+ Name: setSensorDestination
+ ID: 93
+ $DataType: method
+ RandomSeed: 1073746662
+-
+ Name: deleteSensor
+ ID: 94
+ $DataType: method
+ RandomSeed: 1073746661
+-
+ Name: laneIntToString
+ ID: 95
+ $DataType: method
+ RandomSeed: 1073746660
+-
+ Name: getContentsList
+ ID: 96
+ $DataType: method
+ RandomSeed: 1073746659
+-
+ Name: setSensorLane
+ ID: 97
+ $DataType: method
+ RandomSeed: 1073746658
+-
+ Name: getSensorOrigin
+ ID: 98
+ $DataType: method
+ RandomSeed: 1073746657
+-
+ Name: tooltip
+ ID: 101
+ $DataType: method
+ RandomSeed: 1073746656
+-
+ Name: checkSensorIDForUnload
+ ID: 102
+ $DataType: method
+ RandomSeed: 1073746655
+InheritEntranceExitLockedOnReset: false
+$Failures:
+-
+ $Name: Failure
+ ID: 1
+ AvailabilityOn: true
+ Interval: 0
+ Duration: 0

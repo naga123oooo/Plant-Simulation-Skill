@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: d811d638-8bf6-4be1-8682-8d20ef743291
+UUID: a14f3b6e-c221-43b8-a47f-c4c849df1042
+$SequenceNumber: 61
+$CustomAttributes:
+-
+ Name: opennice
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747737
+$Data:

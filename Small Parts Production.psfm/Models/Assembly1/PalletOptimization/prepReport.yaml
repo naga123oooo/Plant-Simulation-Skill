@@ -1,0 +1,11 @@
+InternalClassType: Method
+Origin: 0f6ac7a3-55c0-4831-8688-80efc4b68230
+RandomSeed: 1073747169
+UUID: e857ea15-b6cd-45a2-8e7d-fea3b9faf897
+$SequenceNumber: 98
+$CustomAttributes:
+-
+ Name: ProtectCharacters
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747168

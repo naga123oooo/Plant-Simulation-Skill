@@ -1,0 +1,26 @@
+InternalClassType: Method
+Coordinate3D: [22,-23,0]
+Name: M_DeleteUserMenu
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : add User Menu into the AIBot
+ --| Parameter  : o_frame:object
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param o_frame:object
+ 
+ if o_frame = void then return; end
+ if o_frame.InternalClassName /= "Network" then return; end
+ 
+ var tab_tmp:table; tab_tmp.create
+ o_frame.UserMenu := tab_tmp
+ o_frame.UserMenuTitle := ""
+ o_frame.ShowUserMenu := False
+RandomSeed: 1073747463
+UUID: ca7803be-a399-4017-907d-9c0711471bde
+$SequenceNumber: 11

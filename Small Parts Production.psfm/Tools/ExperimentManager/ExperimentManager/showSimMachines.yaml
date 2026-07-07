@@ -1,0 +1,21 @@
+InternalClassType: Method
+Coordinate3D: [15,-39.55,0]
+Name: showSimMachines
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- called by: context menu
+ if ?.usingRemote 
+ 	var MachTab:object := ?.dialog.RemoteMachines
+ 	-- Computer, Number of parallel processes, Number of runs, Total simulation time, Mean running time of a simulation
+ 	MachTab.writeRow(0,0,rootfolder.Localization.getText(165),rootfolder.Localization.getText(97),rootfolder.Localization.getText(168),rootfolder.Localization.getText(169),rootfolder.Localization.getText(170))
+ 	MachTab.openDialogBox(true)
+ 	
+ else --No distributed simulation"
+ 	messageBox(rootfolder.Localization.getText(287),1,4) -- info
+ end
+RandomSeed: 239
+UUID: 1651b75b-196e-4fe2-9681-753763ab3798
+$SequenceNumber: 50
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

@@ -1,0 +1,14 @@
+InternalClassType: Variable
+BackgroundColor: 16777215
+Color: 16711680
+Comment: "set by: DefExperiments, DS_Initialize"
+Coordinate3D: [43.45,-13.65,0]
+DataType: integer
+Font: 2
+HasInitValue: false
+Name: DS_Observation
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+ShowDataType: false
+UUID: 4eeebe26-8daf-4553-8495-f0f3b3733025
+$SequenceNumber: 90
+Value: 0

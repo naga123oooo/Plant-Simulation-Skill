@@ -1,0 +1,22 @@
+InternalClassType: Method
+Coordinate3D: [46,-30,0]
+Name: M_SkipNode
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : true if a node is NOT a material-flow object (no NumSucc / skip in object copy)
+ --| Parameter  : icn:string  (InternalClassName)
+ --| Return     : boolean
+ --| Date       : 2026.06.07
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ param icn:string
+ -> boolean
+ switch icn
+ case "NwArc", "Method", "NwData", "NwList2D", "NwDialog", "NwComment", "Comment", "PythonModule"
+     return true
+ end
+ return false
+RandomSeed: 1073747650
+UUID: a7c1e2d0-1111-4a01-9004-000000000012
+$SequenceNumber: 30

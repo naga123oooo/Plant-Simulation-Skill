@@ -1,0 +1,26 @@
+InternalClassType: DataTable
+Coordinate3D: [21,-16,0]
+Name: Tab_Candidate
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: c17aa432-57be-4ae1-ae65-0fdc0efc8222
+$SequenceNumber: 6
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+   Width: 31
+  RowFormat:
+  -
+   Index: 0
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,2,~,"Path of Candidates"]
+ Columns:

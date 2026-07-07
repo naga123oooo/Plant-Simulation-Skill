@@ -1,0 +1,71 @@
+InternalClassType: Method
+Coordinate3D: [7,-25,0]
+Name: AddNewModel
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : 
+ ------------------------------------------------------------
+ param rootObj:object := void, defaultName:string := "DefaultModel", isWorkshop:boolean := True, isLayer:boolean := True, isLine:boolean := True
+ 
+ -- defence
+ if rootObj = void then rootObj := Basis; end
+ if rootObj.InternalClassName /= "NwObjFolder" then return; end
+ if rootObj.getLibraryInfo then return; end
+ 
+ var obj:object
+ -- 
+ var modelObj:object := rootObj.createFolder
+ // Name
+ var modelOriName:string := defaultName
+ var modelName:string := modelOriName
+ var i :integer := 1
+ while not rootObj.isNameUnique(modelName)
+ 	modelName := modelOriName+to_str(i)
+ 	i+=1
+ end
+ modelObj.setName(modelName)
+ 
+ // Workshop
+ var tmpObj:object := modelObj
+ if isWorkshop
+ 	var workshopsObj:object := tmpObj.createFolder
+ 	workshopsObj.setName("WorkShops")
+ 	tmpObj := workshopsObj
+ end
+ 
+ // Layer
+ if isLayer
+ 	var layersObj:object := tmpObj.createFolder
+ 	layersObj.setName("Layers")
+ 	tmpObj := layersObj
+ end
+ 
+ // Line
+ if isLine
+ 	var linesObj:object := tmpObj.createFolder
+ 	linesObj.setName("ProductionLine")
+ end
+ 
+ // Basic
+ var BscObj:object :=  modelObj.createFolder
+ BscObj.setName("BasicObjects")
+ current.AddModelBscObj(BscObj)
+ 
+ // Improved
+ var ImpvObj:object :=  modelObj.createFolder
+ ImpvObj.setName("ImprovedObjects")
+ obj := ImpvObj.createFolder; obj.setName("Common")
+ 
+ // Tools
+ var ToolsObj:object := modelObj.createFolder
+ ToolsObj.setName("Tools")
+RandomSeed: 1073746738
+UUID: 3ad1733b-8aec-4ffd-8baa-8660dd5f4ce3
+$SequenceNumber: 6

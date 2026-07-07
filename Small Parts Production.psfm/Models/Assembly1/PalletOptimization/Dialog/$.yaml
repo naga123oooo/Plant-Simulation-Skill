@@ -1,0 +1,32 @@
+InternalClassType: Frame
+LockStructure: true
+Origin: e8aa6614-bc5c-402e-972c-fdc60940640e
+UUID: 1761fcba-72a4-4616-8555-deb86f4a2fba
+ZoomFactor: 1
+$SequenceNumber: 41
+$CustomAttributes:
+-
+ Name: startDateExpRun
+ ID: 1
+ $DataType: datetime
+ Value: 2018-7-31 14:39:43.345
+-
+ Name: showProgressByIcon
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747240
+-
+ Name: restoring
+ ID: 3
+ $DataType: boolean
+ Value: false
+-
+ Name: StudyExecuted
+ ID: 4
+ $DataType: boolean
+ Value: false
+$GraphicObjects:
+- [R,0,0x0,0,20,400,300,100,0,0]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

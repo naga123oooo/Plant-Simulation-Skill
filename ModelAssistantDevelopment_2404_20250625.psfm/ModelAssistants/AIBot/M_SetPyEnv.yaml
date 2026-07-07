@@ -1,0 +1,28 @@
+InternalClassType: Method
+Coordinate3D: [22,-15,0]
+Name: M_SetPyEnv
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   :
+ --| Parameter  :
+ --| Return     :
+ --| Called     :
+ --| Call       :
+ --| Date       : 2024.12.31
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ -- The Python DLL path is machine-specific. Configure it in the
+ -- PythonDLLPath variable (in this AIBot frame) instead of hardcoding,
+ -- e.g. "C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python313\\python313.dll"
+ var dllPath : string := current.PythonDLLPath
+
+ if dllPath = ""
+ 	print "M_SetPyEnv: PythonDLLPath variable is empty. Set it to the full path of your pythonXYZ.dll before using the AIBot."
+ 	return
+ end
+
+ setPythonDLLPath(dllPath)
+RandomSeed: 1073747475
+UUID: 272a5b5a-96c9-4383-a1d4-a48799f44115
+$SequenceNumber: 3

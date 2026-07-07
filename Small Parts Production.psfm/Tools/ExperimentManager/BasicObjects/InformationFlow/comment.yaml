@@ -1,0 +1,29 @@
+InternalClassType: Comment
+BackgroundColor: 14483420
+ChangePathCtrl:
+Color: 0
+ConstructorCtrl:
+Cont: |+1
+ {\\rtf1\\ansi\\ansicpg1252\\deff0\\deflang1031{\\fonttbl{\\f0\\fnil\\fcharset0 MS Shell Dlg;}}\r
+ \\viewkind4\\uc1\\pard\\f0\\fs17\\par\r
+ \\par\r
+ }\r
+
+Coordinate3D: [0,0,0]
+CreateIn3D: true
+DestructorCtrl:
+DragDropCtrl:
+Font: 2
+InitCtrl:
+MoveInFrameCtrl:
+MoveToFolderCtrl:
+Name: comment
+OpenCtrl:
+PlausibilityCtrl:
+RenameCtrl:
+SaveAsRichedit: true
+SelectCtrl:
+Text: "W"
+Transparent: false
+UUID: 18c7882b-8d5a-440f-ab33-710bdf21ba2b
+$SequenceNumber: 4

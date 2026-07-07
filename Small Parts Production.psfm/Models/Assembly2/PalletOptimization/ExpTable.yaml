@@ -1,0 +1,48 @@
+InternalClassType: DataTable
+Origin: 5e33b7fd-ef70-4741-a1e0-299258a3674f
+UUID: 10b60add-926d-4682-9b2d-80d4bd2a6433
+$SequenceNumber: 40
+$CustomAttributes:
+-
+ Name: getExpString
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747862
+-
+ Name: getExpID
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073748256
+$Data:
+ Comment: |+1
+  Enter the input values for each experiment.\r
+  If you want to run single experiments and preserve already simulated experiments, mark the experiments with true and false, respectively.
+ ShowComment: true
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: real
+  FormatString: "-15.2"
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 9
+  -
+   Index: 1
+   Alignment: "Center"
+   DataType: boolean
+   FormatString: "AAAAA"
+   Width: 5
+  -
+   Index: 2
+   Alignment: "Right"
+   DataType: integer
+   Width: 15
+ ColumnIndex: [string,3,"Experiments","Active","Number of pallets"]
+ Columns:
+ - [0,string,4,~3,"Requirement"]
+ - [1,boolean,8,1,1,1,1,1,1,1,1]
+ - [2,integer,8,15,20,25,30,35,40,45,50]

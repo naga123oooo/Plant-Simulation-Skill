@@ -1,0 +1,13 @@
+InternalClassType: Source
+Coordinate3D: [9,-8,0]
+Origin: 6052003f-4778-4561-804c-6eaab21884a5
+RandomSeed: 1073746196
+UUID: aff196a3-9526-464b-bba2-b462ad166181
+$SequenceNumber: 2
+$Successors:
+-
+ $Succ: 2eeeaf06-2c64-4914-878e-2513cbb6fabf
+ CornerPointsArray: [[280,160]]
+ Origin: 974ca334-7e74-431e-8fb6-81cb24bb9404
+ UUID: 7b9b7c4c-da17-4299-9370-97c4491402d5
+ $SequenceNumber: 5

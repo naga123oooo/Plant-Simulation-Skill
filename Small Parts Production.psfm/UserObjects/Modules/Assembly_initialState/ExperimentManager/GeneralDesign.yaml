@@ -1,0 +1,47 @@
+InternalClassType: DataTable
+Origin: f2738fd1-f851-4220-bc6c-6ed74c3efa5b
+UUID: 15a8c74a-0b98-4ed5-a155-9d0e0c236e85
+$SequenceNumber: 10
+$CustomAttributes:
+-
+ Name: closeDesignTab
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746907
+-
+ Name: openDesignTab
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073746906
+-
+ Name: generateDesign
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073746905
+-
+ Name: prepDesignTab
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073746904
+$Data:
+ Comment: ~
+ ShowComment: true
+ ListFormat:
+  Alignment: "Right"
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Width: 10
+  -
+   Index: 1
+   DataType: integer
+   Width: 14
+ ColumnIndex: [string,2," Input value","Number of pallets"]
+ Columns:
+ - [0,string,3," Lower level"," Upper level"," Increment"]
+ - [1,integer,3,15,35,2]

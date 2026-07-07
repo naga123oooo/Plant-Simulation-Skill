@@ -1,0 +1,28 @@
+InternalClassType: Method
+Coordinate3D: [17.25,-27.5,0]
+Name: ReplaceRootstr
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ param TabObj:object,col:integer
+ 
+ var root_str:string := to_str(TabObj.rootframe)
+ var j:integer:= 1
+ while TabObj[col,j]/=void 
+ 	var obj_str:string := to_str(TabObj[col,j])
+ 	
+ 	while strLpos(" ",obj_str)>0 
+ 		obj_str := strOmit(obj_str, strLpos(" ",obj_str),1)
+ 	end
+ 	
+ 	if strLen(obj_str)>0	
+ 		TabObj[col,j] := insRootStr(obj_str,root_str)
+ 	end
+ 	j += 1
+ end
+ TabObj.refillDialog
+RandomSeed: 236
+UUID: f9ea5aae-0c52-4c9a-8eb5-74dab73bd0f5
+$SequenceNumber: 53
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

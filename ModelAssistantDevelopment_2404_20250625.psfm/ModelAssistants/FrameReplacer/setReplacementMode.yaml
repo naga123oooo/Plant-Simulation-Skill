@@ -1,0 +1,25 @@
+InternalClassType: Method
+Coordinate3D: [18,-12,0]
+Name: setReplacementMode
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : 
+ --| Parameter  : 
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param FrameObj:object, modestr: string := "merge"
+ 
+ var modeArr :string[] := ["merge", "exchange"]
+ if FrameObj = void then return ; end
+ if FrameObj.InternalClassName /= "Network" then return ; end
+ if not modeArr.contains(modestr) then return ; end 
+ 
+ FrameObj.replacementMode := modestr
+RandomSeed: 1073746768
+UUID: 4543534e-f45c-49ab-8134-6774b5de86f8
+$SequenceNumber: 3

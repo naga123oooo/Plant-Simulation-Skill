@@ -1,0 +1,12 @@
+InternalClassType: Variable
+Comment: "Attention: only used when using rules!!!"
+Coordinate3D: [62,-34,0]
+DataType: boolean
+Font: 2
+HasInitValue: false
+Name: ExitAfterSingleRun
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+ShowDataType: false
+UUID: 9d138a16-1253-46ef-8367-89f07d74a9ed
+$SequenceNumber: 119
+Value: true

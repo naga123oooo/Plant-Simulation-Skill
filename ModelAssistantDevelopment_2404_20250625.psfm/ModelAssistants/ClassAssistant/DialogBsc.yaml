@@ -1,0 +1,135 @@
+InternalClassType: Dialog
+Coordinate3D: [22,-17,0]
+Label: "Basic Objects Selection"
+Name: DialogBsc
+Origin: a608f77a-b84b-4671-b9de-7b93b3914798
+ShowStandardButtons: true
+UUID: 2e6c0f5a-5095-4828-9d47-877de95aa701
+$SequenceNumber: 9
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073746735
+ Value: |+1
+  param action: string
+  
+  switch action
+  case "Open"
+  	-- TODO: add code for the "Open" action here
+  	-- E.g. ?.setCaption("TextBox", "Test")
+  	-- E.g. ?.setCheckBox("CheckBox", true)
+  	current.findCandidate
+  	self.~.m_RefreshList(self.~.a_bscType)
+  case "Apply"
+  	-- TODO: add code for the "Apply" action here
+  	-- E.g. print ?.getValue("TextBox")
+  	-- E.g. print ?.GetCheckBox("CheckBox")
+  	switch self.~.a_bscType
+  	case "Library"
+  		current.TabLibraryBscObj.deleteContents
+  		current.TabLibraryBscObj.insertList(1, 1, self.~.lstSelected)
+  	case "Model"
+  		current.TabModelBscObj.deleteContents
+  		current.TabModelBscObj.insertList(1, 1, self.~.lstSelected)
+  	else
+  		debug
+  	end
+  case "Close"
+  	-- TODO: add code for the "Close" action here
+  	
+  case "CandidateSelected"
+  	var candistr:string := self.~.getValue("CandidateListBox")
+  	--
+  	self.~.lstSelected.setCursor(1)
+  	if not self.~.lstSelected.find(candistr)
+  		self.~.lstSelected.append(candistr)
+  		self.~.setList("SelectedLisBox", self.~.lstSelected)
+  	end
+  case "SelectedCancel"
+  	var Cancelstr:string := self.~.getValue("SelectedLisBox")
+  	--
+  	self.~.lstSelected.setCursor(1)
+  	if self.~.lstSelected.find(Cancelstr)
+  		self.~.lstSelected.remove(self.~.lstSelected.cursor)
+  		self.~.setList("SelectedLisBox", self.~.lstSelected)
+  	end
+  end
+-
+ Name: m_RefreshList
+ ID: 2
+ DataType: method
+ RandomSeed: 1073746734
+ Value: |+1
+  ------------------------------------------------------------
+  --| Function   : 
+  --| Parameter  : 
+  --| Return     : 
+  --| Called     : 
+  --| Call       : 
+  --| Date       : 2023.02.14
+  --| Programmer : 
+  ------------------------------------------------------------
+  param displayType:string := "Library"
+  
+  var CanList:list[string]; CanList.create; self.~.lstSelected.deleteContents
+  
+  CanList.insertList(1, current.TabCandidate.copy({0,1}..{0,*}))
+  self.~.setList("CandidateListBox", CanList)
+  
+  	
+  switch displayType
+  case "Library"
+  	self.~.lstSelected.insertList(1, current.TabLibraryBscObj.copy({1,1}..{1,*}))
+  case "Model"
+  	self.~.lstSelected.insertList(1, current.TabModelBscObj.copy({1,1}..{1,*}))
+  else
+  	debug
+  end
+  self.~.setList("SelectedLisBox", self.~.lstSelected)
+-
+ Name: lstSelected
+ ID: 3
+ DataType: list
+ Value:
+  Comment: ~
+  CommonFormat: false
+  ListFormat:
+   ColumnWidth: 20
+   DataType: string
+   MaxXDim: 1
+   ShowDataType: true
+  Column: [string,11,"Connector","EventController","Frame","Source","Drain","Method","Variable","DataTable","Chart","Part","Container"]
+-
+ Name: a_bscType
+ ID: 4
+ DataType: string
+ Value: "Model"
+$Elements:
+-
+ Type: ListBox
+ Name: "CandidateListBox"
+ Caption: ["Connector","EventController","Frame","Interface","Source","Drain","Station","ParallelStation","AssemblyStation","DismantleStation","PickAndPlace","Store","Buffer","Sorter","Conveyor","AngularConverter","Converter","Turntable","Turnplate","Track","TwoLaneTrack","FlowControl","Cycle","Pipe","FluidSource","FluidDrain","Tank","Mixer","Portioner","DePortioner","MaterialsTable","Workplace","FootPath","WorkerPool","Worker","Exporter","Broker","AGVPool","Marker","ShiftCalendar","LockoutZone","Method","PythonModule","Variable","DataTable","DataList","DataStack","DataQueue","TimeSequence","Trigger","Generator","AttributeExplorer","FileLink","FileInterface","XMLInterface","Comment","Display","Chart","SankeyDiagram","CostAnalyzer","HtmlReport","Dialog","Checkbox","Button","DropDownList","Part","Container","Transporter","MyFrame","Station","Source","AssemblyStation","AssemblyStation1","DismantleStation","Converter","Converter1","Workplace","FootPath","Method","aaaa","bbb","Method3","cccc","ddddd","Model","Method3","cccc","ddddd","AssemblyStation","Converter1","FootPath","Workplace","Source","Workplace","Station","Method","Method3","aaaa","bbb","cccc","ddddd","Model","AssemblyStation","AssemblyStation1","Converter","Converter1","DismantleStation","FootPath","Method","Method3","aaaa","bbb","cccc","ddddd","Model","AssemblyStation","AssemblyStation1","Converter","Converter1","DismantleStation","FootPath","Source","Workplace","Station","Method","Method3","aaaa","bbb","cccc","ddddd","Model","AssemblyStation","AssemblyStation1","Converter","Converter1","DismantleStation","FootPath","Source","Workplace","Station","Method","Method3","aaaa","bbb","cccc","ddddd","Model","AssemblyStation","AssemblyStation1","Converter","Converter1","DismantleStation","FootPath","Source","Workplace","Station","Method","Method3","aaaa","bbb","cccc","ddddd","Model","AssemblyStation","AssemblyStation1","Converter","Converter1","DismantleStation","FootPath","Source","Workplace","Station","Frame","Connector","EventController","Frame","Source","Drain","Method","Variable","DataTable","Chart","Part","Container"]
+ Rect: [0,0,30,11]
+ CallbackArgument: "CandidateSelected"
+ SelectionIndex: 68
+-
+ Type: ListBox
+ Name: "SelectedLisBox"
+ Caption: ["Connector","EventController","Frame","Source","Drain","Method","Variable","DataTable","Chart","Part","Container"]
+ Rect: [37,0,30,11]
+ CallbackArgument: "SelectedCancel"
+ SelectionIndex: 1
+-
+ Type: Button
+ Name: "CancelSelectedBtn"
+ Caption: "<<"
+ Rect: [31,4,5,0]
+ CallbackArgument: "SelectedCancel"
+-
+ Type: Button
+ Name: "SelectedBtn"
+ Caption: ">>"
+ Rect: [31,6,5,0]
+ CallbackArgument: "CandidateSelected"

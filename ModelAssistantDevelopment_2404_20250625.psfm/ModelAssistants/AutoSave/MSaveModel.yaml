@@ -1,0 +1,41 @@
+InternalClassType: Method
+Coordinate3D: [11,-9,0]
+Name: MSaveModel
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : save model automatically
+ --| Parameter  : SaveAs:boolean := False, StopMethodExecution:boolean := False, UseNewName:boolean := True
+ --| Return     : isSaved:boolean[True: Saved Sucessfully; False: not] 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.02.14
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param StopMethodExecution:boolean := False, UseNewName:boolean := False -> boolean
+ 
+ // get sys acess permitted
+ if not isComputerAccessPermitted 	
+ 	promptMessage("Please activate access to computer! Cancel checkbox File> Model Setting> Prohibit access to the computer")
+ 	return False
+ end
+ 
+ -- get file path and name
+ var fn:string := modelfile
+ 
+ // assign new name
+ if not UseNewName
+ 	-- save with another file
+ 	var i := pos(".spp", fn)
+ 	if i = -1
+ 		return False
+ 	else
+ 		fn := incl("-AutoSave", fn, i)
+ 	end
+ end
+ 
+ // Save
+ return saveModel(fn, StopMethodExecution, UseNewName)
+RandomSeed: 1073746748
+UUID: 94c4b48d-a8ce-4093-a5c3-7d06ee5d2060
+$SequenceNumber: 7

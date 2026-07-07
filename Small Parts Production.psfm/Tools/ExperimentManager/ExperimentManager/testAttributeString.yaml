@@ -1,0 +1,37 @@
+InternalClassType: Method
+Coordinate3D: [6.4,-27.5,0]
+Name: testAttributeString
+Origin: 34d56b42-17e9-4e36-a200-0cb13acdebcf
+Program: |+1
+ -- formulars are not allowed as output values
+ -- called by: plausibility interaction of 'Values'
+ param attrStr:string->boolean
+ 
+ var varStrNeu:string
+ -- detect formular:
+ var a:integer := strLpos("+",attrStr)+strLpos("-",attrStr)+strLpos("*",attrStr)+strLpos("/",attrStr)
+ if a>0
+ 	return false
+ end
+ if isOutTable(attrStr)
+ 	return true
+ end
+ 
+ a := strLpos("[",attrStr)
+ if a>0 AND strLpos(",",attrStr)=0  -- 1D-list, use the read method
+ 	var b := strLpos("]",attrStr)
+ 	varStrNeu := to_str(strCopy(attrStr,1,a-1),"[", strCopy(attrStr,a+1,b-a-1),"]")
+ else
+ 	varStrNeu := attrStr
+ end -- 1D-list
+ 
+ var stmt:string := to_str("-> boolean ",varStrNeu,"; result := true") --print stmt;
+ 
+ var res:any := executeSilent(stmt)
+ result := isBoolean(res) AND res
+RandomSeed: 278
+UUID: dc0eb4f9-e8bd-4060-ad7d-3e874832d28c
+$SequenceNumber: 22
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true

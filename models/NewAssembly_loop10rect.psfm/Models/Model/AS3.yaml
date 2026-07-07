@@ -1,0 +1,27 @@
+InternalClassType: Station
+Name: AS3
+Coordinate3D: [44,-4,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 91052c89-b9a4-4ad3-a773-8fc183744f32
+ProcTime: 30
+$SequenceNumber: 13
+$Successors:
+-
+ $Succ: 1c60d8be-add9-4abd-a8b8-977329d5f087
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 386c4fe5-0374-44a9-83b6-c494dd83b6bc
+ $SequenceNumber: 113
+$Predecessors:
+- e3559386-b656-407b-bf33-ddf98ebd998c
+$ProcImp:
+ Active: true
+ Services:
+ - [~,["Processing",1]]
+ Priority: 0
+ Interruptiple: false
+ ReleaseAllServices: true
+ BrokerPath: "Broker"
+ RequestCtrl: null
+ ReceiveCtrl: null
+ ReleaseCtrl: null
+ CommonResources: true

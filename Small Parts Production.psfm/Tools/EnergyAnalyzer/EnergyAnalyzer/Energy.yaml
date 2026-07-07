@@ -1,0 +1,9 @@
+InternalClassType: Variable
+Coordinate3D: [-1,1.85,0]
+CreateIn3D: true
+DataType: string
+Name: Energy
+Origin: a1981a69-0bec-4ca9-ad14-40a91848b7ee
+UUID: fb0e7ece-a09b-49b7-96a0-5d0dc7bf84f8
+$SequenceNumber: 23
+Value: ""

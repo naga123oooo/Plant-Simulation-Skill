@@ -1,0 +1,11 @@
+InternalClassType: DataTable
+Origin: 4a0fd7bf-0e8a-4287-99b6-7ee455d61dc2
+UUID: b81596bf-5223-4f3b-a13d-c299655816e5
+$SequenceNumber: 102
+$CustomAttributes:
+-
+ Name: deleteTmpTables
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747470
+$Data:

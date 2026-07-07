@@ -1,0 +1,25 @@
+InternalClassType: Method
+Coordinate3D: [6,-23,0]
+Name: M_AddUserMenu
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : add User Menu into the AIBot
+ --| Parameter  : o_frame:object
+ --| Return     : 
+ --| Called     : 
+ --| Call       : 
+ --| Date       : 2023.10.25
+ --| Programmer : yizhu@siemens.com
+ ------------------------------------------------------------
+ param o_frame:object
+ 
+ if o_frame = void then return; end
+ if o_frame.InternalClassName /= "Network" then return; end
+ 
+ o_frame.UserMenu := current.TabUserMenu
+ o_frame.UserMenuTitle := "Model Assistants"
+ o_frame.ShowUserMenu := True
+RandomSeed: 1073747251
+UUID: 0e10e814-87ca-4c7e-b4a3-f46690e1f48a
+$SequenceNumber: 2

@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: FinishedCount
+Coordinate3D: [4,-3,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: cc7aa155-1207-46b1-bc04-f32928cbe323
+$SequenceNumber: 40
+$DataType: integer
+Value: 0

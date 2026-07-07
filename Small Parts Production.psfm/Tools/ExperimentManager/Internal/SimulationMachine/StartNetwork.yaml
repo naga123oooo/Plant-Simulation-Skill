@@ -1,0 +1,15 @@
+InternalClassType: Variable
+Comment: |+1
+ Needed in methods:\r
+ 1. StartMachine (at the begiinning of a distributed simulation)\r
+ 2. CheckRemote\r
+ 3. StartReplication
+Coordinate3D: [11.850000000000001,-1.8,0]
+DataType: string
+Font: 2
+HasInitValue: false
+Name: StartNetwork
+Origin: 046a0e5d-c715-42f8-8090-8e60cbe17ce5
+UUID: f91d5b8c-10d4-49a9-a74c-935bdd11ab07
+$SequenceNumber: 3
+Value: ""

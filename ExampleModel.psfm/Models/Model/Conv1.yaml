@@ -1,0 +1,20 @@
+InternalClassType: Conveyor
+Name: Conv1
+Coordinate3D: [5,-8,0]
+AutomaticStop: false
+TransferLengthToObject: false
+Width: 1
+Length: 10
+Speed: 0.1
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: eac69b93-b761-4b5e-a371-d95426a69eb9
+EntranceCtrl: ".Models.Model.OnSensor"
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: 8b765712-c2da-4472-9d11-c4dbeef275f8
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 4dc3c253-06ee-4548-86e8-f92f2b7b9f47
+ $SequenceNumber: 102
+$Predecessors:
+- 88c33202-5962-446f-94c4-039b39aeaaa4

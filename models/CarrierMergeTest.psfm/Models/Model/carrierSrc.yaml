@@ -1,0 +1,16 @@
+InternalClassType: Source
+Name: carrierSrc
+Coordinate3D: [3,-10,0]
+Origin: 290c1326-a7fe-4562-9acc-e33f80b85de0
+UUID: b87ade8f-b6e0-4617-9a20-27eb573bee13
+Interval: 8
+Number: 10
+MUSelection: "Constant"
+Path: b0440895-7c8c-483e-a2fd-f88d79d97b3e   # .MUs.Container (carriers feeding onto the main belt)
+$SequenceNumber: 5
+$Successors:
+-
+ $Succ: 624475ce-9c9a-4d30-8010-68e24566a754
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 90c25d5f-1d93-4181-b78f-f922a0653d6b
+ $SequenceNumber: 103

@@ -1,0 +1,16 @@
+InternalClassType: Frame
+Origin: 955edea6-b121-4e8c-b9af-dae04e80c7db
+ShowDisplayPanels: false
+ShowObjectLabels: false
+ShowObjectNames: true
+UUID: b2c891fa-94ba-4cc6-9074-eb0c8bb89413
+ZoomFactor: 1
+$SequenceNumber: 11
+$GraphicObjects:
+- [R,0,0x0,0,20,20,0,0,0,0]
+- [T,0,0xff0000,0,40,40,"User defined methods",14]
+- [R,0,0xff0000,0,18,11,462,207,1,0]
+- [T,0,0xff0000,0,163,362,"Simulation Machines",14]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

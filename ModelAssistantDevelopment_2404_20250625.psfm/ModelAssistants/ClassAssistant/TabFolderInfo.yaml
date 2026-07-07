@@ -1,0 +1,41 @@
+InternalClassType: DataTable
+Coordinate3D: [12,-13,0]
+Name: TabFolderInfo
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 7bc5ded3-8a76-4ed4-ad2a-0eaffd0f5c66
+$SequenceNumber: 19
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  FontSize: 1
+  MaxXDim: 4
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 10
+  -
+   Index: 1
+   Width: 8
+  -
+   Index: 2
+   Width: 7
+  -
+   Index: 3
+   Width: 13
+  -
+   Index: 4
+   Width: 27
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,5,"Objects","isFolder","isLibrary","Number of nodes","Origin"]
+ Columns:

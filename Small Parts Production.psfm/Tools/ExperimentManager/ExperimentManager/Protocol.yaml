@@ -1,0 +1,40 @@
+InternalClassType: DataTable
+Coordinate3D: [27.35,-24.1,0]
+Name: Protocol
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 65e67562-e911-4bc3-b4da-525f512ade24
+$SequenceNumber: 3
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true
+$Data:
+ Comment: "Overview of all executed experiments and their parametrizations."
+ ShowComment: true
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 4
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 9
+  -
+   Index: 1
+   Width: 11
+  -
+   Index: 2
+   Width: 26
+  -
+   Index: 3
+   Alignment: "Center"
+   Width: 15
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+ ColumnIndex: [string,5,"Experiments","Random Number Seed Values","Static Parameterization","Configuration method","Dynamic Parameterization"]
+ Columns:

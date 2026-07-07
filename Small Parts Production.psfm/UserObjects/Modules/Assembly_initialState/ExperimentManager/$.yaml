@@ -1,0 +1,197 @@
+InternalClassType: Frame
+AxesOrigin: [300,300]
+Coordinate3D: [28.5,13.5,0]
+Label: "ExperimentManager"
+Name: ExperimentManager
+Origin: 3afc9380-c7d9-4b97-b02c-9aab83666ae2
+ShowDisplayPanels: false
+ShowObjectLabels: false
+ShowObjectNames: true
+UUID: b5ecbf9d-de07-4a8c-80ac-f09302a051c0
+ZoomFactor: 1
+$SequenceNumber: 61
+$IconAttributes:
+ CurrIconNo: 0
+$CustomAttributes:
+-
+ Name: Alpha
+ ID: 1
+ $DataType: real
+ Value: 0.099999999999999978
+-
+ Name: ConfLevel
+ ID: 2
+ $DataType: real
+ Value: 90
+-
+ Name: CurrRunNo
+ ID: 3
+ $DataType: integer
+ Value: 10
+-
+ Name: ModelDir
+ ID: 6
+ $DataType: string
+ Value: ""
+-
+ Name: NumRuns
+ ID: 7
+ $DataType: integer
+ Value: 10
+-
+ Name: Save_model
+ ID: 9
+ $DataType: boolean
+ Value: false
+-
+ Name: Savefile
+ ID: 10
+ $DataType: string
+ Value: "SimulationRun"
+-
+ Name: SaveHTMLatEnd
+ ID: 11
+ $DataType: boolean
+ Value: false
+-
+ Name: DistrSimAvailable
+ ID: 12
+ $DataType: boolean
+ Value: true
+-
+ Name: startExp
+ ID: 13
+ $DataType: method
+ RandomSeed: 1073746742
+-
+ Name: UsingRules
+ ID: 15
+ $DataType: boolean
+ Value: false
+-
+ Name: UsingTables
+ ID: 16
+ $DataType: boolean
+ Value: true
+-
+ Name: UsingRemote
+ ID: 18
+ $DataType: boolean
+ Value: false
+-
+ Name: RemoteLicType
+ ID: 19
+ $DataType: string
+ Value: "Professional"
+-
+ Name: RemoteLowerPrio
+ ID: 20
+ $DataType: boolean
+ Value: true
+-
+ Name: TotalRuns
+ ID: 21
+ $DataType: integer
+ Value: 0
+-
+ Name: recogDataType
+ ID: 22
+ $DataType: method
+ RandomSeed: 1073746741
+-
+ Name: OK_input
+ ID: 23
+ $DataType: boolean
+ Value: true
+-
+ Name: OK_output
+ ID: 24
+ $DataType: boolean
+ Value: true
+-
+ Name: OnOpen
+ ID: 28
+ $DataType: method
+ RandomSeed: 1073746740
+-
+ Name: MailReceiver
+ ID: 29
+ $DataType: string
+ Value: ""
+-
+ Name: MailServer
+ ID: 30
+ $DataType: string
+ Value: ""
+-
+ Name: MailAtEnd
+ ID: 31
+ $DataType: boolean
+ Value: false
+-
+ Name: ApplyDialog
+ ID: 33
+ $DataType: method
+ RandomSeed: 1073746739
+-
+ Name: compareWithDelta
+ ID: 36
+ $DataType: method
+ RandomSeed: 1073746738
+-
+ Name: CurrentTaskNo
+ ID: 38
+ $DataType: integer
+ Value: 0
+-
+ Name: NumExp
+ ID: 49
+ $DataType: integer
+ Value: 11
+-
+ Name: OnCreate
+ ID: 52
+ $DataType: method
+ RandomSeed: 1073746737
+-
+ Name: UserConfigMethodTemplate
+ ID: 54
+ $DataType: method
+ RandomSeed: 1073746736
+-
+ Name: UserSeedValueMethodTemplate
+ ID: 55
+ $DataType: method
+ RandomSeed: 1073746735
+-
+ Name: UserEvalMethodTemplate
+ ID: 57
+ $DataType: method
+ RandomSeed: 1073746734
+-
+ Name: prepareReport
+ ID: 58
+ $DataType: method
+ RandomSeed: 1073746733
+-
+ Name: IsRunning
+ ID: 65
+ $DataType: boolean
+ Value: false
+-
+ Name: isSimulationMachine
+ ID: 68
+ $DataType: boolean
+ Value: false
+-
+ Name: setNumberformat
+ ID: 70
+ $DataType: method
+ RandomSeed: 1073748309
+$GraphicObjects:
+- [R,0,0x0,0,360,340,0,0,0,0]
+- [R,0,0x0,0,360,320,400,220,2,0]
+$RepresentationArea: [0,0,0,0]
+$ShowConnections: true
+$ShowComment: true
+$ShowGrid: true

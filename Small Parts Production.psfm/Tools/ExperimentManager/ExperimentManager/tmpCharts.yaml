@@ -1,0 +1,50 @@
+InternalClassType: DataTable
+Coordinate3D: [56.150000000000006,-8,0]
+Name: tmpCharts
+Origin: a5dd1957-09ad-4de3-bba9-34469367edb1
+UUID: 8bcc10d1-3423-49bd-94ed-2551d6fd0051
+$SequenceNumber: 83
+$IconAttributes:
+ Matrix: [1,0,0,1]
+ ChangedScaling: true
+$CustomAttributes:
+-
+ Name: removeTmpCharts
+ ID: 1
+ DataType: method
+ RandomSeed: 194
+ Value: |+1
+  -- called by:_resetReport,_prepareReport
+  for var j := tmpCharts.yDim downto 1 
+  	if tmpCharts[1,j] /= void 
+  		tmpCharts[1,j].deleteObject
+  	end
+  next
+  tmpCharts.delete
+$Data:
+ Comment: ~
+ ListFormat:
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 1
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+  -
+   Index: 1
+   DataType: object
+   Width: 45
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+  CellFormat:
+  -
+   Index: 1
+   Rows:
+   -
+    Index: 3
+    FontColor: 0x0
+ Columns:

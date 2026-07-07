@@ -1,0 +1,23 @@
+InternalClassType: Method
+Coordinate3D: [32,-22,0]
+Name: M_StartClient
+Origin: 8559a71e-ead4-4b96-be10-aab9e87712f2
+Program: |+1
+ ------------------------------------------------------------
+ --| Function   : configure and switch on the client socket (copy source side)
+ --| Parameter  : -
+ --| Return     : -
+ --| Called     : dialog / console
+ --| Call       : -
+ --| Date       : 2026.06.07
+ --| Programmer : ModelSyncCopy
+ ------------------------------------------------------------
+ current.SocketClient.On := false
+ current.SocketClient.ServerSocket := false
+ current.SocketClient.Host := current.ServerHost
+ current.SocketClient.Port := current.ServerPort
+ current.SocketClient.On := true
+ current.LastError := to_str("Client connected to ", current.ServerHost, ":", current.ServerPort)
+RandomSeed: 1073747619
+UUID: a7c1e2d0-1111-4a01-9004-00000000000a
+$SequenceNumber: 19

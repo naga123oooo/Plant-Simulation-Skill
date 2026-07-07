@@ -1,0 +1,45 @@
+InternalClassType: DataTable
+Coordinate3D: [22,-25,0]
+Name: TabModelRootInfo
+Origin: b62b7a14-6be4-4aa5-946c-c30533af69d3
+UUID: 480aecc3-1a70-46a1-ac10-7456faf61a3a
+$SequenceNumber: 16
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnIndexContents: false
+  ColumnWidth: 20
+  DataType: string
+  FontSize: 1
+  MaxXDim: 4
+  RowIndex: true
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 0
+   Hidden: false
+   Width: 10
+  -
+   Index: 1
+   Width: 8
+  -
+   Index: 2
+   Width: 7
+  -
+   Index: 3
+   Width: 13
+  -
+   Index: 4
+   Width: 27
+  RowFormat:
+  -
+   Index: 0
+   Hidden: false
+   DataType: string
+   FastIndexAccess: true
+ ColumnIndex: [string,5,"Objects","isFolder","isLibrary","Number of nodes","Origin"]
+ Columns:
+ - [0,string,12,"MaterialFlow","Fluids","Resources","InformationFlow","UserInterface","MUs","UserObjects","Tools","Models","NewFolder","ModelAssistants","DefaultModel"]
+ - [1,string,12,"true","true","true","true","true","true","true","true","true","true","true","true"]
+ - [2,string,12,"false","false","false","false","false","false","false","false","false","false","true","false"]
+ - [3,string,12,"24","9","11","14","11","4","2","5","17","12","9","4"]

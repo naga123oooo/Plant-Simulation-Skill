@@ -1,0 +1,11 @@
+InternalClassType: AttributeExplorer
+Origin: bae174bc-b579-42c2-be2b-827f51f388e3
+UUID: 4c260882-1c84-4dc7-833b-4454ee9053e7
+$SequenceNumber: 86
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747138
+$ColumnWidths: [1,15]
