@@ -22,7 +22,8 @@ $rc.SetNoMessageBox($true)        # suppress dialogs (autoexec may open one)
 $rc.SetVisible($false)            # headless
 $rc.SetSuppressStartOf3D($true)
 $rc.SetSuppressOpenGL($true)
-try { $rc.SetTrustModels($true) } catch {}   # avoid the trust prompt
+# Only after reviewing the model's embedded SimTalk/Python:
+try { $rc.SetTrustModels($true) } catch {}
 $rc.LoadModel("D:\...\Model.psfm\`$.spp")     # NOTE: escape $ as `$ in PowerShell
 $res = $rc.ExecuteSimTalk("->integer; return 2+3")   # returns "5"
 $rc.CloseModel(); $rc.Quit()
@@ -30,6 +31,13 @@ $rc.CloseModel(); $rc.Quit()
 
 Other useful members: `$rc.GetValue(path)`, `$rc.SetValue(path, val)`,
 `$rc.StartSimulation(path)`, `$rc.IsSimulationRunning()`, `$rc.ResetSimulation(path)`.
+
+### Trust boundary
+
+Loading a model can execute embedded SimTalk or Python. The portable scripts do
+**not** call `SetTrustModels(true)` unless `-TrustModel` is supplied. Use that switch
+only for reviewed local models and fixtures; do not use it to silence the trust
+boundary for downloaded or unreviewed models.
 
 ## Running a simulation (and the RealTime trap)
 
@@ -57,7 +65,8 @@ and warns if RealTime is still true:
 
 ```powershell
 powershell -File run_sim.ps1 -Model "...\`$.spp" -End "8:00:00" `
-    -Probe ".Models.Model.Drain.StatNumIn",".Models.Model.F0.nLoaded"
+    -Probe ".Models.Model.Drain.StatNumIn",".Models.Model.F0.nLoaded" `
+    -Assert ".Models.Model.Drain.StatNumIn > 0"
 ```
 
 ## ExecuteSimTalk — the return-type rule
@@ -77,6 +86,16 @@ $rc.ExecuteSimTalk(".Models.Model.S1.ProcTime := 30")            # statement (no
 - Quoting: inside a PowerShell double-quoted string, escape inner `"` as `` `" ``
   (backtick-quote). Or use a here-string (`@' ... '@`) for big SimTalk blocks.
 
+Use the assertion flags instead of visually inspecting output:
+
+```powershell
+powershell -File scripts/run_simtalk.ps1 -Model "...\`$.spp" `
+  -SimTalk "->string; return .Models.Model.MyMethod" `
+  -RequireNonEmpty -ExpectedRegex '^OK:' -TrustModel
+```
+
+COM exceptions, failed assertions, and required-but-empty results return exit code 1.
+
 ## Error-code decoder
 
 | HRESULT | Meaning | Usual cause |
@@ -84,6 +103,9 @@ $rc.ExecuteSimTalk(".Models.Model.S1.ProcTime := 30")            # statement (no
 | `-2147417851` `RPC_E_SERVERFAULT` "server threw an exception" | LoadModel/SimTalk faulted | bad YAML `Origin` UUID, duplicate var, bad block-scalar indentation |
 | `-2147023170` `RPC_E_SERVERFAULT` "remote procedure call failed" | engine crashed/disconnected | severe model fault; often a follow-on of the above |
 | value returned is empty when you expected one | **silent method break** | reserved var (`root`/`ref`), duplicate var, invalid type decl, mid-loop abort — see gotchas.md |
+
+Some dangling `Origin` values do not throw: Plant loads the model but silently omits
+the affected object. Catch these with `validate_psfm.ps1` and an `existsObject` probe.
 
 To localize a LoadModel failure, **bisect**: move suspect object `.yaml` files out
 of the `.psfm` folder, reload, add back. (The model loads by scanning the folder, so
@@ -93,7 +115,8 @@ removing a file just drops that object.)
 
 Every behavior gets a self-contained script that loads the model, exercises the
 method via `ExecuteSimTalk`, asserts on the *result*, and prints `RESULT: PASS` or
-`RESULT: FAIL`. See [../scripts/test_template.ps1](../scripts/test_template.ps1).
+`RESULT: FAIL`. Start from
+[../templates/com-functional-test.ps1](../templates/com-functional-test.ps1).
 Keep them in a `scripts/` folder and run the whole suite after each change:
 
 ```powershell
@@ -122,5 +145,10 @@ processes** (distinct `GetCurrentProcessId`). To test cross-instance transfer:
   thrown" = success; there is no readable open-state to assert.
 - Always `CloseModel()` + `Quit()` in a `finally` and `ReleaseComObject` so the
   Plant process doesn't linger and lock the model folder.
-- The model folder can be locked by a crashed prior run — kill stray
-  `PlantSimulation.exe` if `LoadModel` blocks.
+- The model folder can be locked by a crashed prior run. Identify and terminate only
+  the process created by the failed test; never kill every Plant Simulation process.
+
+If Windows blocks a local script under the current execution policy, use a signed or
+unblocked script. Where organizational policy permits, a process-scoped invocation
+such as `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...` affects only
+that child PowerShell process and does not change machine policy.

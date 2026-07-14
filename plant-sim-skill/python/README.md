@@ -1,4 +1,17 @@
-# Python COM harness (`psim.py`)
+# Python helpers
+
+## Static `.psfm` tools (standard library only)
+
+- `resolve_inherited.py` resolves any YAML attribute through the `Origin` chain.
+- `analyze_model.py` reports frames, resolved settings/geometry, connections, controls,
+  carrier cycles, and Track/embedded-Transporter mechanisms.
+- `compare_layout.py` matches two direct frames by object name and compares resolved
+  types, positions (with an optional uniform translation), frame `AxesOrigin` for
+  identity-layout checks, Conveyor/Track segments, and lengths.
+
+These tools never start Plant Simulation and do not require `pywin32`.
+
+## Python COM harness (`psim.py`)
 
 Drive Plant Simulation headless from Python via the RemoteControl COM interface — the
 same automation the PowerShell scripts use, for when you want Python (multi-process
@@ -14,8 +27,8 @@ orchestration, KPI analysis, comparing two models in one script).
 ```powershell
 py psim.py version
 py psim.py validate "D:\path\Model.psfm\$.spp"
-py psim.py run      "D:\path\Model.psfm\$.spp" "->integer; return version"
-py psim.py sim      "D:\path\Model.psfm\$.spp" --frame .Models.Model --end 24:00:00 --drain Drain
+py psim.py --trust-model run "D:\path\Model.psfm\$.spp" "->integer; return version"
+py psim.py --trust-model sim "D:\path\Model.psfm\$.spp" --frame .Models.Model --end 24:00:00 --drain Drain
 ```
 
 > The `$` in `$.spp` is a normal character to Python, but **PowerShell** will try to
@@ -26,15 +39,18 @@ py psim.py sim      "D:\path\Model.psfm\$.spp" --frame .Models.Model --end 24:00
 
 ```python
 from psim import PlantSim
-with PlantSim() as ps:                       # SetNoMessageBox/Visible(false)/etc. applied
+with PlantSim(trust_model=True) as ps:       # only for reviewed/local model code
     ps.load(r"D:\models\MyLine.psfm\$.spp")
-    print(ps.int("->integer; return version") if False else ps.int("version"))
+    print(ps.int("version"))
     ps.simulate(".Models.Model", "24:00:00") # Realtime off, reset, StartSimulation, poll
     print("throughput:", ps.int(".Models.Model.Drain.StatNumIn"))
 ```
 
 Helpers: `st(code)` (raw SimTalk; value-returning code needs `->type;`), `int/real/str`
 (typed reads), `simulate(frame, end)` (returns True if it finished), `load`/`close`.
+
+Loading a model can execute embedded SimTalk or Python. Trust is opt-in in both the
+library and CLI; do not pass `trust_model=True`/`--trust-model` for an unreviewed model.
 
 ## The golden rule still applies
 

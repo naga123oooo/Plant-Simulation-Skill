@@ -2,7 +2,7 @@
 # Variable and a Method that uses it) is serialized to a string, sent over a socket to a
 # second process, rebuilt, and the COPIED METHOD is executed there - returning the right value.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $port = 30066
 function New-RC {

@@ -24,7 +24,7 @@ are **not callable in the session where it was installed** — **restart Claude 
 ## Using it for the model comparison (after restart)
 
 1. Launch Plant Simulation (it's installed; the same one COM drives).
-2. Open `Small Parts Production.psfm` and `models\NewAssembly.psfm`.
+2. Open `models\Small Parts Production.psfm` and `models\NewAssembly.psfm`.
 3. Ask the agent to screenshot each frame and compare the layouts / station dialogs,
    then adjust `NewAssembly` YAML and re-validate over COM
    (`plant-sim-skill/python/psim.py`).

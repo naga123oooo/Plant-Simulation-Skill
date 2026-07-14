@@ -1,6 +1,6 @@
 # SPIKE v6: pin down loadObjectAs path format (writeObject + wrap already proven).
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $raw = (Join-Path $env:TEMP "msc_loadtest.psobj")
 $fwd = $raw.Replace('\','/')
 $dbl = $raw.Replace('\','\\')

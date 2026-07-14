@@ -3,7 +3,7 @@
 # engineering features: conveyor geometry, a conveyor entry sensor, inter-object
 # control methods (entrance counter + exit routing to scrap), and a live output chart.
 $ErrorActionPreference = "Stop"
-$Model  = "D:\Plant Simulation Skill\ExampleModel.psfm\`$.spp"
+$Model  = "D:\Plant Simulation Skill\models\ExampleModel.psfm\`$.spp"
 $ProgID = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 
 Get-Process -Name "PlantSimulation*" -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }

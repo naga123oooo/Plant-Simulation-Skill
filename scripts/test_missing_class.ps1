@@ -1,7 +1,7 @@
 # Phase 2: missing-class guard. Hand-craft a payload with one bogus class (O record) plus a
 # valid method; apply must build the rest and report missing=1 with the class path.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false); $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)

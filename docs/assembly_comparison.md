@@ -11,7 +11,7 @@ demo. Both runs are headless over **Python COM** (`plant-sim-skill/python/psim.p
 >
 > **How the layout (incl. the curved track) was matched.** The live frame YAML omits most
 > positions, but the model's **module snapshot**
-> (`Small Parts Production.psfm/UserObjects/Modules/Assembly_initialState/`) has every
+> (`models/Small Parts Production.psfm/UserObjects/Modules/Assembly_initialState/`) has every
 > object's real `Coordinate3D` and every conveyor's `Length` + **`$CurveSegments`** (the
 > curved track). Those were read and written **verbatim** onto from-scratch objects — with
 > a uniform `+10 X / −9 Y` offset on `Coordinate3D` only (the module is centered; a fresh
@@ -56,7 +56,7 @@ demo. Both runs are headless over **Python COM** (`plant-sim-skill/python/psim.p
 
 ## What was compared
 
-| | `Small Parts Production.psfm` → `Assembly1` | `models/NewAssembly.psfm` |
+| | `models/Small Parts Production.psfm` → `Assembly1` | `models/NewAssembly.psfm` |
 |---|---|---|
 | Origin | Siemens reference demo | authored from scratch via the skill |
 | Objects (frame nodes) | 113 | 23 |

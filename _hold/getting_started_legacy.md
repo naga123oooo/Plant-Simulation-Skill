@@ -3,7 +3,8 @@
 ## What is this project?
 
 A Claude Code **skill** for expert Plant Simulation and SimTalk 2.0 assistance.
-The skill is defined in [`skill/skill.md`](../skill/skill.md).
+The archived skill is defined in
+[`skill_legacy_v1/skill.md`](skill_legacy_v1/skill.md).
 
 ## Directory Map
 

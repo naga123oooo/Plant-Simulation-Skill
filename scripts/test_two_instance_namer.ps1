@@ -2,7 +2,7 @@
 # into a brand-new model (instance B) via writeObject/loadObjectAs, then prove Namer
 # performs its batch-rename function in B.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $tmp  = Join-Path $env:TEMP "namer_transfer.psobj"
 
 function New-RC {

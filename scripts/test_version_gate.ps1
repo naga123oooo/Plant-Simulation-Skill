@@ -2,7 +2,7 @@
 # A dialog is duplicated only when target version >= source version; if the source is NEWER than the
 # target, the dialog is skipped (a lower Plant can't safely accept a higher-version dialog object).
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false); $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)

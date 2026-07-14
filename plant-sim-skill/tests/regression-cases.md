@@ -37,10 +37,13 @@ Expected behavior:
 ## R4 - Bad Program Block Indentation
 
 Prompt:
-> I pasted a Method YAML with `Program: |+1`, but some body lines have two spaces.
+> I pasted a Method YAML with `Program: |+1`, but one top-level body line starts at
+> column 0 while nested lines have additional indentation.
 
 Expected behavior:
-- Requires exactly one leading space per SimTalk body line under `Program: |+1`.
+- Requires at least the one YAML indentation space on every nonblank body line.
+- Preserves additional SimTalk indentation inside `if`/loop blocks instead of
+  flattening every line to exactly one space.
 - Fixes indentation and validates load plus method return.
 
 ## R5 - Origin UUID From Another Model
@@ -81,3 +84,17 @@ Prompt:
 Expected behavior:
 - Adds `$Data:` even when the table is empty.
 - Revalidates with `com_validate.ps1`.
+
+## R9 - WorkerPool Count Before Simulation Start
+
+Prompt:
+> WorkerPool.NumMU is zero after LoadModel and ResetSimulation, so no Worker was
+> created. Is the Worker configuration broken?
+
+Expected behavior:
+- Does not treat WorkerPool.NumMU as a total Worker count; it only counts Workers
+  currently idle inside the pool.
+- Explains that WorkersToCreate is applied when simulation starts, not at bare load
+  or reset.
+- After StartSimulation, checks the Worker class NumChildren for total instances and
+  verifies production actually depends on the requested service.

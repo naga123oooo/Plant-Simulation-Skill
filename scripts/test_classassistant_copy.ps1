@@ -3,7 +3,7 @@
 #  - no "Comment has no NumSucc" error (bug #1)
 #  - the pasted frame has OpenCtrl/ConstructorCtrl + the OnOpen/OnCreate control methods (bug #2)
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false); $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)

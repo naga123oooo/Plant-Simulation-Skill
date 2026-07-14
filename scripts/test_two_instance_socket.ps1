@@ -3,7 +3,7 @@
 # string and sends it over a TCP socket; instance B's server receives, parses, and rebuilds
 # the objects. No loadObject / no shared file - pure socket string transport.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $port = 30044
 

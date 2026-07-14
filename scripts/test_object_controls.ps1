@@ -2,7 +2,7 @@
 # Key check: the copied Station's EntranceCtrl must reference the COPIED method (rebased into the
 # clone), not the original source method.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false); $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)

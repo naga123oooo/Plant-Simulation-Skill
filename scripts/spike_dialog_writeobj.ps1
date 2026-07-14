@@ -1,7 +1,7 @@
 # SPIKE v3: find the copy/move API (to wrap a dialog in a frame) + validate frame writeObject round-trip.
 # Paths are backslash-escaped for SimTalk literals via .Replace('\','\\').
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $ff = Join-Path $env:TEMP "msc_wrap.psobj"
 $ffE = $ff.Replace('\','\\')
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"

@@ -12,34 +12,64 @@ param(
   [string]$Drain   = "Drain",
   [int]$MinThroughput = 1,
   [string]$EndTime = "24:00:00",
-  [string]$ProgID  = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
+  [int]$TimeoutSec = 120,
+  [string]$ProgID  = "Tecnomatix.PlantSimulation.RemoteControl.24.4",
+  [switch]$TrustModel
 )
 
 $ErrorActionPreference = "Stop"
 
-Get-Process -Name "PlantSimulation*" -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch {} }
-Start-Sleep -Milliseconds 400
-$rc = New-Object -ComObject $ProgID
-$rc.SetNoMessageBox($true); $rc.SetVisible($false)
-$rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)
-try { $rc.SetTrustModels($true) } catch {}
-function ST($c){ try { return "" + $rc.ExecuteSimTalk($c) } catch { return "ERR:$($_.Exception.Message)" } }
+$rc = $null
+$exit = 1
+function Invoke-SimTalk([string]$Code) {
+  $value = $rc.ExecuteSimTalk($Code)
+  if ($null -eq $value) { return "" }
+  return "" + $value
+}
 
 try {
+  if (-not (Test-Path -LiteralPath $Model)) { throw "Model entry point not found: $Model" }
+  $rc = New-Object -ComObject $ProgID
+  $rc.SetNoMessageBox($true); $rc.SetVisible($false)
+  $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)
+  if ($TrustModel) { try { $rc.SetTrustModels($true) } catch {} }
   $rc.LoadModel($Model)
 
-  # 1) Topology: can we walk from the source to the named drain via succ(1..n)?
-  $reach = ST "->string; var o:object := $Frame.$Source; var s:string := o.Name; var n:integer := 0; while o.NumSucc >= 1 and n < 50; o := o.succ(1); s := to_str(s, `">`", o.Name); n += 1; if o.Name = `"$Drain`" then n := 999 end; end; return s"
-  $reachOK = ($reach -match (">{0}$" -f [regex]::Escape($Drain))) -or ($reach -match (">{0}>" -f [regex]::Escape($Drain)))
+  # 1) Topology: breadth-first traversal follows ALL successors, not only succ(1).
+  $queue = New-Object 'System.Collections.Generic.Queue[string]'
+  $visited = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+  $names = New-Object 'System.Collections.Generic.List[string]'
+  $queue.Enqueue("$Frame.$Source")
+  $reachOK = $false
+  while ($queue.Count -gt 0 -and $visited.Count -lt 500) {
+    $objPath = $queue.Dequeue()
+    if (-not $visited.Add($objPath)) { continue }
+    $name = Invoke-SimTalk "->string; return $objPath.Name"
+    $names.Add($name)
+    if ($name -ceq $Drain) { $reachOK = $true; break }
+    $numSucc = [int](Invoke-SimTalk "->integer; return $objPath.NumSucc")
+    for ($i = 1; $i -le $numSucc; $i++) {
+      $succPath = Invoke-SimTalk "->string; return to_str($objPath.succ($i))"
+      if ([string]::IsNullOrWhiteSpace($succPath)) { throw "Empty successor path at $objPath.succ($i)." }
+      $queue.Enqueue($succPath)
+    }
+  }
+  $reach = $names -join ">"
 
-  # 2) Run one simulated day.
-  ST "->boolean; $Frame.EventController.Realtime := false; $Frame.EventController.End := str_to_time(`"$EndTime`"); return true" | Out-Null
-  $rc.StartSimulation("$Frame.EventController")
-  $n = 0; while ($rc.IsSimulationRunning() -and $n -lt 600) { Start-Sleep -Milliseconds 500; $n++ }
+  # 2) Run for the requested simulated duration.
+  $ec = "$Frame.EventController"
+  Invoke-SimTalk "$ec.RealTime := false; $ec.End := str_to_time(`"$EndTime`")" | Out-Null
+  $rc.ResetSimulation($ec)
+  Invoke-SimTalk "$ec.RealTime := false" | Out-Null
+  $rt = Invoke-SimTalk "->string; return to_str($ec.RealTime)"
+  if ($rt -notmatch '^(?i:false)$') { throw "RealTime is [$rt], expected false." }
+  $rc.StartSimulation($ec)
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  while ($rc.IsSimulationRunning() -and $sw.Elapsed.TotalSeconds -lt $TimeoutSec) { Start-Sleep -Milliseconds 200 }
   $ended = -not $rc.IsSimulationRunning()
 
   # 3) Throughput at the drain.
-  $thru = [int](ST "->integer; return $Frame.$Drain.StatNumIn")
+  $thru = [int](Invoke-SimTalk "->integer; return $Frame.$Drain.StatNumIn")
 
   $ok = $reachOK -and $ended -and ($thru -ge $MinThroughput)
 
@@ -48,13 +78,15 @@ try {
   Write-Host "ended      : $ended"
   Write-Host "throughput : $Drain.StatNumIn = $thru (min $MinThroughput)"
   Write-Host "----------------------------------------"
-  if ($ok) { Write-Host "RESULT: PASS - model wired source->drain and produced $thru units/day"; $exit = 0 }
+  if ($ok) { Write-Host "RESULT: PASS - model wired source->drain and produced $thru units by $EndTime"; $exit = 0 }
   else     { Write-Host "RESULT: FAIL - reach=$reachOK ended=$ended thru=$thru"; $exit = 1 }
 } catch {
   Write-Host "RESULT: FAIL (exception) - $($_.Exception.Message)"; $exit = 1
 } finally {
-  try { $rc.CloseModel() } catch {}
-  try { $rc.Quit() } catch {}
-  [System.Runtime.InteropServices.Marshal]::ReleaseComObject($rc) | Out-Null
+  if ($rc -ne $null) {
+    try { $rc.CloseModel() } catch {}
+    try { $rc.Quit() } catch {}
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($rc) | Out-Null
+  }
 }
 exit $exit

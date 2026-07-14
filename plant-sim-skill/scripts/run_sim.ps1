@@ -13,47 +13,65 @@
 #       -Probe ".Models.Model.Drain.StatNumIn" -Probe ".Models.Model.F0.nLoaded"
 #
 # Each -Probe is a SimTalk expression (no '->' needed; it is wrapped as '->string; return to_str(<expr>)').
+# Each -Assert is a boolean SimTalk expression. Any false assertion fails the run.
 param(
   [Parameter(Mandatory=$true)][string]$Model,
   [string]$End = "24:00:00",
   [string]$EventController = ".Models.Model.EventController",
   [string[]]$Probe = @(),
+  [string[]]$Assert = @(),
   [int]$TimeoutSec = 120,
-  [string]$ProgID = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
+  [string]$ProgID = "Tecnomatix.PlantSimulation.RemoteControl.24.4",
+  [switch]$TrustModel
 )
 $ErrorActionPreference = "Stop"
 $rc = $null
-function ST($c){ try { return "" + $rc.ExecuteSimTalk($c) } catch { return "ERR:$($_.Exception.Message)" } }
+$exit = 1
+function Invoke-SimTalk([string]$Code) {
+  $value = $rc.ExecuteSimTalk($Code)
+  if ($null -eq $value) { return "" }
+  return "" + $value
+}
 try {
+  if (-not (Test-Path -LiteralPath $Model)) { throw "Model entry point not found: $Model" }
   $rc = New-Object -ComObject $ProgID
   $rc.SetNoMessageBox($true); $rc.SetVisible($false)
   $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)
-  try { $rc.SetTrustModels($true) } catch {}
+  if ($TrustModel) { try { $rc.SetTrustModels($true) } catch {} }
   $rc.LoadModel($Model)
   Write-Host "[sim] LoadModel OK"
 
   # 1) force full speed + set End, 2) reset, 3) RE-ASSERT full speed (reset can revert it)
-  ST "$EventController.RealTime := false; $EventController.End := str_to_time(`"$End`")" | Out-Null
+  Invoke-SimTalk "$EventController.RealTime := false; $EventController.End := str_to_time(`"$End`")" | Out-Null
   $rc.ResetSimulation($EventController)
-  ST "$EventController.RealTime := false" | Out-Null
-  $rt = ST "->string; return to_str($EventController.RealTime)"
-  if ($rt -ne "false") { Write-Host "[sim] WARNING: RealTime is '$rt' (expected false) - run may crawl" }
+  Invoke-SimTalk "$EventController.RealTime := false" | Out-Null
+  $rt = Invoke-SimTalk "->string; return to_str($EventController.RealTime)"
+  if ($rt -notmatch '^(?i:false)$') { throw "RealTime is [$rt], expected false." }
 
   $rc.StartSimulation($EventController)
   $sw = [Diagnostics.Stopwatch]::StartNew()
   while ($rc.IsSimulationRunning() -and $sw.Elapsed.TotalSeconds -lt $TimeoutSec) { Start-Sleep -Milliseconds 200 }
   $ended = -not $rc.IsSimulationRunning()
-  $simtime = ST "->string; return to_str($EventController.SimTime)"
+  $simtime = Invoke-SimTalk "->string; return to_str($EventController.SimTime)"
   Write-Host ("[sim] ended={0}  wall={1}s  SimTime={2}" -f $ended, [math]::Round($sw.Elapsed.TotalSeconds,1), $simtime)
-  if (-not $ended) { Write-Host "[sim] NOTE: hit -TimeoutSec $TimeoutSec before End; raise it or check RealTime above" }
+  if (-not $ended) { throw "Simulation exceeded -TimeoutSec $TimeoutSec before End." }
 
-  # split on commas so a comma-joined array (e.g. passed through a nested `powershell -File`)
-  # still shows one result per probe. Keep each -Probe a single expression (no top-level commas).
-  $probes = @(); foreach ($p in $Probe) { $probes += ($p -split ',') }
-  foreach ($p in $probes) { $p = $p.Trim(); if ($p) { Write-Host ("  {0,-42} = {1}" -f $p, (ST "->string; return to_str($p)")) } }
-  if ($ended) { Write-Host "RESULT: PASS" } else { Write-Host "RESULT: INCOMPLETE" }
+  foreach ($p in $Probe) {
+    $p = $p.Trim()
+    if ($p) { Write-Host ("  {0,-42} = {1}" -f $p, (Invoke-SimTalk "->string; return to_str($p)")) }
+  }
+  foreach ($a in $Assert) {
+    $a = $a.Trim()
+    if (-not $a) { continue }
+    $actual = Invoke-SimTalk "->boolean; return ($a)"
+    if ($actual -notmatch '^(?i:true)$') { throw "Assertion failed: [$a] returned [$actual]." }
+    Write-Host "[assert] PASS: $a"
+  }
+  Write-Host "RESULT: PASS"
+  $exit = 0
 } catch {
   Write-Host "RESULT: FAIL (exception) - $($_.Exception.Message)"
+  $exit = 1
 } finally {
   if ($rc -ne $null) {
     try { $rc.CloseModel() } catch {}
@@ -61,3 +79,4 @@ try {
     [System.Runtime.InteropServices.Marshal]::ReleaseComObject($rc) | Out-Null
   }
 }
+exit $exit

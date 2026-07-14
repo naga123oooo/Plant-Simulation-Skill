@@ -5,18 +5,23 @@ $ErrorActionPreference = "Stop"
 
 $Model = "__MODEL_FOLDER_PATH__\`$.spp"
 $ProgID = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
+$TrustModel = $false  # Set true only for reviewed/local model code.
 
-$rc = New-Object -ComObject $ProgID
-$rc.SetNoMessageBox($true); $rc.SetVisible($false)
-$rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)
-try { $rc.SetTrustModels($true) } catch {}
+$rc = $null
+$exit = 1
 
 function Invoke-SimTalk($code) {
-  try { return "" + $rc.ExecuteSimTalk($code) }
-  catch { return "ERR:$($_.Exception.Message)" }
+  $value = $rc.ExecuteSimTalk($code)
+  if ($null -eq $value) { return "" }
+  return "" + $value
 }
 
 try {
+  if (-not (Test-Path -LiteralPath $Model)) { throw "Model entry point not found: $Model" }
+  $rc = New-Object -ComObject $ProgID
+  $rc.SetNoMessageBox($true); $rc.SetVisible($false)
+  $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)
+  if ($TrustModel) { try { $rc.SetTrustModels($true) } catch {} }
   $rc.LoadModel($Model)
 
   # SETUP: create/reset fixture state if needed.
@@ -28,12 +33,15 @@ try {
   # ASSERT: keep this deterministic and narrow.
   $ok = (__POWERSHELL_ASSERTION__)
 
-  if ($ok) { Write-Host "RESULT: PASS - __PASS_MESSAGE__" }
-  else { Write-Host "RESULT: FAIL - expected __EXPECTED__, got [$got]" }
+  if ($ok) { Write-Host "RESULT: PASS - __PASS_MESSAGE__"; $exit = 0 }
+  else { Write-Host "RESULT: FAIL - expected __EXPECTED__, got [$got]"; $exit = 1 }
 } catch {
-  Write-Host "RESULT: FAIL (exception) - $($_.Exception.Message)"
+  Write-Host "RESULT: FAIL (exception) - $($_.Exception.Message)"; $exit = 1
 } finally {
-  try { $rc.CloseModel() } catch {}
-  try { $rc.Quit() } catch {}
-  [System.Runtime.InteropServices.Marshal]::ReleaseComObject($rc) | Out-Null
+  if ($rc -ne $null) {
+    try { $rc.CloseModel() } catch {}
+    try { $rc.Quit() } catch {}
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($rc) | Out-Null
+  }
 }
+exit $exit

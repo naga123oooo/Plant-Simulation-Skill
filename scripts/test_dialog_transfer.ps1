@@ -2,7 +2,7 @@
 # ClassAssistant (2 dialogs: DialogClassAssistant + DialogBsc); verify dialogs exist, callback
 # program survived, and the copied dialog opens without error.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false); $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)

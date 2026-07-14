@@ -1,7 +1,7 @@
 # Source Materials Catalog
 
 Local authoritative sources this skill is built on. Paths are relative to the project root
-(`D:\Simulation Software`).
+(`D:\Plant Simulation Skill`).
 
 | ID | Type | Source | Path | How to use |
 |----|------|--------|------|-----------|
@@ -11,7 +11,7 @@ Local authoritative sources this skill is built on. Paths are relative to the pr
 | SRC-4 | MD | Help study / page map | `references/plant-simulation-help-study.md` | Human notes on SRC-1's chapter layout; basis for `help_pdf_index.md`. |
 | SRC-5 | MD | COM validation log | `references/com-validation-log.md` | Real COM open/validate runs; ProgID `Tecnomatix.PlantSimulation.RemoteControl.25.4`. |
 | SRC-6 | MD | Reference index | `references/reference-index.md` | Original index stub. |
-| SRC-7 | model (YAML) | **User's Model Assistant toolkit** | `ModelAssistantDevelopment_2404_20250625.psfm/` | Real SimTalk + Python. Curated → [`model_assistant_tool.md`](model_assistant_tool.md) and [`simtalk_house_style.md`](simtalk_house_style.md). Read individual `*.yaml` (`Program:`/`PythonCode:` fields) for examples. |
+| SRC-7 | model (YAML) | **User's Model Assistant toolkit** | `models/ModelAssistantDevelopment_2404_20250625.psfm/` | Real SimTalk + Python. Curated → [`model_assistant_tool.md`](model_assistant_tool.md) and [`simtalk_house_style.md`](simtalk_house_style.md). Read individual `*.yaml` (`Program:`/`PythonCode:` fields) for examples. |
 | SRC-8 | PPTX | Model Assistant intro (CN & EN) | `references/Model Assistant Help Notes (CN & EN)_20240925.pptx` | Per-assistant UI/feature reference. |
 | SRC-9 | PPTX | "Revolutionize modeling workflow" deck | `references/Revolutionize your modeling workflow with model assistant agents_20250630.pptx` | Vision, roadmap (→ function-calling → MCP), assistant list. 128 MB (embedded media) — extract slide XML, don't open whole. |
 

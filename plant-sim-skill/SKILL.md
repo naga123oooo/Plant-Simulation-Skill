@@ -1,34 +1,34 @@
 ---
 name: plant-sim-skill
 description: >
-  Expert assistance for Siemens Tecnomatix Plant Simulation and the SimTalk 2.0
-  language. Use for: writing/reviewing/debugging SimTalk 2.0 methods; building or
-  editing models (frames, stations, MUs, resources, connectors, data tables,
-  dialogs); editing the YAML-serialized .psfm folder model directly; automating
-  experiments; and especially VALIDATING any change by driving Plant Simulation
-  headless over COM with PowerShell. Trigger on mentions of Plant Simulation,
-  SimTalk, .spp/.psfm/.psobj files, Model Assistants, or RemoteControl COM.
-version: "2.1.0"
-license: internal
+  Develop, debug, and validate Siemens Tecnomatix Plant Simulation models and
+  SimTalk 2.0 code. Use when Codex needs to write or review SimTalk; edit or
+  author .psfm YAML folder models; work with .spp/.psobj files, material-flow
+  objects, dialogs, resources, experiments, Model Assistants, or RemoteControl
+  COM; or prove model behavior headlessly through load, functional-call,
+  simulation, and KPI assertions.
 ---
 
 # Plant Simulation & SimTalk 2.0 — Vibe-Coding Skill
 
-A portable, **self-contained** skill for developing and testing Siemens Tecnomatix
-Plant Simulation models and SimTalk 2.0 code. Every non-obvious fact here was
-**verified by driving Plant Simulation 2404 over COM** — not guessed from docs.
-The headline capability is a tight **edit → validate-over-COM → fix** loop that
-catches the errors LoadModel silently swallows.
+Develop and test Plant Simulation models through an
+**edit → static-check → load → functional-call → simulate → assert** loop. Treat
+Plant Simulation 2404 COM observations as the verified baseline; mark other
+versions as unverified until they pass the same probes.
 
-## When to use this skill
+## Route the task
 
-- Writing, reviewing, or debugging **SimTalk 2.0** methods.
-- Editing a **`.psfm` folder model** directly (per-object YAML files).
-- Building/copying objects: stations, MUs, connectors, methods, variables, data
-  tables, dialogs, Python modules, sub-frames, whole Model Assistants.
-- **Validating** any model change headless via the PowerShell + COM harness.
-- Cross-version / cross-instance object transfer (string serialization, sockets,
-  `writeObject`/`loadObjectAs`).
+Read only the references needed for the task:
+
+| Task | Read first |
+|------|------------|
+| Analyze an existing model and map its structure | [reference/model-analysis.md](reference/model-analysis.md), then [reference/psfm-yaml-format.md](reference/psfm-yaml-format.md) |
+| Write, review, or debug SimTalk | [reference/simtalk-house-style.md](reference/simtalk-house-style.md), then [reference/gotchas.md](reference/gotchas.md) |
+| Look up syntax or a built-in | [reference/simtalk-quickref.md](reference/simtalk-quickref.md) |
+| Edit existing `.psfm` YAML | [reference/psfm-yaml-format.md](reference/psfm-yaml-format.md) |
+| Build a model from natural language | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md), then [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) |
+| Add workers, shifts, carriers, or loops | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) |
+| Drive or diagnose COM | [reference/com-testing.md](reference/com-testing.md) |
 
 ## The golden rule (read this first)
 
@@ -51,20 +51,16 @@ Corollary traps that this rule exposes (full list in
 
 ## Workflow: edit → validate → fix
 
-1. **Edit** the YAML object file(s) under `<model>.psfm/...`. The `.psfm` loads by
-   scanning the folder — no manifest — so adding/deleting object `.yaml` files just
-   works.
-2. **Validate load**: `scripts/com_validate.ps1` opens the model headless. If it
-   FAILs with `RPC_E_SERVERFAULT` (`-2147417851`) the YAML is bad (wrong `Origin`
-   UUID, duplicate vars, bad indentation). Bisect by moving files out.
-3. **Functionally test** each changed method:
-   `scripts/run_simtalk.ps1 -SimTalk "->string; return .path.MyMethod(args)"`.
-   A bare/empty return where you expected a value ⇒ a silent method break (re-read
-   the gotchas).
-4. **Run the clock** with `scripts/run_sim.ps1` when the change affects flow,
-  throughput, controls, or KPIs.
-5. **Write a PASS/FAIL test** (`scripts/test_template.ps1`) so the behavior is
-  pinned. Run the relevant suite after each change.
+1. **Edit** the YAML object files under `<model>.psfm/...`.
+2. **Check structure** with `scripts/validate_psfm.ps1 -Model <model>.psfm`.
+3. **Validate load** with `scripts/com_validate.ps1`. Use `-TrustModel` only for a
+   model whose embedded SimTalk/Python code is trusted.
+4. **Functionally test** every changed method with `scripts/run_simtalk.ps1` and an
+   explicit assertion such as `-RequireNonEmpty`, `-Expected`, or `-ExpectedRegex`.
+5. **Run the clock** with `scripts/run_sim.ps1` when flow, controls, throughput, or
+   KPIs can change. Supply boolean `-Assert` expressions.
+6. **Pin the behavior** with [templates/com-functional-test.ps1](templates/com-functional-test.ps1)
+   and rerun the relevant tests.
 
 ## Reference files
 
@@ -75,7 +71,7 @@ Corollary traps that this rule exposes (full list in
 | [reference/com-testing.md](reference/com-testing.md) | The PowerShell + COM testing recipe: ProgID, `ExecuteSimTalk` return-type rule, headless flags, how to read return values, two-process socket testing, error-code decoder. |
 | [reference/psfm-yaml-format.md](reference/psfm-yaml-format.md) | The `.psfm` folder model format: per-object YAML, the **per-model `Origin` UUID table** (required) + harvest recipe, `Program:`/`PythonCode:` block scalars, `$CustomAttributes`/`$Elements`/`$IconArray`, dialog YAML, assistant wiring. |
 | [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) | **Copy-ready verified YAML** for the core object set (Source, Conveyor, Station, Buffer, AssemblyStation, Drain, Method, Variable, DataTable, Chart) + the wiring-graph encoding. Extracted from the proven ExampleModel. |
-| [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md) | **Authoring a working production line as `.psfm` YAML** — the connection graph, structure-vs-`Init` split, `InitCtrl` wiring, **the vibe-coding procedure (NL → model) + success checklist**, and how to validate by simulating. Verified by building a 13-object assembly line from scratch. |
+| [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md) | **Authoring a working production line as `.psfm` YAML** — the connection graph, persisted-vs-runtime split, `InitCtrl` wiring, **the vibe-coding procedure (NL → model) + success checklist**, and how to validate by simulating. Verified by building a 13-object assembly line from scratch. |
 | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | Beyond the basic line: **ParallelStation** (verified), DismantleStation, and the **Worker/WorkerPool/Broker/Workplace/Importer + ShiftCalendar** mechanism — learned by introspecting the Siemens demo over COM. Flags what's verified vs. still-to-build. |
 | [reference/gotchas.md](reference/gotchas.md) | The full hard-won trap list — read before debugging anything mysterious. |
 
@@ -97,7 +93,9 @@ Corollary traps that this rule exposes (full list in
 | [scripts/com_validate.ps1](scripts/com_validate.ps1) | Load a model headless, optionally run one SimTalk probe; PASS/FAIL + exit code. |
 | [scripts/run_simtalk.ps1](scripts/run_simtalk.ps1) | Load a model and run an arbitrary SimTalk expression, printing the result. |
 | [scripts/run_sim.ps1](scripts/run_sim.ps1) | Load + **run the clock** to `-End` headless at full speed (forces `EventController.RealTime` off — see the trap in com-testing.md), then print `-Probe` expressions. Use for throughput. |
-| [scripts/test_template.ps1](scripts/test_template.ps1) | Copy-and-fill template for a self-contained PASS/FAIL functional test. |
+| [scripts/validate_psfm.ps1](scripts/validate_psfm.ps1) | Check UUIDs, Origins, connector mirrors, DataTables, placeholders, and Program blocks before COM. |
+| [scripts/verify_no_copy.ps1](scripts/verify_no_copy.ps1) | For analyze-then-rebuild evaluations, prove fresh business UUIDs, no exact source YAML reuse, and optional approved-seed provenance without loading either model. |
+| [scripts/verify_no_source_code.ps1](scripts/verify_no_source_code.ps1) | Prove zero normalized SimTalk body/six-line-window overlap and reject model-load, object-copy, or source-frame references; static-only. |
 | [scripts/test_vibe_e2e.ps1](scripts/test_vibe_e2e.ps1) | End-to-end proof: load a from-scratch model, simulate one day, assert topology + `Drain.StatNumIn > 0`. |
 
 The seed model for from-scratch authoring is [templates/empty.psfm/](templates/empty.psfm/)
@@ -119,6 +117,23 @@ method bodies (`Program`), table content (`$Data`), `ProcTime`, controls, …** 
 `--object QualityCheck --attr Program`, `--frame Assembly1 --mf [--emit]` (layout table /
 paste-ready YAML), `--inherited Program` (audit which objects inherit an attribute).
 
+**Analyze a whole model:** [python/analyze_model.py](python/analyze_model.py) emits a
+Markdown or JSON structure report with frame hierarchy, resolved settings, controls,
+methods, every material-flow edge, Track geometry, and inherited embedded
+`.MUs.*.create(...)` calls. Follow
+[reference/model-analysis.md](reference/model-analysis.md), then confirm runtime facts
+over COM before editing. For large demos, start with
+`--frame <path> --business-only`; add `--recursive` only when nested frames
+belong to the production mechanism.
+
+**Compare a reconstruction's layout:**
+[python/compare_layout.py](python/compare_layout.py) statically matches two direct
+frames by object name and checks resolved `InternalClassType`, translated
+`Coordinate3D`, frame `AxesOrigin` for identity-layout checks, Conveyor/Track
+`$CurveSegments`, and path `Length`. Use it with
+`scripts/verify_no_copy.ps1` and `scripts/verify_no_source_code.ps1`, then load and
+simulate only the independently authored target over COM.
+
 All scripts default to `Tecnomatix.PlantSimulation.RemoteControl.24.4`; override
 with `-ProgID` for another installed version (e.g. `...RemoteControl.25.4`).
 
@@ -129,6 +144,7 @@ with `-ProgID` for another installed version (e.g. `...RemoteControl.25.4`).
 - The model is a **`.psfm` folder** (YAML per object); the COM entry point is the
   `$.spp` inside it: `"<model>.psfm\$.spp"` (escape the `$` in PowerShell as `` `$ ``).
 
-> **Security note:** copying/serializing an object copies its source faithfully,
-> including any secrets embedded in method/Python source (API keys, machine-specific
-> paths). Externalize secrets at the source before sharing copies or committing.
+> **Security:** loading a model may execute embedded SimTalk or Python. Do not pass
+> `-TrustModel` for an unreviewed model. Copying/serializing an object also copies
+> embedded secrets and machine-specific paths; externalize them before sharing or
+> committing.

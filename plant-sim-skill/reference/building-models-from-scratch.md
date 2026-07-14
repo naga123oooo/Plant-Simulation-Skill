@@ -12,19 +12,21 @@ simulates (see `scripts/test_examplemodel.ps1` in the project that produced this
 
 ## The two-layer pattern (the key idea)
 
-Split what you bake into YAML from what you set in SimTalk:
+Split persisted model state from runtime-only behavior:
 
-1. **Structure → YAML** (persistent, visible on open): object identity, position,
-   and the connection graph. *Plain structural fields only.*
-2. **Operational params → an `Init` method** (run on reset via `InitCtrl`):
-   interval, cycle times, capacities, assembly config — anything typed/computed.
+1. **Persist in YAML:** object identity, position, the connection graph, verified
+   scalar/enum settings (`Interval`, `ProcTime`, `Length`, `Speed`, `Capacity`,
+   `MainMU`, `AssemblyMode`), control-method path strings, and verified special
+   fields such as a Source's `Path`.
+2. **Put runtime behavior in `Init`:** reset counters, schedule monitors, derive
+   values that must be computed at reset, and assignments that have been proven
+   unsafe or impossible to serialize for that object type.
 
-**Why the split:** baking a typed or object-reference attribute (e.g. a Source's
-`MU`) into object YAML can make **`LoadModel` hard-crash** the engine
-(`RPC_E_SERVERFAULT`). Plain scalars sometimes load, but the robust, always-safe
-rule is: structure in YAML, parameters in `Init`. Control-method attributes are an
-exception — they store as **strings** (`InitCtrl: "Init"`, `OpenCtrl: "self.OnOpen"`)
-and are safe to bake.
+**Why the split:** unverified typed/object-reference fields can make `LoadModel`
+hard-crash (`RPC_E_SERVERFAULT`), while verified persisted settings should not be
+hidden in `Init`. Do not generalize from one field to every object reference: for
+example, `Source.MU` is invalid/read-only, but `Source.Path` is the verified
+persisted selector for the emitted MU class.
 
 ## Object YAML (structure only)
 
@@ -95,8 +97,8 @@ InitCtrl: "Init"
 settable**, and put any uncertain one **last** (a runtime "cannot assign" aborts
 the rest from that point). Verified settable: `Source.Interval`, `Station.ProcTime`,
 `AssemblyStation.ProcTime`. Verified NOT directly settable: `Source.MU` ("cannot
-assign to LHS" — `MU` is read-only; a Source emits a default MU without it, and
-`MUSelection` is a *mode* enum, not the MU).
+assign to LHS" — `MU` is read-only). Select a non-default MU class with the
+persisted `MUSelection: "Constant"` plus `Path:` fields instead.
 
 ## The build → validate loop
 
@@ -114,13 +116,12 @@ assign to LHS" — `MU` is read-only; a Source emits a default MU without it, an
 Beyond a bare topology, a realistic line needs geometry, sensors, control logic, and
 output monitoring. What works headless and what doesn't:
 
-- **Conveyor geometry — length/speed YES, drawn curve NO.** `Conveyor.Length` and
-  `Speed` are settable (in `Init` or baked as YAML scalars alongside `Width`,
-  `AutomaticStop`, `TransferLengthToObject`). The *visual curved path* (弧顶/arc) is
-  drawn-polyline data not exposed to SimTalk/YAML (`CornerPointsArray` is unknown on
-  a plain Conveyor; a source curved conveyor's length like `11.14` comes from its
-  drawn geometry, which has no authorable YAML key). Set `Length` to the functional
-  value; the on-screen curve can't be reproduced headless.
+- **Conveyor geometry — use verified data, never invent segment syntax.** Bake
+  `Length`, `Speed`, `Width`, `AutomaticStop`, and `TransferLengthToObject` as YAML
+  scalars. For a new layout with no source curve data, use straight conveyors plus
+  `ObjectAngle`. To reproduce an existing curve, copy its verified
+  `$CurveSegments` block verbatim from the module snapshot and move it only by
+  changing `Coordinate3D`; hand-guessed segment arrays can crash `LoadModel`.
 - **Bake settings ON the objects, not in `Init`.** Scalars (`ProcTime`, `Interval`,
   conveyor `Length`/`Speed`/`Width`, `Capacity`), enum strings (`AssemblyMode:
   "Delete MUs"`), `integer`s (`MainMU: 1`), AND control-method references
@@ -149,10 +150,15 @@ output monitoring. What works headless and what doesn't:
   the good-path `@.move` leaves good parts unrouted and the whole line jams (sim ends
   early with ~3 parts through). `@.move(target)` is the routing primitive.
 - **Conveyor sensor — `EntranceCtrl` is the headless-friendly entry sensor.** A
-  literal `$Sensors` block only materializes for a conveyor with drawn geometry
-  (a from-scratch conveyor gives `NumSensors=0`); `createSensor(pos, ctrl)` is
-  *blocked during `InitCtrl`* (structural change mid-sim) and its control-string arg
-  won't resolve a method path. Use `Conv.EntranceCtrl := current.&OnEnter` to fire a
+  fully expanded `$Sensors` block can work on a straight from-scratch Conveyor (see
+  `CarrierMergeTest.psfm`), but an abbreviated/incomplete mapping may load without
+  error and silently produce `NumSensors=0`; inline `$CustomAttributes` may also be
+  absent. Always assert `Conv.NumSensors` and the referenced control over COM. For a
+  simpler headless design, use a baked `EntranceCtrl` method. In the verified
+  `SmallPartsCarrierLoopSkillTest.psfm`, an exit-locked `LoadStation` queues parts
+  and the carrier-loop entrance control loads the queue head with
+  `current.LoadStation.MU(1).move(@)`. `createSensor(pos, ctrl)` remains blocked during
+  `InitCtrl` because it is a structural change mid-simulation. Use `EntranceCtrl` to fire a
   control as each part reaches the conveyor — the functional equivalent of an
   entry sensor.
 - **Output chart — bind a Chart to a DataTable, fill it live.** `Chart.DataTable :=
@@ -171,10 +177,13 @@ output monitoring. What works headless and what doesn't:
 
 - **Object name** comes from the `Name:` field, NOT the filename. Omit it and you
   get duplicate class-default names ("Source", "Drain", ...).
-- **Baking typed/ref attributes** (`MU`, table/list values) into object YAML can
-  crash `LoadModel` — keep them out, set in `Init`.
-- A crashed run leaves a **zombie `PlantSimulation.exe`** holding the folder lock;
-  the next `LoadModel` then fails with `0x800706BE`. Kill stray processes first.
+- **Unverified typed/ref attributes** can crash `LoadModel`. Use the documented
+  serialized field when one is verified (`Source.Path`, chart `DataTable`, control
+  path strings); otherwise prove it in a fixture before choosing YAML or `Init`.
+- A crashed run can leave a **zombie `PlantSimulation.exe`** holding the folder
+  lock; the next `LoadModel` then fails with `0x800706BE`. Identify the process
+  created by the failed test and terminate only that process. Never kill every
+  Plant Simulation process because another model may be open interactively.
 - `SaveModel` can't write the folder format — don't expect COM edits to persist to
   `.psfm`; author the YAML for anything that must survive a reopen.
 
@@ -196,11 +205,12 @@ UUID table is in [psfm-yaml-format.md](psfm-yaml-format.md).
    object, copying the catalog blocks. Encode each link in **both** places
    (`$Successors` on the source, the same connector UUID in the target's
    `$Predecessors`). Bake plain scalars (`Interval`, `ProcTime`, conveyor
-   `Length`/`Speed`/`Width`, `MainMU`, `AssemblyMode`) and control-method **path
-   strings** (`EntranceCtrl`/`ExitCtrl`) directly on the objects.
+   `Length`/`Speed`/`Width`, `MainMU`, `AssemblyMode`), verified `Source.Path`, and
+   control-method **path strings** (`EntranceCtrl`/`ExitCtrl`) directly on objects.
 5. **Author control methods + `Init`** for runtime-only things: counters, exit
    routing, a chart monitor. Wire `InitCtrl: "Init"` on the frame `$.yaml` only if you
-   add an `Init` method. Keep typed/object-ref params (not plain scalars) in `Init`.
+   add an `Init` method. Put a typed/object-ref assignment in `Init` only when its
+   serialized representation is not verified.
 6. **Validate load:** `scripts/com_validate.ps1 -Model "<New.psfm>\`$.spp"`. A
    `RPC_E_SERVERFAULT` (`-2147417851`) ⇒ bad YAML (wrong `Origin`, missing DataTable
    `$Data:`, baked ref attr) — bisect by moving files out.
@@ -219,8 +229,9 @@ UUID table is in [psfm-yaml-format.md](psfm-yaml-format.md).
       `$Predecessors` (and vice-versa) — no dangling half-links.
 - [ ] `$SequenceNumber`s are unique within the frame; every `UUID` is unique.
 - [ ] Every `DataTable` has a `$Data:` key (even if empty).
-- [ ] No object-reference/typed attribute (`MU`, list/table values) is baked into
-      object YAML — those live in `Init`.
+- [ ] Every non-scalar/reference field uses a verified representation
+      (`Source.Path`, chart `DataTable`, control path string) or has a fixture that
+      proves why it must be assigned at runtime.
 - [ ] Any Station/object with **multiple `$Successors`** has an `ExitCtrl` that
       `@.move(...)`s **every** MU down some path (no unrouted parts → no jam).
 - [ ] `EventController.End` is set as a **time string** (`str_to_time("24:00:00")`),

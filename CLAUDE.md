@@ -42,13 +42,13 @@ Portable harness (`plant-sim-skill/scripts/`, generic, parameterized — prefer 
 
 ```powershell
 # Does the model load headless? (PASS/FAIL + exit code)
-powershell -File plant-sim-skill/scripts/com_validate.ps1 -Model "D:\Plant Simulation Skill\ExampleModel.psfm\`$.spp"
+powershell -File plant-sim-skill/scripts/com_validate.ps1 -Model "D:\Plant Simulation Skill\models\ExampleModel.psfm\`$.spp" -TrustModel
 
 # Load + run one SimTalk probe (ExecuteSimTalk needs a declared return type)
-powershell -File plant-sim-skill/scripts/run_simtalk.ps1 -Model "...\`$.spp" -SimTalk "->integer; return version"
+powershell -File plant-sim-skill/scripts/run_simtalk.ps1 -Model "...\`$.spp" -SimTalk "->integer; return version" -ExpectedRegex '^\d+$' -TrustModel
 
 # Pin behavior with a self-contained PASS/FAIL test (copy-and-fill template)
-plant-sim-skill/scripts/test_template.ps1
+plant-sim-skill/templates/com-functional-test.ps1
 ```
 
 `version` prints e.g. `24004012` (= 24.4 build 12) — proof the COM bridge works end to end.
@@ -61,18 +61,18 @@ powershell -File scripts/test_modelsynccopy.ps1       # the ModelSyncCopy clone 
 powershell -File scripts/compare_models.ps1           # run two models a simulated day, compare KPIs
 ```
 
-**Gotcha:** the root `scripts/*.ps1` hardcode a stale default model path
-(`D:\Simulation Software\...`) from before this folder was renamed to
-`D:\Plant Simulation Skill\`. Pass `-Model` explicitly, or fix the path, when running them.
+The root scripts default to models under `D:\Plant Simulation Skill\models\`.
+Pass `-Model` explicitly when testing a different fixture or running the repository from
+another location.
 
 The edit → validate → fix loop: edit `.psfm` YAML → `com_validate.ps1` (does it load? an
 `RPC_E_SERVERFAULT` / `-2147417851` means bad YAML — bisect by moving files out) →
-`run_simtalk.ps1` (does the method return the right thing?) → write a `test_template.ps1`
-test and re-run the suite.
+`run_simtalk.ps1` with an explicit expected result → copy
+`templates/com-functional-test.ps1` into a real test and re-run the suite.
 
 ## Architecture & layout
 
-**`plant-sim-skill/` — the canonical skill (v2.0.0).** Self-contained, no dependency on the
+**`plant-sim-skill/` — the canonical skill.** Self-contained, no dependency on the
 120 MB Help PDF. `SKILL.md` is the Claude Code entry point (YAML frontmatter, auto-discovered
 when copied under a `.claude/skills/` dir); `AGENTS.md` is the same guidance for Codex/other
 agents; `README.md` explains how to import it. The real depth is in `reference/`:
@@ -93,11 +93,11 @@ source of truth.
 **`.psfm` folder models** (Plant Simulation saves a model as a *folder* of per-object YAML
 files; it loads by scanning the folder — there is no manifest, so adding/deleting object
 `.yaml` files just works):
-- `ModelAssistantDevelopment_2404_20250625.psfm` — the main working model. Contains the
+- `models/ModelAssistantDevelopment_2404_20250625.psfm` — the main working model. Contains the
   **Model Assistants** library (`ModelAssistants/`): tools like `ModelSyncCopy`, `AIBot`
   (LLM-backed), `Namer`, `ClassAssistant`, `FrameReplacer`, etc. Documented in `docs/`.
-- `ExampleModel.psfm` — a hand-built assembly line used to validate model authoring.
-- `Small Parts Production.psfm` — additional fixture.
+- `models/ExampleModel.psfm` — a hand-built assembly line used to validate model authoring.
+- `models/Small Parts Production.psfm` — additional fixture.
 
 **`references/`** — heavy source material NOT embedded in any skill: the ~120 MB
 `Plant Simulation Help.pdf` (11,621 pp — never load whole; use the page index in

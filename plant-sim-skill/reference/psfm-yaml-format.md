@@ -27,7 +27,9 @@ Model.psfm/
 ## Required: base-class `Origin` UUID
 
 Every object YAML must carry the **library-class UUID** in `Origin` — NOT the parent
-frame's UUID. A wrong `Origin` ⇒ `LoadModel` server exception.
+frame's UUID. A wrong `Origin` can cause a `LoadModel` server exception **or make the
+individual object disappear silently while the model still loads**. Run
+`validate_psfm.ps1`, then probe `existsObject(...)` for every added/changed object.
 
 > **CRITICAL — class UUIDs are per-MODEL, not universal.** Each `.psfm` carries its
 > own copy of the library classes (`MaterialFlow/*.yaml`, `InformationFlow/*.yaml`,
@@ -124,11 +126,13 @@ Program: |+1
  return x * 2
 ```
 
-- `Program: |+1` is a **block scalar with 1-space indent** — every body line is
-  prefixed by exactly one space. Keep it consistent or the method won't parse
-  (a parse fault = silent void at call time, per the golden rule).
-- Coordinates: `[x, y, z]`, **Y negative = downward**. Positive Y can throw
-  "Object would be located outside of the Frame".
+- `Program: |+1` declares a block scalar whose YAML content indent is one space.
+  Every nonblank body line needs **at least** that one YAML space; nested SimTalk
+  indentation adds more spaces after it. Top-level statements normally start with
+  one space. Do not flatten every line to exactly one space.
+- Coordinates: `[x, y, z]`. In a zero-origin frame, Y negative = downward and positive
+  Y can throw "Object would be located outside of the Frame". Centered coordinates are
+  valid when the frame's corresponding non-zero `AxesOrigin` is preserved.
 
 ## Variable YAML
 
@@ -139,6 +143,13 @@ Coordinate3D: [4, -8, 0]
 DataType: string         # integer | real | boolean | string | time | object | json | ...
 Value: ""
 ```
+
+For independently authored instances derived from the seed Variable class, use direct
+**`DataType:`**. This is COM-verified in `SmallPartsCarrierLoopSkillTest.psfm`:
+`$DataType: string` alone inherited integer in Plant Simulation 2404, while
+`DataType: string` accepted and returned a string. Some Plant-generated inherited
+objects serialize `$DataType`; do not assume that form is a portable authoring override.
+Custom-attribute records are a separate format and may legitimately use `$DataType`.
 
 ## DataTable YAML
 

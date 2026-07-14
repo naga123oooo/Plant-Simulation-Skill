@@ -6,7 +6,7 @@
 #   powershell -File com_validate.ps1 -SimTalk "return 2+3"
 #   powershell -File com_validate.ps1 -Model "C:\path\$.spp"
 param(
-  [string]$Model  = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp",
+  [string]$Model  = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp",
   [string]$SimTalk = "",
   [string]$ProgID = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 )

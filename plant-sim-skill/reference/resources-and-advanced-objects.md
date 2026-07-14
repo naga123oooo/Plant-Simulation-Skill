@@ -10,7 +10,7 @@ item is tagged with how strongly it's verified:
 ## ParallelStation ✅
 
 A single station with an internal grid of identical parallel places — N parts in
-process at once. Built from scratch and simulated (see `models/` demos).
+process at once. Built from scratch and simulated (see repository `../models/` fixtures).
 
 ```yaml
 InternalClassType: ParallelStation
@@ -27,7 +27,8 @@ $Predecessors: [ ... ]
 ```
 
 Wires exactly like a Station. Capacity = `XDim*YDim`; effective rate ≈
-`XDim*YDim / ProcTime`. Utilization read via `StatWorkingPortion`.
+`XDim*YDim / ProcTime`. Utilization is read via `StatWorkingPortion`; blocked time
+uses `StatBlockingPortion` (not the plausible but invalid `StatBlockedPortion`).
 
 ## DismantleStation 🔎
 
@@ -53,7 +54,7 @@ from `ProcTime` + two successors and probe behavior over COM before relying on i
 
 ## Workers: WorkerPool + Broker + Workplace + station Importer ✅
 
-**Verified from scratch + simulated** (`models/WorkerTest.psfm`): a station with an
+**Verified from scratch + simulated** (repository `../models/WorkerTest.psfm`): a station with an
 activated processing-importer requesting the `"Processing"` service ran at full rate
 with one worker (59 parts/hr at 60 s/part) and **stalled to 0** with zero workers —
 proving the worker is genuinely required, not decorative.
@@ -73,6 +74,12 @@ proving the worker is genuinely required, not decorative.
    ```
    The skeleton's base **Worker** class already declares `$Services: ["Processing",
    "Set-up","Failure"]`, so a created worker can perform `"Processing"` out of the box.
+   `$WorkersToCreate` is applied when the simulation starts: both immediately after
+   `LoadModel` and after `ResetSimulation`, `.Resources.Worker.NumChildren` can still
+   be `0`; after `StartSimulation` it becomes the configured count. `WorkerPool.NumMU`
+   only counts Workers currently idle inside the pool, so it may be `0` while a Worker
+   is at a Workplace. Assert total created Workers with the Worker class's
+   `NumChildren` after the run has initialized.
 3. **Workplace** — ties a worker to the station it serves:
    ```yaml
    InternalClassType: Workplace
@@ -127,7 +134,7 @@ Sources: [Worker](https://docs.plm.automation.siemens.com/content/plant_sim_help
 
 ## ShiftCalendar — shift-gated production ✅
 
-Built from scratch + simulated (`models/ShiftTest.psfm`): a single 8 h shift cuts a
+Built from scratch + simulated (repository `../models/ShiftTest.psfm`): a single 8 h shift cuts a
 worker-gated station from **1439 → 480 parts/day** (exactly 8 h × 60/min of a 24 h day,
 `StatWorkingPortion = 0.333`); a Mon–Fri shift run a full week gives **2400** (5 × 480,
 weekends idle, `StatWorkingPortion = 0.238 = 40 h / 168 h`). The clock starts Mon
@@ -168,7 +175,7 @@ stalls (proven), and the ShiftCalendar makes the worker unavailable outside its 
 
 How to hand a carrier from one belt onto another (the `pickUpCarrier` /
 cross-transfer mechanism). Built and COM-verified from scratch in
-`models/CarrierMergeTest.psfm` — **10 of 10** carriers merge from a side belt onto the
+repository `../models/CarrierMergeTest.psfm` — **10 of 10** carriers merge from a side belt onto the
 main belt. The three primitives — proven loadable/executable from scratch:
 
 0. **The carrier must be a `Container`, not a `Part`.** A `Source` left alone emits its
@@ -208,8 +215,18 @@ main belt. The three primitives — proven loadable/executable from scratch:
 2. **`$Sensors`** fire a control at a fractional belt position:
    ```yaml
    $Sensors:
-   - { Id: 1, $CreatedHere: true, Position: 0.5, FromEnd: false,
-       Control: "self.pickUpCarrier", Front: true, Rear: false, LightBarrierMode: false }
+   -
+    Id: 1
+    $CreatedHere: true
+    Position: 0.5
+    FromEnd: false
+    Control: "self.pickUpCarrier"
+    Destination: null
+    Front: true
+    Rear: false
+    BookPosition: false
+    IfDestination: true
+    LightBarrierMode: false
    ```
    (`Position` is 0–1 along the belt; `PositionAbs` is in length units.)
 3. **Cross-object handoff** (also 2.0). A side/feeder belt (use `AutomaticStop: true`, no
@@ -218,6 +235,13 @@ main belt. The three primitives — proven loadable/executable from scratch:
    another picks it up. The destination belt's sensor then runs `pickUpCarrier` to `move`
    it on. (`current` = the containing frame inside a control method; an absolute
    `.Models.Model.mainBelt` path also works.)
+
+Do not shorten Plant's serialized sensor/custom-attribute mappings just because ordinary
+YAML permits inline maps. In the empty scaffold, an abbreviated sensor entry that omitted
+`Destination`, `BookPosition`, and `IfDestination` loaded without error but produced
+`NumSensors=0`; an inline custom object entry was also absent. After authoring, assert
+`NumSensors` and the custom member over COM. If only an entry event is needed, a separate
+Method referenced by `EntranceCtrl` is a simpler verified alternative.
 
 **Full bidirectional cross-transfer** (the demo's `CrossTransfer`, a `Track`): `ExitCtrl`
 = `unloadPart` (stop car, `Part.move(succ,1)`, else `succ.waitingCarrier := Part`),
@@ -237,7 +261,7 @@ CSC.backwards := true;`).
 
 The demo's actual purpose for the merge is **loading workpieces onto the recirculating
 pallets**, processing them, then unloading. Both primitives are COM-verified, and the
-mechanism runs live in `models/NewAssembly.psfm` (a PreProduction feeder merged into the
+mechanism runs live in repository `../models/NewAssembly.psfm` (a PreProduction feeder merged into the
 closed pallet loop — ~829 finished parts in a simulated day):
 
 - **Load** a Part into a Container: `part.move(pallet)` — the part leaves its belt and goes
@@ -261,16 +285,33 @@ feeder `Source` to emit **`.MUs.Part`** and the loop `Source` to emit **`.MUs.Co
 
 ## Closed-loop / cornered Conveyor layout ✅
 
-Built and simulated from scratch (`models/LoopTest.psfm`): 3 pallets recirculate a
-rectangular loop indefinitely (each belt logs ~35 laps; exactly 3 MUs stay resident).
+An equally verified no-sensor form is used by `SmallPartsCarrierLoopSkillTest.psfm`:
+`LoadStation` is exit-locked as a one-part staging queue, while `F0.EntranceCtrl`
+executes `current.LoadStation.MU(1).move(@)` under the guards
+`current.LoadStation.NumMU > 0` and `@.NumMU = 0`. This directly loads the queue head into
+the passing empty fixture and is easier to prove with external Method/counter assertions.
 
-**Corners come from `ObjectAngle`, NOT from `$CurveSegments`.** A `Conveyor` instance
-takes `ObjectAngle: 0|90|180|270` to point each straight belt along ±X / ±Y; chain four
+That fixture also pins the full two-Track cross-transfer mechanism. Each Track's newly
+authored `InitCtrl` creates one `.MUs.Transporter`; forward/backward exit controls load
+a carrier, traverse the Track, unload it, reverse, and park. Assert both Track
+`NumMU=1`, both runtime MU class names (`Vehicle`), and both trip counters. A Track and
+its connector edges alone do not prove an AGV exists or moves.
+
+Built and simulated from scratch in the repository loop fixtures
+`../models/NewAssembly_loop4.psfm` and `../models/NewAssembly_loop10rect.psfm`:
+finite pallet sources feed a conveyor graph whose return edge recirculates the pallets.
+
+For a loop made from **separate straight Conveyor objects**, corners come from each
+object's `ObjectAngle`. Use `0|90|180|270` to point belts along ±X / ±Y; chain four
 of them and point the last belt's successor back at the first to close the loop:
 
 ```
 C1 (ObjectAngle 0,   runs +X) → C2 (90, +Y) → C3 (180, -X) → C4 (270, -Y) → back to C1
 ```
+
+For a **single polyline/curved Conveyor**, geometry does come from resolved
+`$CurveSegments`; do not replace it with straight objects when reconstructing an
+existing layout. `python/compare_layout.py` compares segment rows and path lengths.
 
 - Each belt: `Origin` = the model's Conveyor class UUID, plus `Length`, `Speed`,
   `ObjectAngle`, and the usual `$Successors`/`$Predecessors`. The closing belt (C4)
@@ -285,10 +326,11 @@ C1 (ObjectAngle 0,   runs +X) → C2 (90, +Y) → C3 (180, -X) → C4 (270, -Y) 
   layout: the geometry lives in the model's **module snapshot**
   (`UserObjects/Modules/<…_initialState>/`) where every conveyor has `Coordinate3D`,
   `Length` and the full `$CurveSegments` — read those and write them verbatim onto your
-  from-scratch conveyors (segments are relative to `Coordinate3D`, so apply any layout
-  offset to `Coordinate3D` only; keep all objects in the +X/−Y quadrant). Verified by
+  from-scratch conveyors. Segments are relative to `Coordinate3D`: either preserve the
+  frame's centered `AxesOrigin` and exact positions, or apply one uniform offset for a
+  zero-origin frame. Verify the result with `python/compare_layout.py`. Verified by
   rebuilding the Small-Parts racetrack from scratch with its real curves
-  (`models/NewAssembly.psfm`). Right-angle `ObjectAngle` corners remain the option when
+  (repository `../models/NewAssembly.psfm`). Right-angle `ObjectAngle` corners remain the option when
   no curve data exists.
 
 ## Parametric demos (times in tables, not on the object) 🔎

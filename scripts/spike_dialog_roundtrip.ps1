@@ -1,7 +1,7 @@
 # SPIKE v5: socket dialog transfer. writeObject needs the wrapper in the CLASS LIBRARY.
 # Wrap dialog in a class-library temp frame -> writeObject -> base64 roundtrip -> loadObjectAs -> duplicate out -> cleanup.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $ff  = (Join-Path $env:TEMP "msc_wrap.psobj").Replace('\','/')
 $ff2 = (Join-Path $env:TEMP "msc_wrap_b64.psobj").Replace('\','/')
 $rawPath  = $ff  -replace '/','\'

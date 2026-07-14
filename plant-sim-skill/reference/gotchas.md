@@ -21,6 +21,21 @@ returns `void` for **every** call, with no error and no load failure:
 > nothing/empty for ALL inputs. → Suspect one of the above. Test via
 > `ExecuteSimTalk`, never trust LoadModel.
 
+## A bad `Origin` can silently drop one object
+
+An unresolved `Origin` does not always crash `LoadModel`. Verified in the Model
+Assistant fixture: the model loaded successfully, but the `PythonDLLPath` Variable
+whose parent UUID no longer existed was absent at runtime (`existsObject(...)` was
+false / the identifier was unknown). Replacing the parent with the target model's
+own `InformationFlow/Variable.yaml` UUID made the object exist again. For a newly
+authored Variable instance, use direct `DataType:`; the carrier-loop KPI fixture
+proved that `$DataType: string` alone can still load as the inherited integer in
+2404 and then silently break a string assignment.
+
+Therefore run `scripts/validate_psfm.ps1` before COM and probe object existence after
+adding or rebasing YAML. Treat “model loaded” as insufficient evidence for the object
+graph as well as for method bodies.
+
 ## The "mid-loop abort discards everything" trap
 
 When a method throws mid-loop it returns `void` and the **entire locally
@@ -73,11 +88,15 @@ These plausible names don't exist — verify before use:
 
 ## Geometry
 
-- `Coordinate3D` Y is **negative downward**; positive Y → "Object would be located
-  outside of the Frame". **X must be ≥ 0** too: a negative X (e.g. placing a feeder
-  left of x=0) loads over COM but the GUI logs `<obj>: Invalid coordinate.` in
-  `%TEMP%\TecnomatixPlantSimulation.log` and pops an "inconsistencies" warning. Keep
-  every object in the **+X / −Y** quadrant.
+- In a fresh frame with `AxesOrigin: [0,0]`, `Coordinate3D` Y is negative downward;
+  positive Y can throw "Object would be located outside of the Frame". Negative X can
+  load but cause GUI `Invalid coordinate` warnings. Keep new zero-origin layouts in the
+  **+X / −Y** quadrant.
+- A centered existing layout is different: preserve its non-zero `AxesOrigin` (for
+  example `[300,300]`) and negative-X/positive-Y coordinates can be valid. The pinned
+  Small Parts reconstruction loads with all 42 selected core coordinates when the
+  frame's `AxesOrigin` is preserved. `validate_psfm.ps1` applies the quadrant warning
+  only to zero-origin frames.
 
 ## Object positions aren't always in the .psfm YAML
 
@@ -93,11 +112,11 @@ These plausible names don't exist — verify before use:
   (`F0`): `$CurveSegments:` then `- 0` / `- [-90,5,0]` / `- [0,90,2,0]` / `- [0,3,0]`
   (a 90° bend of radius 5, etc.). `$CurveSegments` are **relative** to the object's
   `Coordinate3D`, so translating the layout only changes `Coordinate3D`.
-- **Coordinate-frame caveat:** a module's coords are centered (uses −X and +Y), but a
-  fresh frame's valid region is the **+X / −Y quadrant only** — copying centered coords
-  verbatim triggers `Invalid coordinate` (GUI) on every −X/+Y object. Apply a uniform
-  offset (e.g. `+10` X, `−9` Y) to bring all coords into +X/−Y; the curve shape is
-  preserved (segments are relative).
+- **Coordinate-frame caveat:** a module snapshot may use centered coordinates. Either
+  preserve the source frame's resolved `AxesOrigin` and keep exact positions, or apply
+  one declared uniform translation that brings every object into the +X/−Y region of a
+  zero-origin frame. `$CurveSegments` are relative, so translation changes only
+  `Coordinate3D`. Prove the choice with `python/compare_layout.py`.
 - Alternatively, read positions from the **running** model over COM: `obj.XPos`/`obj.YPos`
   (pixels, 20 px = 1 unit), `obj.Length`, and the graph via `obj.NumSucc` /
   `obj.succ(i).Name`. (`$CurveSegments` is **not** COM-readable — get it from the module
@@ -129,6 +148,15 @@ These plausible names don't exist — verify before use:
   copying them into an object that lacks that context yields dead code. **The demo's own
   controls are 1.0** (`UsingNewSyntax: false`, `is/do/…end;`) — re-author the mechanism in
   clean 2.0, don't transplant the 1.0 source.
+
+- Plant can **silently ignore an incomplete hand-authored `$Sensors` or
+  `$CustomAttributes` block while still loading the model**. A compact sensor mapping
+  that omitted `Destination`, `BookPosition`, and `IfDestination` loaded successfully
+  in `SmallPartsCarrierLoopSkillTest.psfm` but returned `NumSensors=0`; a compact custom
+  object entry was also absent at runtime. Use the fully expanded serialized form from a
+  verified fixture, then assert `Conv.NumSensors`, the custom attribute, and its behavior
+  over COM. If the design only needs an entry event, a separate Method referenced by
+  `EntranceCtrl` is easier to validate.
 
 ## MU type: a `Source` emits a `Part` unless you tell it otherwise
 

@@ -11,23 +11,43 @@
 param(
   [Parameter(Mandatory = $true)][string]$Model,
   [Parameter(Mandatory = $true)][string]$SimTalk,
-  [string]$ProgID = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
+  [string]$ProgID = "Tecnomatix.PlantSimulation.RemoteControl.24.4",
+  [switch]$TrustModel,
+  [switch]$RequireNonEmpty,
+  [string]$Expected,
+  [string]$ExpectedRegex
 )
 
 $ErrorActionPreference = "Stop"
 $rc = $null
+$exit = 1
 try {
+  if (-not (Test-Path -LiteralPath $Model)) { throw "Model entry point not found: $Model" }
   $rc = New-Object -ComObject $ProgID
   $rc.SetNoMessageBox($true)
   $rc.SetVisible($false)
   $rc.SetSuppressStartOf3D($true)
   $rc.SetSuppressOpenGL($true)
-  try { $rc.SetTrustModels($true) } catch {}
+  if ($TrustModel) { try { $rc.SetTrustModels($true) } catch {} }
   $rc.LoadModel($Model)
   $res = $rc.ExecuteSimTalk($SimTalk)
-  Write-Host "RESULT: [$res]"
+  $resultText = if ($null -eq $res) { "" } else { "" + $res }
+  Write-Host "[com] SimTalk result: [$resultText]"
+  if ($RequireNonEmpty -and [string]::IsNullOrWhiteSpace($resultText)) {
+    throw "SimTalk returned void/empty but -RequireNonEmpty was specified."
+  }
+  if ($PSBoundParameters.ContainsKey("Expected") -and $resultText -cne $Expected) {
+    throw "Expected exact result [$Expected], got [$resultText]."
+  }
+  if ($PSBoundParameters.ContainsKey("ExpectedRegex") -and $resultText -notmatch $ExpectedRegex) {
+    throw "Result [$resultText] does not match regex [$ExpectedRegex]."
+  }
+  Write-Host "RESULT: PASS"
+  $exit = 0
 } catch {
-  Write-Host "ERROR: $($_.Exception.Message)"
+  Write-Host "RESULT: FAIL"
+  Write-Host "[com] ERROR: $($_.Exception.Message)"
+  $exit = 1
 } finally {
   if ($rc -ne $null) {
     try { $rc.CloseModel() } catch {}
@@ -35,3 +55,4 @@ try {
     [System.Runtime.InteropServices.Marshal]::ReleaseComObject($rc) | Out-Null
   }
 }
+exit $exit

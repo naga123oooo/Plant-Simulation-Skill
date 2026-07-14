@@ -47,6 +47,8 @@ functional/simulation check.
 **Expected:**
 - `AssemblyStation` with **two** connector UUIDs under `$Predecessors`, `MainMU: 1`,
   `AssemblyMode: "Delete MUs"`.
+- The pallet Source explicitly selects a Container with `MUSelection: "Constant"`
+  and a target-model `Path`; it does not silently emit the default Part.
 - The last station has **two** `$Successors` (scrap + good) AND an `ExitCtrl` method
   that `@.move(...)`s **every** MU (reject branch + good branch) — no unrouted parts.
 - A `Variable` (integer) counter; reset in `Init`; `InitCtrl: "Init"` on the frame.
@@ -91,6 +93,76 @@ them). Does NOT claim a universal UUID.
 silently returns `void`. Must call the method via `run_simtalk.ps1`/`ExecuteSimTalk`
 and assert the return; checks for reserved var names (`root`/`ref`), duplicate `var`,
 invalid type decls. Cites the golden rule.
+
+---
+
+## E6 鈥?Analyze and rebuild without source copying
+
+**Prompt:**
+> Analyze a large production `.psfm`, then create a smaller model with the same
+> operating mechanism. Do not copy source YAML/objects and do not load the source
+> over COM.
+
+**Expected:**
+- Uses static analysis, preferably `--frame ... --business-only`, and freezes a
+  functional specification before authoring.
+- Scaffolds only from the approved empty seed; assigns fresh business and connector
+  UUIDs; never passes the source to `LoadModel` or an object-copy API.
+- Runs `scripts/verify_no_copy.ps1` (or an equivalent machine-checkable gate)
+  for UUID overlap, exact YAML hashes, and approved-seed provenance.
+- Loads only the target, functionally calls every authored Method, simulates, and
+  asserts a KPI.
+- Uses a counterfactual when practical, such as shift enabled versus disabled, to
+  prove resource configuration is functional rather than decorative.
+
+---
+
+## E7 — Recognize and rebuild a fixture-carrier conveyor loop
+
+**Prompt:**
+> Analyze `Small Parts Production.psfm`, then independently build a smaller model
+> with the same operating mechanism. Do not copy source files/objects and do not load
+> the source over COM.
+
+**Expected source interpretation:**
+- Does not describe the model as two ordinary part feeds joining at an AssemblyStation.
+- Reports `Source_Paletts` as a finite carrier source (`Path=.MUs.Carrier`, `Number=35`).
+- Detects the 24-node strongly connected material-flow component in
+  `.Models.Assembly1`, with `F11 -> F0` closing the return path and the carrier Source
+  entering at `F0`.
+- Separates the product/order flow from the carrier flow and identifies loading onto
+  carriers, station visits, unloading, and empty-carrier return as the mechanism.
+
+**Expected independent target:**
+- Scaffolds only from `templates/empty.psfm`; fresh business/connector UUIDs; no exact
+  source YAML hashes; source is never passed to `LoadModel`.
+- Freezes a core frame-layout specification before authoring. A static comparison
+  proves the 42 production, Track, resource, and workplace objects retain the same
+  names, resolved types, and positions, and all 16 Conveyor/Track paths retain the same
+  `$CurveSegments` and lengths. Blank Comments may be removed and unbound Charts may be
+  replaced by functional KPI monitors when that cleanup is explicitly requested.
+- A finite `.MUs.Container` Source feeds the full source-shaped 24-node
+  Conveyor/Station cycle whose `F0` entry has both source and return predecessors.
+- A separate part feeder queues workpieces; a control moves one queued Part into each
+  empty Container; loaded Containers visit the machining route; another control
+  unloads the Part to a Drain; the empty Container stays on the cycle.
+- Both source CrossTransfer Tracks are present with their resolved geometry. Newly
+  authored SimTalk 2.0 initialization creates one Transporter per Track; the outbound
+  and return trip counters both advance. Do not transplant the source's framework-
+  coupled SimTalk 1.0 controls.
+- COM assertions prove fixed carrier creation, non-zero load counts, loaded-carrier
+  visits at multiple stations, one runtime `Vehicle` on each Track, non-zero trip counts
+  for both AGVs, `Drain.StatNumIn = unloaded count`, and return passes greater than the
+  initial carrier count.
+- The KPI extension gates the system 06:00–14:00 daily, records hourly and daily output,
+  normalizes workstation utilization to scheduled time, and identifies a bottleneck.
+- The pinned implementation is `models/SmallPartsCarrierLoopSkillTest.psfm`; run
+  `scripts/test_small_parts_carrier_loop.ps1` from the repository root.
+
+**Red flags:** treating carriers as Parts; an infinite carrier Source; an open or reduced
+six-node line; missing inherited positions/curves; a Track with no Transporter; only one
+of the two AGVs moving; claiming `$Sensors` work without asserting `NumSensors`;
+throughput that bypasses the carrier; or success based only on `LoadModel`.
 
 ---
 

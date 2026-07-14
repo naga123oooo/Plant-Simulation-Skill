@@ -4,7 +4,7 @@
 #  - opens its dialog without error (OpenCtrl fires -> dialog Open)
 # Also confirms ModelSyncCopy specifically: OpenCtrl=self.OnOpen, OnOpen opens DialogModelSyncCopy.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false)
 $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)

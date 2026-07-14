@@ -9,7 +9,7 @@ always functionally test a method with `st(...)` and assert the return.
 
 As a library:
     from psim import PlantSim
-    with PlantSim() as ps:
+    with PlantSim(trust_model=True) as ps:  # only for reviewed/local model code
         ps.load(r"D:\\models\\MyLine.psfm\\$.spp")
         print(ps.st("->integer; return version"))
         ps.simulate(".Models.Model", "24:00:00")
@@ -18,8 +18,8 @@ As a library:
 As a CLI:
     py psim.py version
     py psim.py validate "<model>\\$.spp"
-    py psim.py run      "<model>\\$.spp" "->integer; return version"
-    py psim.py sim      "<model>\\$.spp" --frame .Models.Model --end 24:00:00 --drain Drain
+    py psim.py --trust-model run "<model>\\$.spp" "->integer; return version"
+    py psim.py --trust-model sim "<model>\\$.spp" --frame .Models.Model --end 24:00:00 --drain Drain
 """
 
 from __future__ import annotations
@@ -41,17 +41,23 @@ DEFAULT_PROGID = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 class PlantSim:
     """A headless Plant Simulation COM session."""
 
-    def __init__(self, progid: str = DEFAULT_PROGID, visible: bool = False):
+    def __init__(
+        self,
+        progid: str = DEFAULT_PROGID,
+        visible: bool = False,
+        trust_model: bool = False,
+    ):
         self.rc = win32.Dispatch(progid)
         # Suppress every interactive/graphical path so a load can't block.
         self.rc.SetNoMessageBox(True)
         self.rc.SetVisible(visible)
         self.rc.SetSuppressStartOf3D(True)
         self.rc.SetSuppressOpenGL(True)
-        try:
-            self.rc.SetTrustModels(True)
-        except Exception:
-            pass
+        if trust_model:
+            try:
+                self.rc.SetTrustModels(True)
+            except Exception:
+                pass
 
     # --- lifecycle -------------------------------------------------------
     def load(self, model_spp: str) -> None:
@@ -98,6 +104,8 @@ class PlantSim:
             self.rc.ResetSimulation(ec)
         except Exception:
             pass
+        # ResetSimulation can restore the model's RealTime default.
+        self.st(f"{ec}.RealTime := false")
         self.rc.StartSimulation(ec)
         waited = 0.0
         while self.rc.IsSimulationRunning() and waited < max_wait_s:
@@ -111,6 +119,11 @@ class PlantSim:
 def _main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Headless Plant Simulation over COM (Python).")
     p.add_argument("--progid", default=DEFAULT_PROGID)
+    p.add_argument(
+        "--trust-model",
+        action="store_true",
+        help="trust and execute embedded model code; use only for reviewed models",
+    )
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("version")
@@ -128,13 +141,13 @@ def _main(argv=None) -> int:
     a = p.parse_args(argv)
 
     if a.cmd == "version":
-        with PlantSim(a.progid) as ps:
+        with PlantSim(a.progid, trust_model=a.trust_model) as ps:
             print(ps.int("version"))
         return 0
 
     if a.cmd == "validate":
         try:
-            with PlantSim(a.progid) as ps:
+            with PlantSim(a.progid, trust_model=a.trust_model) as ps:
                 ps.load(a.model)
                 print("RESULT: PASS")
             return 0
@@ -143,13 +156,13 @@ def _main(argv=None) -> int:
             return 1
 
     if a.cmd == "run":
-        with PlantSim(a.progid) as ps:
+        with PlantSim(a.progid, trust_model=a.trust_model) as ps:
             ps.load(a.model)
             print(ps.st(a.simtalk))
         return 0
 
     if a.cmd == "sim":
-        with PlantSim(a.progid) as ps:
+        with PlantSim(a.progid, trust_model=a.trust_model) as ps:
             ps.load(a.model)
             ended = ps.simulate(a.frame, a.end)
             thru = ps.int(f"{a.frame}.{a.drain}.StatNumIn")

@@ -30,8 +30,16 @@ edit .psfm/SimTalk -> load over COM -> ExecuteSimTalk probe -> simulate if neede
 | [plant-sim-skill/tests/](plant-sim-skill/tests/) | Evaluation prompts and regression cases for the skill itself. |
 | [docs/](docs/) | Project docs for Model Assistant work, including ModelSyncCopy and MCP setup notes. |
 | [scripts/](scripts/) | Project-specific regression/spike scripts for the Model Assistant development model. |
-| `*.psfm/`, [models/](models/) | Real Plant Simulation folder models used as examples, fixtures, and verification targets. |
+| [models/](models/) | All project-level Plant Simulation folder models used as examples, fixtures, and verification targets. |
 | [references/](references/) | Study notes and source material indexes. Very large binaries are intentionally ignored by Git. |
+
+Pinned carrier-loop evaluation: [SmallPartsCarrierLoopSkillTest.psfm](models/SmallPartsCarrierLoopSkillTest.psfm)
+is an independently authored finite-fixture Conveyor model derived from static mechanism
+analysis of the Siemens Small Parts fixture. Its evidence and regression commands are in
+[small_parts_carrier_loop_test.md](docs/small_parts_carrier_loop_test.md) and
+[test_small_parts_carrier_loop.ps1](scripts/test_small_parts_carrier_loop.ps1). It now
+includes a verified 06:00–14:00 daily shift, hourly/daily output tables and charts, and
+shift-normalized station-utilization/bottleneck reporting.
 
 ## Main Capabilities
 
@@ -41,7 +49,8 @@ edit .psfm/SimTalk -> load over COM -> ExecuteSimTalk probe -> simulate if neede
 | Edit `.psfm` folder models | Modify per-object YAML, preserve per-model `Origin` UUIDs, and validate load behavior. | [plant-sim-skill/reference/psfm-yaml-format.md](plant-sim-skill/reference/psfm-yaml-format.md), [plant-sim-skill/reference/object-yaml-catalog.md](plant-sim-skill/reference/object-yaml-catalog.md) |
 | Build models from scratch | Scaffold a known-good `.psfm`, add objects/connectors, then simulate throughput. | [plant-sim-skill/reference/building-models-from-scratch.md](plant-sim-skill/reference/building-models-from-scratch.md), [plant-sim-skill/scripts/scaffold_model.ps1](plant-sim-skill/scripts/scaffold_model.ps1) |
 | Validate through COM | Load models headless, run `ExecuteSimTalk`, run the event controller clock, and assert KPIs. | [plant-sim-skill/reference/com-testing.md](plant-sim-skill/reference/com-testing.md), [plant-sim-skill/scripts/](plant-sim-skill/scripts/) |
-| Create repeatable tests | Turn discoveries and fixes into PASS/FAIL PowerShell tests. | [plant-sim-skill/scripts/test_template.ps1](plant-sim-skill/scripts/test_template.ps1), [plant-sim-skill/templates/com-functional-test.ps1](plant-sim-skill/templates/com-functional-test.ps1) |
+| Analyze model structure | Summarize frames, object types, inheritance, controls, and material-flow connections before editing. | [plant-sim-skill/reference/model-analysis.md](plant-sim-skill/reference/model-analysis.md), [plant-sim-skill/python/analyze_model.py](plant-sim-skill/python/analyze_model.py) |
+| Create repeatable tests | Turn discoveries and fixes into PASS/FAIL PowerShell tests. | [plant-sim-skill/templates/com-functional-test.ps1](plant-sim-skill/templates/com-functional-test.ps1) |
 | Grow the skill safely | Add only verified facts, keep entrypoints concise, and record future validation work. | [plant-sim-skill/ROADMAP.md](plant-sim-skill/ROADMAP.md), [plant-sim-skill/tests/regression-cases.md](plant-sim-skill/tests/regression-cases.md) |
 
 ## Requirements
@@ -64,7 +73,7 @@ Pass `-ProgID` when using another installed version, for example `25.4`.
 From [plant-sim-skill/](plant-sim-skill/), confirm Plant Simulation COM is reachable:
 
 ```powershell
-powershell -File scripts/run_simtalk.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -SimTalk "->integer; return version"
+powershell -File scripts/run_simtalk.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -SimTalk "->integer; return version" -ExpectedRegex '^\d+$'
 ```
 
 The result should be an integer such as `24004012`, which means Plant Simulation
@@ -79,7 +88,7 @@ powershell -File scripts/com_validate.ps1 -Model "D:\path\to\Model.psfm\`$.spp"
 Run a simulation and probe a KPI:
 
 ```powershell
-powershell -File scripts/run_sim.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -End 1:00:00 -Probe ".Models.Model.Drain.StatNumIn"
+powershell -File scripts/run_sim.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -End 1:00:00 -Probe ".Models.Model.Drain.StatNumIn" -Assert ".Models.Model.Drain.StatNumIn > 0"
 ```
 
 ## How To Use The Skill With An Agent
@@ -106,7 +115,12 @@ Use the plant-sim-skill skill. Debug this SimTalk method and prove it returns a 
 Use the plant-sim-skill skill. Build a Source -> Station -> Drain .psfm model and validate throughput.
 ```
 
-### Codex Or Other Agents
+### Codex
+
+Copy the folder to `<project>/.codex/skills/plant-sim-skill/` or
+`$CODEX_HOME/skills/plant-sim-skill/`, then restart/reload Codex.
+
+### Other Agents
 
 Copy [plant-sim-skill/](plant-sim-skill/) into the target repository and add this
 line to the target repo's `AGENTS.md`:

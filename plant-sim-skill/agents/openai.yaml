@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plant Simulation & SimTalk"
+  short_description: "Build and verify Plant Simulation models"
+  default_prompt: "Use $plant-sim-skill to build or debug this Plant Simulation model and verify the result over COM."

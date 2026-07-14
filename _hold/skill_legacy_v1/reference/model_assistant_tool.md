@@ -1,6 +1,6 @@
 # Model Assistant — the user's own Plant Simulation toolkit
 
-> Source: `ModelAssistantDevelopment_2404_20250625.psfm` (YAML export, Plant Sim **24.4** /
+> Source: `models/ModelAssistantDevelopment_2404_20250625.psfm` (YAML export, Plant Sim **24.4** /
 > "2404"), plus two intro decks in `references/`. Author: **Zhu Yi (yizhu@siemens.com)**,
 > Siemens DI, with Yang Yang; built for the RC-CN Plant Simulation Community.
 

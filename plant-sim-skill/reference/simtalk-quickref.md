@@ -92,7 +92,7 @@ deleteMethCall                               -- cancel a scheduled call
 ### Statistics / model
 ```
 obj.initStat            -- reset statistics for an object
-SimTime                 -- current simulation time
+EventController.SimTime -- current simulation time; bare `SimTime` is unknown in 2404
 obj.NumNodes  obj.node(i)            -- frame contents
 obj.NumSucc   obj.succ(i)            -- material-flow successors
 writeExcelFile(...) / writeExcelXMLFile(...)   -- export

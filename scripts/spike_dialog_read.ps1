@@ -1,7 +1,7 @@
 # SPIKE: can SimTalk ENUMERATE an existing dialog's elements at runtime?
 # If any of these work, mechanism B (pure declarative rebuild via Dialog.create*) is viable & lossless.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false); $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)
 try { $rc.SetTrustModels($true) } catch {}

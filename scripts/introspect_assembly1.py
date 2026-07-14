@@ -5,7 +5,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "plant-sim-skill", "python"))
 from psim import PlantSim  # noqa: E402
 
-MODEL = r"D:\Plant Simulation Skill\Small Parts Production.psfm\$.spp"
+MODEL = r"D:\Plant Simulation Skill\models\Small Parts Production.psfm\$.spp"
 F = ".Models.Assembly1"
 
 

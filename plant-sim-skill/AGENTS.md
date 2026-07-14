@@ -8,9 +8,10 @@ SimTalk and .psfm YAML, then validating behavior headlessly over COM.
 ## Start Here
 
 1. Read [reference/simtalk-house-style.md](reference/simtalk-house-style.md) before writing SimTalk.
-2. Use the portable COM harness in [scripts](scripts) for validation.
-3. Treat "model loads" as necessary but not sufficient proof.
-4. For skill maintenance work, use [ROADMAP.md](ROADMAP.md) as the work queue.
+2. Analyze an existing model with [reference/model-analysis.md](reference/model-analysis.md) before changing its structure.
+3. Use the portable COM harness in [scripts](scripts) for validation.
+4. Treat "model loads" as necessary but not sufficient proof.
+5. For skill maintenance work, use [ROADMAP.md](ROADMAP.md) as the work queue.
 
 ## Non-Negotiable Rules
 
@@ -39,9 +40,8 @@ Run these in order after code/YAML edits:
 
 ```powershell
 powershell -File scripts/com_validate.ps1 -Model "D:\path\to\Model.psfm\`$.spp"
-powershell -File scripts/run_simtalk.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -SimTalk "->integer; return version"
-powershell -File scripts/run_sim.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -End 1:00:00 -Probe "root.EventController.SimTime"
-powershell -File scripts/test_template.ps1
+powershell -File scripts/run_simtalk.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -SimTalk "->integer; return version" -ExpectedRegex '^\d+$'
+powershell -File scripts/run_sim.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -End 1:00:00 -Assert ".Models.Model.Drain.StatNumIn > 0"
 ```
 
 Use explicit -Model and -ProgID when needed for portability across machines and
@@ -57,6 +57,7 @@ Plant Simulation versions.
 - Model authoring workflow: [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md)
 - Resource object notes: [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md)
 - Failure patterns: [reference/gotchas.md](reference/gotchas.md)
+- Existing-model analysis: [reference/model-analysis.md](reference/model-analysis.md)
 - Python harness alternative: [python/README.md](python/README.md)
 - Skill growth plan: [ROADMAP.md](ROADMAP.md)
 
@@ -67,5 +68,6 @@ Plant Simulation versions.
 - .psfm COM entry point is $.spp inside the model folder; in PowerShell paths,
   escape the dollar sign with a backtick, for example `` `$.spp ``.
 
-Security note: object serialization/copy may include embedded source and secrets.
-Externalize sensitive values before sharing.
+Security note: loading a model may execute embedded SimTalk/Python. Use
+`-TrustModel` only for reviewed local models. Serialization/copy may also include
+embedded source and secrets; externalize sensitive values before sharing.

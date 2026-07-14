@@ -15,6 +15,7 @@ a Plant Simulation model or SimTalk method and prove the result works.
 | Silent failure debugging | Catch cases where a method loads but returns `void` at call time. |
 | `.psfm` authoring | Edit Plant Simulation folder-model YAML directly, including objects, connectors, methods, variables, and tables. |
 | From-scratch models | Scaffold a clean `.psfm`, add a production-line topology, and validate it by simulation. |
+| Existing-model analysis | Organize frames, objects, inheritance, controls, methods, and material-flow connections before editing. |
 | COM validation | Load models headless, run `ExecuteSimTalk`, run the clock, and check KPIs from PowerShell. |
 | Regression testing | Convert discoveries into PASS/FAIL tests that future agents can run. |
 | Skill maintenance | Grow the skill through verified references, templates, regression prompts, and roadmap items. |
@@ -57,7 +58,18 @@ You can also call it explicitly:
 Use the plant-sim-skill skill to debug this SimTalk method and validate it over COM.
 ```
 
-### Codex Or Other Agents
+### Codex
+
+Copy this folder to one of these locations:
+
+```text
+<project>/.codex/skills/plant-sim-skill/
+$CODEX_HOME/skills/plant-sim-skill/
+```
+
+Then restart or reload Codex. `agents/openai.yaml` supplies the UI metadata.
+
+### Other Agents
 
 Copy this folder into the target repo, for example:
 
@@ -92,7 +104,7 @@ Use `-ProgID` for another installed version.
 From this folder, confirm COM works:
 
 ```powershell
-powershell -File scripts/run_simtalk.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -SimTalk "->integer; return version"
+powershell -File scripts/run_simtalk.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -SimTalk "->integer; return version" -ExpectedRegex '^\d+$'
 ```
 
 Expected result: an integer like `24004012`, meaning Plant Simulation 24.4 build
@@ -107,7 +119,7 @@ powershell -File scripts/com_validate.ps1 -Model "D:\path\to\Model.psfm\`$.spp"
 Run the clock and probe a KPI:
 
 ```powershell
-powershell -File scripts/run_sim.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -End 1:00:00 -Probe ".Models.Model.Drain.StatNumIn"
+powershell -File scripts/run_sim.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -End 1:00:00 -Probe ".Models.Model.Drain.StatNumIn" -Assert ".Models.Model.Drain.StatNumIn > 0"
 ```
 
 ## The Core Workflow
@@ -135,6 +147,15 @@ method bodies can silently return `void`. Always call changed methods through
 5. Probe the method with `run_simtalk.ps1`.
 6. Save the behavior as a PASS/FAIL test.
 
+### Analyze An Existing Model
+
+1. Run `scripts/validate_psfm.ps1` as a structural gate.
+2. Run `python/analyze_model.py` for a Markdown or JSON structure report.
+3. Review frame ownership, inherited settings, controls, methods, and every flow edge.
+4. Confirm runtime assumptions and KPIs over COM before editing.
+
+See [reference/model-analysis.md](reference/model-analysis.md).
+
 ### Author A New `.psfm` Model
 
 Start from the verified empty model:
@@ -154,14 +175,15 @@ UUIDs from another model.
 
 ### Add A Control Method
 
-Use [templates/method.yaml](templates/method.yaml) as the starting point. Keep the
-`Program: |+1` body indentation exactly one leading space per SimTalk line.
+Use [templates/method.yaml](templates/method.yaml) as the starting point. Every
+nonblank `Program: |+1` body line needs the one YAML indentation space; preserve
+additional SimTalk indentation for nested blocks.
 
 ### Add A Functional Test
 
-Use [templates/com-functional-test.ps1](templates/com-functional-test.ps1) or
-[scripts/test_template.ps1](scripts/test_template.ps1). The test should print one
-clear `RESULT: PASS` or `RESULT: FAIL` line.
+Use [templates/com-functional-test.ps1](templates/com-functional-test.ps1). The test
+must print one clear `RESULT: PASS` or `RESULT: FAIL` line and return a matching
+process exit code.
 
 ## Reference Guide
 
@@ -175,6 +197,7 @@ clear `RESULT: PASS` or `RESULT: FAIL` line.
 | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md) | Natural-language-to-model workflow and success checklist. |
 | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | ParallelStation, Worker/Broker/Workplace/Importer, ShiftCalendar notes. |
 | [reference/gotchas.md](reference/gotchas.md) | Silent failures and debugging traps. |
+| [reference/model-analysis.md](reference/model-analysis.md) | Existing-model structure analysis and edit mapping. |
 
 ## Templates And Tests
 
@@ -203,6 +226,7 @@ starting points in [templates/](templates).
 
 ## Security Note
 
-Plant Simulation object serialization can copy source code exactly, including
-API keys, hardcoded local paths, and other secrets. Externalize sensitive values
-before sharing or committing models.
+Loading a model may execute embedded SimTalk or Python. Pass `-TrustModel` only for
+reviewed local models. Object serialization can also copy source code exactly,
+including API keys, hardcoded paths, and other secrets; externalize sensitive
+values before sharing or committing models.

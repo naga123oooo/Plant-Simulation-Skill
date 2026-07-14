@@ -2,7 +2,7 @@
 # Server + client both on 127.0.0.1 in ONE instance. Client sends the serialized
 # source frame; server callback (M_OnReceive) rebuilds it into the target frame.
 $ErrorActionPreference = "Stop"
-$model = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$model = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc   = ".ModelAssistants.ModelSyncCopy"
 $rc = New-Object -ComObject "Tecnomatix.PlantSimulation.RemoteControl.24.4"
 $rc.SetNoMessageBox($true); $rc.SetVisible($false); $rc.SetSuppressStartOf3D($true); $rc.SetSuppressOpenGL($true)

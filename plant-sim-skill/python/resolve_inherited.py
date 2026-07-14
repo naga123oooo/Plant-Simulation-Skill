@@ -79,10 +79,20 @@ def parse_yaml(filepath: str) -> dict:
         key = m.group(1)
         block = [lines[i]]
         j = i + 1
-        # continuation: indented lines or col-0 list items ("- ..."), until next top-level key
-        while j < n and lines[j][:1] in (" ", "\t", "-"):
-            block.append(lines[j])
-            j += 1
+        # A scalar remains one line. Once an indented/list continuation begins, retain
+        # blank lines inside the block until the next top-level key. SimTalk Program
+        # bodies commonly contain blank lines; stopping there silently truncated the
+        # method and hid dependencies below the first declaration section.
+        has_continuation = j < n and lines[j][:1] in (" ", "\t", "-")
+        if has_continuation:
+            while j < n:
+                if KEY_RE.match(lines[j]):
+                    break
+                if lines[j] == "" or lines[j][:1] in (" ", "\t", "-"):
+                    block.append(lines[j])
+                    j += 1
+                    continue
+                break
         if key not in SKIP_BLOCKS:
             if len(block) == 1:
                 out[key] = lines[i].split(":", 1)[1].strip()      # scalar value

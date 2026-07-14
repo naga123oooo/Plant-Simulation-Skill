@@ -222,8 +222,9 @@ A PythonModule stores its source in **`PythonCode` (string)** and derives from
 
 Guessed names (`Position3D`/`Orientation3D`/`Angle`/`Vertices`) are all unknown.
 Enumerate real names with `obj.putAttributeNamesIntoTable(t,true,false)`. Actual:
-- Position: `Coordinate3D` (array `[x,y,z]`). **Y is NEGATIVE downward** — positive
-  Y → "Object would be located outside of the Frame".
+- Position: `Coordinate3D` (array `[x,y,z]`). In a zero-origin frame, Y is negative
+  downward and positive Y can be outside the frame. Existing centered layouts may use
+  negative X/positive Y when their frame's non-zero `AxesOrigin` is preserved.
 - 2D rotation: **`ObjectAngle`** (real degrees) — a scalar, rides any real-attr copy.
 - Icon index: `CurrIconNo` (integer) — runtime/animation state; copy with care.
 - Connector bend points: **`CornerPointsArray`** typed `integer[2,*]` (empty for a

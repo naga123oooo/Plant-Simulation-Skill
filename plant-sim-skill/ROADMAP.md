@@ -21,21 +21,27 @@ or change a model and prove the result over COM.
 | SimTalk house style and gotchas | Verified | [reference/simtalk-house-style.md](reference/simtalk-house-style.md), [reference/gotchas.md](reference/gotchas.md) |
 | Basic `.psfm` folder authoring | Verified | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md), [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) |
 | COM validation harness | Verified | [reference/com-testing.md](reference/com-testing.md), [scripts](scripts) |
+| Static `.psfm` structure validation | Verified | [scripts/validate_psfm.ps1](scripts/validate_psfm.ps1) against the seed and `../models/ExampleModel.psfm` |
+| Focused model analysis | Verified | `analyze_model.py --frame/--recursive/--business-only` against Small Parts Production and the from-scratch analog |
+| Existing-model structure analysis | Verified | [reference/model-analysis.md](reference/model-analysis.md), [python/analyze_model.py](python/analyze_model.py) against ExampleModel and Small Parts Production |
+| Resolved cross-model layout comparison | Verified | [python/compare_layout.py](python/compare_layout.py); pinned fixture compares frame AxesOrigin, 42 core production/resource object types/positions, and 16 Conveyor/Track segment sets and lengths |
 | From-scratch model seed | Verified | [templates/empty.psfm/](templates/empty.psfm/) |
-| Advanced resources | Mixed | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) |
+| Worker/Broker/Workplace and ShiftCalendar | Verified from scratch | Repository fixtures `../models/WorkerTest.psfm`, `../models/ShiftTest.psfm` |
+| Analyze then rebuild without source copying | Verified | [tests/eval_prompts.md](tests/eval_prompts.md) E6/E7, `../models/SmallPartsCarrierLoopSkillTest.psfm`, `scripts/verify_no_copy.ps1`, `scripts/verify_no_source_code.ps1`, and `../scripts/test_small_parts_carrier_loop.ps1`; the target preserves the 42-object core layout and both Track AGVs with fresh UUIDs/SimTalk and zero six-line source-code windows |
+| Shift/output/utilization KPI dashboard | Verified | `../models/SmallPartsCarrierLoopSkillTest.psfm`; two-day COM run pins 8 h/day, 48 hourly rows, two daily rows, off-shift zero output, station utilization, and a bottleneck name |
+| Other advanced resources | Mixed | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) |
 | Model Assistant workflows | Project-specific | Root [docs](../docs) and root [scripts](../scripts) |
 
 ## Next Jobs
 
 | Priority | Job | Done When |
 |----------|-----|-----------|
-| P0 | Keep the skill entrypoints concise and link-first. | `SKILL.md`, `AGENTS.md`, and `README.md` point to current assets without copying reference detail. |
-| P0 | Expand template coverage for common authoring tasks. | Method, object, and COM-test templates exist and are referenced from the skill. |
-| P0 | Add regression prompts for known silent failures. | `tests/regression-cases.md` covers void returns, bad origins, bad wiring, and multi-output jams. |
-| P1 | Turn regression prompts into runnable repro models/tests. | Each high-risk gotcha has a small model or generated test that fails before the fix and passes after. |
-| P1 | Add a Model Assistant workflow package. | A focused doc or skill links root assistant docs/tests and defines the regression command sequence. |
-| P2 | Verify Worker/Broker/Workplace authoring end to end. | A small model loads, runs, and proves worker movement/availability KPIs over COM. |
-| P2 | Add cross-version validation notes. | Behavior is checked with at least one non-24.4 ProgID or clearly marked as pending. |
+| P0 | Turn regression prompts into runnable repro models/tests. | Each high-risk gotcha has a small red/green fixture, asserted output, and non-zero failure exit. |
+| P0 | Separate the distributable Skill from maintainer-only material. | A deterministic package contains only `SKILL.md`, `agents/`, required references, scripts, and assets. |
+| P1 | Add a machine-readable evidence ledger. | Every verified claim names its fixture, Plant version/build, command, and expected result. |
+| P1 | Add a Model Assistant workflow package. | A focused doc or companion skill links root assistant docs/tests and defines the regression sequence. |
+| P1 | Add cross-version validation. | Core probes run against at least one non-24.4 ProgID or are explicitly marked pending. |
+| P2 | Expand analysis semantics. | Reports already identify finite carrier Sources and graph cycles; done when they also identify explicit `move(...)` dependencies, resource-service relationships, and KPI candidates. |
 
 ## Verification Standard For New Facts
 

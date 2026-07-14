@@ -1,7 +1,7 @@
 # Copy the Namer assistant ACROSS TWO PROCESSES via socket string serialization
 # (methods incl. source + tables). No loadObject, no shared file.
 $ErrorActionPreference = "Stop"
-$psfm = "D:\Plant Simulation Skill\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
+$psfm = "D:\Plant Simulation Skill\models\ModelAssistantDevelopment_2404_20250625.psfm\`$.spp"
 $msc  = ".ModelAssistants.ModelSyncCopy"
 $port = 30055
 function New-RC {

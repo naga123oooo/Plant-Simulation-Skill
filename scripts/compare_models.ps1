@@ -25,9 +25,9 @@ function RunModel($path, $frame, $drainName) {
 }
 
 Write-Host "Running source Small Parts Production / Assembly1 (1 day)..."
-$src = RunModel 'D:\Plant Simulation Skill\Small Parts Production.psfm\$.spp' '.Models.Assembly1' 'Drain'
+$src = RunModel 'D:\Plant Simulation Skill\models\Small Parts Production.psfm\$.spp' '.Models.Assembly1' 'Drain'
 Write-Host "Running hand-built ExampleModel (1 day)..."
-$ex  = RunModel 'D:\Plant Simulation Skill\ExampleModel.psfm\$.spp' '.Models.Model' 'Drain'
+$ex  = RunModel 'D:\Plant Simulation Skill\models\ExampleModel.psfm\$.spp' '.Models.Model' 'Drain'
 
 Write-Host ""
 Write-Host "============================ COMPARISON ============================"
