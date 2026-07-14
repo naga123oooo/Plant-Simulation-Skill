@@ -1,0 +1,17 @@
+InternalClassType: Method
+Name: CountMS1
+Coordinate3D: [19,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: d87945cb-11ac-489b-9007-d7115c18dff3
+$SequenceNumber: 45
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Prove that loaded carriers reach the first machining station.
+ -- Called by MS1.EntranceCtrl; @ is the carrier.
+ -- ------------------------------------------------------------
+ -> boolean
+ if @.NumMU > 0
+     current.MS1Count += 1
+     return true
+ end
+ return false

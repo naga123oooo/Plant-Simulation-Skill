@@ -1,0 +1,16 @@
+InternalClassType: Station
+Name: MS5
+Coordinate3D: [7.5,-3,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 91ca51b6-967d-4cd5-917a-9c54c5aa5590
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 10
+$SequenceNumber: 25
+$Successors:
+-
+ $Succ: ce4926cc-6171-41c9-95c2-a341e933c0a5
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: ed54e3e4-661c-43ed-b2fa-5a516e3f640c
+ $SequenceNumber: 124
+$Predecessors:
+- 960b3b0b-207d-4092-9f35-ec203fadee58

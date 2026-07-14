@@ -1,0 +1,24 @@
+InternalClassType: Toolbar
+ChangePathCtrl:
+ConstructorCtrl:
+DestructorCtrl:
+Label: "Information Flow"
+MoveToFolderCtrl:
+Name: Toolbar
+UUID: 12f1864c-0b4d-4abc-84af-31cbc76a720d
+Visible: true
+$SequenceNumber: 4294967295
+$Objects:
+- e9640074-f663-4598-b36d-6ef4ce367e09
+- c3f73d39-d7ac-41db-a87a-218352941aff
+- fd5fbd6d-29be-4174-9f58-18c067b4d996
+- 419364af-7695-4788-a7c6-431f6048fc78
+- 98861e4e-284b-489b-a43b-7b4a3262fff0
+- 782bf58c-92a7-4d1b-bf19-161179297bad
+- da7c2d79-4b53-41bf-a4e0-dc15c62cf3db
+- 4dcd003b-b882-4f61-b83b-f28873a03aa9
+- 92b57d32-c045-4875-8e76-3fdb48728088
+- 02b2ba03-d59f-4caa-9455-89b4857b6095
+- 0c4fe4fd-efd0-47a7-8ea9-a1ec8080bbd4
+- a9f819e7-aeb0-40ff-84e0-15a4a1686c7f
+- 514419bc-0d82-417e-ae24-87b6f46126c7

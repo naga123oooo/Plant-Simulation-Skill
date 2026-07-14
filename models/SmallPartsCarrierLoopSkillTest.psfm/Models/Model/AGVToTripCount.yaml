@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: AGVToTripCount
+Coordinate3D: [11,-26,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: dfa15665-42bc-4ba5-9303-4c9ebeb3e743
+$SequenceNumber: 54
+$DataType: integer
+Value: 0

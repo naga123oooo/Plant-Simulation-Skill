@@ -1,0 +1,27 @@
+InternalClassType: AttributeExplorer
+Comment: "Live station state and throughput statistics used to locate bottlenecks"
+Coordinate3D: [14.5,13.5,0]
+CreateIn3D: true
+Label: "Live Station Results"
+Name: StationResultsExplorer
+Origin: 02b2ba03-d59f-4caa-9455-89b4857b6095
+UUID: 2bb98bee-c202-436a-91e6-43020e1df43b
+$SequenceNumber: 57
+$Objects:
+- ["MS1"]
+- ["AS1"]
+- ["AS2"]
+- ["MS2"]
+- ["MS3"]
+- ["MS4"]
+- ["AS3"]
+- ["AS4"]
+- ["MS5"]
+- ["AS5"]
+$Attributes:
+- ["statWorkingPortion","Working share"]
+- ["statWaitingPortion","Waiting share"]
+- ["statBlockingPortion","Blocked share"]
+- ["statNumOut","Processed units"]
+$ColumnWidths: [1,18]
+

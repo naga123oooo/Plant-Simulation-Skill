@@ -1,0 +1,29 @@
+InternalClassType: Conveyor
+Name: F7
+Coordinate3D: [14,-8,0]
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 5e1ab3cd-0ecd-4877-90b1-d89028e5a180
+ShiftcalendarObject: "ShiftCalendar"
+Length: 2
+Speed: 1
+Width: 1
+AutomaticStop: false
+TransferLengthToObject: false
+ExitCtrl: ".Models.Model.RouteAtF7"
+$SequenceNumber: 21
+$Successors:
+-
+ $Succ: 1243a155-db63-499f-b872-1ec65d340aa7
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 2494718b-1f33-4912-a071-a81645eaa58b
+ $SequenceNumber: 119
+-
+ $Succ: c1f01d2b-b479-4037-80d9-829403edaf9a
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 8c30d9c6-8d5e-4929-a91f-d1eb360617c7
+ $SequenceNumber: 120
+$Predecessors:
+- 7f57e386-f24a-47a0-8a23-6ca655d35957
+$CurveSegments:
+- 0
+- [180,2,0]

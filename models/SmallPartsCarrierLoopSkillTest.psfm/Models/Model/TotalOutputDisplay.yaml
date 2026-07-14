@@ -1,0 +1,12 @@
+InternalClassType: Display
+Active: true
+Color: 33023
+Comment: "Finished products:"
+Coordinate3D: [-10.6,-5.85,0]
+Font: 4
+Name: TotalOutputDisplay
+Origin: 8a1d998d-74ae-4625-8646-d6c865b0020c
+Path: "Drain.statDeleted"
+Transparent: true
+UUID: c7981890-1d38-4d3b-b08d-d48f236c0729
+$SequenceNumber: 82

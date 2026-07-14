@@ -1,0 +1,24 @@
+InternalClassType: Method
+Name: AGVFromBack
+Coordinate3D: [9,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 557a16c3-5cdf-4a84-a950-0dcd94cd0256
+$SequenceNumber: 40
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Pick a waiting test carrier up from F10 or park the return AGV.
+ -- Called by CrossTransferFromTest.BwExitCtrl; @ is Transporter.
+ -- ------------------------------------------------------------
+ -> boolean
+ var moved: boolean := false
+
+ @.Stopped := true
+ if @.NumMU = 0 and current.F10.NumMU > 0
+     moved := current.F10.MU(1).move(@)
+     if moved
+         @.Backwards := false
+         @.Stopped := false
+     end
+ end
+
+ return moved or @.Stopped

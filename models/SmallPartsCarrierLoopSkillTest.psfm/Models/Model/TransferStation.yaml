@@ -1,0 +1,18 @@
+InternalClassType: ParallelStation
+Name: TransferStation
+Coordinate3D: [-5,-4,0]
+Origin: 300afeb6-bf59-441a-b6d6-48b7f61cb871
+UUID: 5b54f856-3ae9-48fb-a235-8f5bb45e2e21
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 1
+XDim: 1
+YDim: 1
+$SequenceNumber: 33
+$Successors:
+-
+ $Succ: ac1f357b-9f9e-420b-b4ee-915048a4f7f6
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 4d96a353-e885-4cf7-b555-08c694f593cb
+ $SequenceNumber: 132
+$Predecessors:
+- 1fd59366-6596-49a3-ad33-18dbb282d639

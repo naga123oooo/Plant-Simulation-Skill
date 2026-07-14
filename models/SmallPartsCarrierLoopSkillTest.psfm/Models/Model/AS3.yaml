@@ -1,0 +1,16 @@
+InternalClassType: Station
+Name: AS3
+Coordinate3D: [17,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 74b00d8f-a7cb-45d9-bfda-7c6a4b5acbaa
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 6
+$SequenceNumber: 19
+$Successors:
+-
+ $Succ: f99d8bba-f641-4318-ad6e-a2ec27a9119e
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: e071ecd7-67fe-4539-b343-e76ff7b7d4cd
+ $SequenceNumber: 117
+$Predecessors:
+- 76a2cc00-d77e-4676-b30c-c67ec5488ae3

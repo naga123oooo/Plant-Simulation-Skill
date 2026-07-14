@@ -1,0 +1,32 @@
+InternalClassType: Method
+Name: RouteAtF7
+Coordinate3D: [13,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: dc2497b8-c292-4089-946c-1d8471de59b2
+$SequenceNumber: 42
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Send every third carrier through the two-AGV test detour.
+ -- Called by F7.ExitCtrl; @ is the carrier and ? is F7.
+ -- ------------------------------------------------------------
+ -> boolean
+ var agv: object
+ var moved: boolean := false
+
+ current.RouteCounter += 1
+ if current.RouteCounter mod 3 = 0 and current.CrossTransferToTest.NumMU = 1
+     agv := current.CrossTransferToTest.MU(1)
+     if agv.Backwards and agv.Stopped and agv.NumMU = 0
+         moved := @.move(agv)
+         if moved
+             agv.Backwards := false
+             agv.Stopped := false
+         end
+     end
+ end
+
+ if not moved
+     moved := @.move(current.F8)
+ end
+
+ return moved

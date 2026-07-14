@@ -1,0 +1,46 @@
+InternalClassType: Method
+Name: SampleHourlyKPI
+Coordinate3D: [19,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: f9ecb099-4cb5-43a5-b58d-7373d779191a
+$SequenceNumber: 230
+Program: |+1
+ ------------------------------------------------------------
+ --| Function : append one hourly output sample and one row every 24 h
+ --| Called   : scheduled hourly by InitKPITracking and by itself
+ ------------------------------------------------------------
+ -> integer
+ var cumulative:integer := current.Drain.StatNumIn
+ var hourlyDelta:integer := cumulative - current.LastHourlyOutput
+ var dailyDelta:integer
+ var row:integer
+ var dailyRow:integer
+ var bottleneck:string
+ var hourly:object := current.HourlyOutput
+ var daily:object := current.DailyOutput
+ var summary:object := current.SystemSummary
+
+ current.SampleHour += 1
+ row := hourly.ydim + 1
+ hourly[1,row] := current.SampleHour
+ hourly[2,row] := hourlyDelta
+ hourly[3,row] := cumulative
+ current.LastHourlyOutput := cumulative
+
+ if (current.SampleHour mod 24) = 0
+     dailyDelta := cumulative - current.LastDailyOutput
+     dailyRow := daily.ydim + 1
+     daily[1,dailyRow] := current.SampleHour div 24
+     daily[2,dailyRow] := dailyDelta
+     daily[3,dailyRow] := cumulative
+     daily[4,dailyRow] := 8.0
+     current.LastDailyOutput := cumulative
+ end
+
+ bottleneck := current.UpdateStationUtilization
+ summary[2,3] := to_str(cumulative)
+ summary[2,4] := to_str(hourlyDelta)
+ summary[2,5] := to_str(cumulative - current.LastDailyOutput)
+ summary[2,6] := bottleneck
+ current.&SampleHourlyKPI.executeIn(1:0:0)
+ return hourlyDelta

@@ -1,0 +1,23 @@
+InternalClassType: Method
+Name: ModelSignature
+Coordinate3D: [25,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 5fa5bc95-0fd3-4ab2-884b-9b18290e108c
+$SequenceNumber: 48
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Return a non-void runtime signature for COM regression tests.
+ -- Called explicitly by the PowerShell harness.
+ -- ------------------------------------------------------------
+ -> string
+ return to_str("source=", current.Source_Paletts.Path.Name,
+     ";sourceOut=", current.Source_Paletts.StatNumOut,
+     ";loaded=", current.LoadedCount,
+     ";ms1=", current.MS1Count,
+     ";ms4=", current.MS4Count,
+     ";unloaded=", current.UnloadedCount,
+     ";returns=", current.ReturnCount,
+     ";agvTo=", current.AGVToTripCount,
+     ";agvFrom=", current.AGVFromTripCount,
+     ";trackToMU=", current.CrossTransferToTest.NumMU,
+     ";trackFromMU=", current.CrossTransferFromTest.NumMU)

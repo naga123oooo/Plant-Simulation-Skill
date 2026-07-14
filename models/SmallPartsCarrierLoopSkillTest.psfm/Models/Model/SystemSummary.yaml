@@ -1,0 +1,32 @@
+InternalClassType: DataTable
+Name: SystemSummary
+Coordinate3D: [-13,16,0]
+Origin: fd5fbd6d-29be-4174-9f58-18c067b4d996
+UUID: 56843eb5-4110-4342-9bbc-354f35014276
+Label: "Simulation Result Summary"
+$SequenceNumber: 232
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 20
+  DataType: string
+  MaxXDim: 3
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+   DataType: string
+   Width: 24
+  -
+   Index: 2
+   DataType: string
+   Width: 30
+  -
+   Index: 3
+   DataType: string
+   Width: 14
+ ColumnIndex: [string,4,~,"Metric","Value","Unit / Meaning"]
+ Columns:
+ - [1,string,6,"Shift schedule","Scheduled work","Total finished output","Last completed hour output","Current-day output","Rank-1 station candidates"]
+ - [2,string,6,"06:00-14:00","8","0","0","0","Not simulated"]
+ - [3,string,6,"daily","hours/day","products","products/hour","products","highest utilization"]

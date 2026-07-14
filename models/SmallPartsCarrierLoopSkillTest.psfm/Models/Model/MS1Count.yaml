@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: MS1Count
+Coordinate3D: [3,-26,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: 347d4dec-3d60-4cbb-9b43-be8adc43b812
+$SequenceNumber: 50
+$DataType: integer
+Value: 0

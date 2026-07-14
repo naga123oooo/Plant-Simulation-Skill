@@ -1,0 +1,27 @@
+InternalClassType: Method
+Name: QueueForAGVFrom
+Coordinate3D: [15,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: b656e513-9acd-4766-8919-e971155f7d40
+$SequenceNumber: 43
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Load the return AGV when it is parked; otherwise leave @ at F10.
+ -- Called by F10.ExitCtrl; @ is the tested carrier.
+ -- ------------------------------------------------------------
+ -> boolean
+ var agv: object
+ var moved: boolean := false
+
+ if current.CrossTransferFromTest.NumMU = 1
+     agv := current.CrossTransferFromTest.MU(1)
+     if agv.Backwards and agv.Stopped and agv.NumMU = 0
+         moved := @.move(agv)
+         if moved
+             agv.Backwards := false
+             agv.Stopped := false
+         end
+     end
+ end
+
+ return moved

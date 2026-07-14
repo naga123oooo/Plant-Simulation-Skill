@@ -1,0 +1,27 @@
+InternalClassType: Conveyor
+Name: F0
+Coordinate3D: [-2,-1,0]
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 116ef971-47a4-467c-ae1a-ffc021c7bfee
+ShiftcalendarObject: "ShiftCalendar"
+Length: 11.141592653589793
+Speed: 1
+Width: 1
+AutomaticStop: false
+TransferLengthToObject: false
+EntranceCtrl: ".Models.Model.LoadPart"
+$SequenceNumber: 6
+$Successors:
+-
+ $Succ: 2c9eac70-7d9e-4b93-8888-9d9c6ba58a4e
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: ea3ebee7-11e6-4b92-a8dc-7b83b41f2914
+ $SequenceNumber: 104
+$Predecessors:
+- a60d1f03-b48b-434a-9d3f-ce2d6e6ca074
+- 537f6aad-424f-4b18-bd6d-5e21d5b4fe3a
+$CurveSegments:
+- 0
+- [-90,5,0]
+- [0,90,2,0]
+- [0,3,0]

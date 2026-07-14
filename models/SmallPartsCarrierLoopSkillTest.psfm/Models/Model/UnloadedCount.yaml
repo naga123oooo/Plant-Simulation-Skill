@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: UnloadedCount
+Coordinate3D: [7,-26,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: ea2b7440-ec09-4e78-8437-d1e1fe1b14f9
+$SequenceNumber: 52
+$DataType: integer
+Value: 0

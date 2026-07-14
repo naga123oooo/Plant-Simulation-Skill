@@ -1,0 +1,22 @@
+InternalClassType: AttributeExplorer
+Comment: "Manual station cycle-time, availability, repair and shift settings"
+Coordinate3D: [-9,13.5,0]
+CreateIn3D: true
+Label: "Manual Station Parameters"
+Name: MachiningParametersExplorer
+Origin: 02b2ba03-d59f-4caa-9455-89b4857b6095
+UUID: ef77e88c-b5fd-4ecd-8c27-b721f702e24a
+$SequenceNumber: 58
+$Objects:
+- ["MS1"]
+- ["MS2"]
+- ["MS3"]
+- ["MS4"]
+- ["MS5"]
+$Attributes:
+- ["procTime","Processing time"]
+- ["Availability","Availability (%)"]
+- ["MTTR","Mean time to repair"]
+- ["ShiftcalendarObject","Shift calendar"]
+$ColumnWidths: [1,18]
+

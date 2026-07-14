@@ -1,0 +1,24 @@
+InternalClassType: DataTable
+Name: StationUtilization
+Coordinate3D: [15.75,16,0]
+Origin: fd5fbd6d-29be-4174-9f58-18c067b4d996
+UUID: bee21824-30ee-4460-927a-7473a807d8e5
+Label: "Detailed Station Results"
+$SequenceNumber: 222
+$Data:
+ ListFormat:
+  ColumnIndex: true
+  ColumnWidth: 18
+  DataType: string
+  MaxXDim: 8
+  ShowDataType: true
+ ColumnIndex: [string,9,~,"Station","Shift Utilization %","Calendar Working %","Shift Waiting %","Shift Blocked %","Processed","Rank","Bottleneck"]
+ Columns:
+ - [1,string,10,"MS1","AS1","AS2","MS2","MS3","MS4","AS3","AS4","MS5","AS5"]
+ - [2,real,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
+ - [3,real,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
+ - [4,real,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
+ - [5,real,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
+ - [6,integer,10,0,0,0,0,0,0,0,0,0,0]
+ - [7,integer,10,0,0,0,0,0,0,0,0,0,0]
+ - [8,boolean,10,0,0,0,0,0,0,0,0,0,0]

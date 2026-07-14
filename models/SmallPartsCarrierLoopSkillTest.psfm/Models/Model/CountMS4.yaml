@@ -1,0 +1,17 @@
+InternalClassType: Method
+Name: CountMS4
+Coordinate3D: [21,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 96d85834-34a4-41af-a308-04e5bd3712a9
+$SequenceNumber: 46
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Prove that loaded carriers traverse the long production route.
+ -- Called by MS4.EntranceCtrl; @ is the carrier.
+ -- ------------------------------------------------------------
+ -> boolean
+ if @.NumMU > 0
+     current.MS4Count += 1
+     return true
+ end
+ return false

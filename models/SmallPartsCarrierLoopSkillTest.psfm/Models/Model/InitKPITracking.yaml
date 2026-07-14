@@ -1,0 +1,91 @@
+InternalClassType: Method
+Name: InitKPITracking
+Coordinate3D: [17,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 06f1a92c-3117-4bd3-a22c-e3a0f52fba75
+$SequenceNumber: 229
+Program: |+1
+ ------------------------------------------------------------
+ --| Function : initialize hourly/daily output and station KPI tracking
+ --| Called   : frame InitCtrl on reset; may also be COM-probed
+ ------------------------------------------------------------
+ -> string
+ var hourly:object := current.HourlyOutput
+ var daily:object := current.DailyOutput
+ var details:object := current.StationUtilization
+ var summary:object := current.SystemSummary
+ var initialBottleneck:string
+
+ hourly.deleteContents
+ hourly.ColumnIndex := true
+ hourly.setDataType(1, "integer")
+ hourly.setDataType(2, "integer")
+ hourly.setDataType(3, "integer")
+ hourly[1,0] := "SimulationHour"
+ hourly[2,0] := "Output"
+ hourly[3,0] := "Cumulative"
+
+ daily.deleteContents
+ daily.ColumnIndex := true
+ daily.setDataType(1, "integer")
+ daily.setDataType(2, "integer")
+ daily.setDataType(3, "integer")
+ daily.setDataType(4, "real")
+ daily[1,0] := "SimulationDay"
+ daily[2,0] := "Output"
+ daily[3,0] := "Cumulative"
+ daily[4,0] := "ScheduledHours"
+
+ details.deleteContents
+ details.ColumnIndex := true
+ details.setDataType(1, "string")
+ details.setDataType(2, "real")
+ details.setDataType(3, "real")
+ details.setDataType(4, "real")
+ details.setDataType(5, "real")
+ details.setDataType(6, "integer")
+ details.setDataType(7, "integer")
+ details.setDataType(8, "boolean")
+ details[1,0] := "Station"
+ details[2,0] := "ShiftUtilizationPct"
+ details[3,0] := "CalendarWorkingPct"
+ details[4,0] := "ShiftWaitingPct"
+ details[5,0] := "ShiftBlockedPct"
+ details[6,0] := "Processed"
+ details[7,0] := "Rank"
+ details[8,0] := "Bottleneck"
+
+ summary.deleteContents
+ summary.ColumnIndex := true
+ summary.setDataType(1, "string")
+ summary.setDataType(2, "string")
+ summary.setDataType(3, "string")
+ summary[1,0] := "Metric"
+ summary[2,0] := "Value"
+ summary[3,0] := "Unit / Meaning"
+ summary[1,1] := "Shift schedule"
+ summary[2,1] := "06:00-14:00"
+ summary[3,1] := "daily"
+ summary[1,2] := "Scheduled work"
+ summary[2,2] := "8"
+ summary[3,2] := "hours/day"
+ summary[1,3] := "Total finished output"
+ summary[2,3] := to_str(current.Drain.StatNumIn)
+ summary[3,3] := "products"
+ summary[1,4] := "Last completed hour output"
+ summary[2,4] := "0"
+ summary[3,4] := "products/hour"
+ summary[1,5] := "Current-day output"
+ summary[2,5] := "0"
+ summary[3,5] := "products"
+ summary[1,6] := "Rank-1 station candidates"
+ summary[2,6] := "Not simulated"
+ summary[3,6] := "highest utilization"
+
+ current.LastHourlyOutput := current.Drain.StatNumIn
+ current.LastDailyOutput := current.Drain.StatNumIn
+ current.SampleHour := 0
+ initialBottleneck := current.UpdateStationUtilization
+ summary[2,6] := initialBottleneck
+ current.&SampleHourlyKPI.executeIn(1:0:0)
+ return to_str("OK: hourly/daily KPI tracking; initial bottleneck=", initialBottleneck)

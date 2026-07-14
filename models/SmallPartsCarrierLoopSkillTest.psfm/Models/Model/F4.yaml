@@ -1,0 +1,25 @@
+InternalClassType: Conveyor
+Name: F4
+Coordinate3D: [20,6,0]
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 1e0031ca-cad9-42a0-9555-6218c196e655
+ShiftcalendarObject: "ShiftCalendar"
+Length: 9.1915926535897938
+Speed: 1
+Width: 1
+AutomaticStop: false
+TransferLengthToObject: false
+$SequenceNumber: 14
+$Successors:
+-
+ $Succ: c0488e14-b710-4998-b491-bc9299cdcce5
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 4b02f8e2-4af2-4015-a4d7-d7c593c01a88
+ $SequenceNumber: 112
+$Predecessors:
+- 523f728f-40b4-42d4-aaaf-3a8917f88f9b
+$CurveSegments:
+- 0
+- [0,2.0500000000000003,0]
+- [0,90,2,0]
+- [0,4,0]

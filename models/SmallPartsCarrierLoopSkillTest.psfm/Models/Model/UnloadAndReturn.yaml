@@ -1,0 +1,23 @@
+InternalClassType: Method
+Name: UnloadAndReturn
+Coordinate3D: [23,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 0ac649f2-0753-42dd-b9aa-547ddbdc5121
+$SequenceNumber: 47
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Unload the completed part to Line1; the empty carrier returns to F0.
+ -- Called by F11.EntranceCtrl; @ is the carrier.
+ -- ------------------------------------------------------------
+ -> boolean
+ var moved: boolean := false
+
+ if @.NumMU > 0
+     moved := @.MU(1).move(current.Line1)
+     if moved
+         current.UnloadedCount += 1
+     end
+ end
+ current.ReturnCount += 1
+
+ return moved

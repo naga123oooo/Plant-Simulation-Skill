@@ -1,0 +1,16 @@
+InternalClassType: Station
+Name: MS2
+Coordinate3D: [19,6,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 69683051-8419-4da0-b4a7-aa469f7ca1c0
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 8
+$SequenceNumber: 13
+$Successors:
+-
+ $Succ: 1e0031ca-cad9-42a0-9555-6218c196e655
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 523f728f-40b4-42d4-aaaf-3a8917f88f9b
+ $SequenceNumber: 111
+$Predecessors:
+- aaebb115-1f00-4fd9-9d60-6e0599ee27a1

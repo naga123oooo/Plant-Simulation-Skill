@@ -1,0 +1,17 @@
+InternalClassType: Chart
+Name: HourlyOutputChart
+Coordinate3D: [0.75,13.5,0]
+Origin: 4eaedeef-39df-48e7-b361-445c488bd974
+UUID: 2cbf8b2a-1402-4e8a-882a-e27b9e30a2a9
+Label: "Hourly Output"
+Title: "Hourly finished-product output"
+ChartType: "Columns"
+CollectData: true
+DataInColumn: true
+DataRange: "{1,1}..{2,*}"
+DataTable: ".Models.Model.HourlyOutput"
+LegendLocation: "Right"
+UseInputChannels: false
+XLabel: "Simulation hour"
+YLabel: "Finished products"
+$SequenceNumber: 64

@@ -1,0 +1,16 @@
+InternalClassType: DismantleStation
+Name: Unload
+Coordinate3D: [26.05,-1,0]
+Origin: dc2aa436-c7ff-4d31-ab01-1e2a950e5cb4
+UUID: 1d07e346-a4f2-4975-9fcb-95c425ab5239
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 0
+$SequenceNumber: 31
+$Successors:
+-
+ $Succ: 6a6e4dcc-d42b-45fc-9969-2cc01cad0d4c
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 7e8210cf-9775-495e-b881-a22c9c6e6f4a
+ $SequenceNumber: 130
+$Predecessors:
+- 30684b68-0a72-45c6-986e-8ef9329a8793

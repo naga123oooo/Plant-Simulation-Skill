@@ -1,0 +1,17 @@
+InternalClassType: Source
+Name: Source_Paletts
+Coordinate3D: [-4,-1,0]
+Origin: 290c1326-a7fe-4562-9acc-e33f80b85de0
+UUID: cae83260-2bfe-4905-bcc8-016423c42526
+ShiftcalendarObject: "ShiftCalendar"
+Interval: 5
+Number: 4
+MUSelection: "Constant"
+Path: ".MUs.Container"
+$SequenceNumber: 5
+$Successors:
+-
+ $Succ: 116ef971-47a4-467c-ae1a-ffc021c7bfee
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: a60d1f03-b48b-434a-9d3f-ce2d6e6ca074
+ $SequenceNumber: 103

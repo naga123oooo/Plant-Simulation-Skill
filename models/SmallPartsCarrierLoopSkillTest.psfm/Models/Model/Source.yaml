@@ -1,0 +1,16 @@
+InternalClassType: Source
+Name: Source
+Coordinate3D: [-4,8,0]
+Origin: 290c1326-a7fe-4562-9acc-e33f80b85de0
+UUID: 79e0be86-ccb1-4a6a-8ec3-ebdc3b46ac5c
+ShiftcalendarObject: "ShiftCalendar"
+Interval: 12
+MUSelection: "Constant"
+Path: ".MUs.Part"
+$SequenceNumber: 2
+$Successors:
+-
+ $Succ: 9856939a-49a8-4c13-97b1-9d908f9e4278
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: f16b191d-ad0a-4a9e-89e1-3dcd50e16f19
+ $SequenceNumber: 101

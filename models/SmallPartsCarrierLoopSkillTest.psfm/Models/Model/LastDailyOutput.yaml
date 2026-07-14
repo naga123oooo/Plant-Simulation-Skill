@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: LastDailyOutput
+Coordinate3D: [19,-26,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: fc8ab34d-ccad-4b22-8e4c-a8bd58ed7364
+DataType: integer
+Value: 0
+$SequenceNumber: 226

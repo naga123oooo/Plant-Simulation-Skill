@@ -1,0 +1,13 @@
+InternalClassType: ParallelStation
+Name: LoadStation
+Coordinate3D: [0,8.3,0]
+Origin: 300afeb6-bf59-441a-b6d6-48b7f61cb871
+UUID: f66e4533-c8a3-4322-8513-f86fb9a8daf7
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 0
+XDim: 1
+YDim: 1
+ExitLocked: true
+$SequenceNumber: 4
+$Predecessors:
+- 19fab8d8-9cbd-4657-ab1d-cd701defb2cd

@@ -1,0 +1,28 @@
+InternalClassType: Method
+Name: AGVFromFront
+Coordinate3D: [11,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 805bff37-23dc-4401-8fd8-7b4b6feaa441
+$SequenceNumber: 41
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Unload a tested carrier at AS5 and return the AGV to F10.
+ -- Called by CrossTransferFromTest.ExitCtrl; @ is Transporter.
+ -- ------------------------------------------------------------
+ -> boolean
+ var moved: boolean := false
+
+ @.Stopped := true
+ if @.NumMU > 0
+     waituntil current.AS5.NumMU = 0 prio 1
+     moved := @.MU(1).move(current.AS5)
+     if moved
+         current.AGVFromTripCount += 1
+     end
+ end
+ if moved
+     @.Backwards := true
+     @.Stopped := false
+ end
+
+ return moved

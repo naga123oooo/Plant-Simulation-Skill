@@ -1,0 +1,18 @@
+InternalClassType: AssemblyStation
+Name: MS3
+Coordinate3D: [24.05,-1,0]
+Origin: cac30d0d-6a0b-4a25-848d-6a6e56a283f9
+UUID: c0488e14-b710-4998-b491-bc9299cdcce5
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 8
+AssemblyMode: "Attach MUs"
+MainMU: 1
+$SequenceNumber: 15
+$Successors:
+-
+ $Succ: 2e2171a3-a641-46d9-8b1f-f9de6f9540c8
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 9b14fb11-c131-4d0d-94c8-56d734b11c9a
+ $SequenceNumber: 113
+$Predecessors:
+- 4b02f8e2-4af2-4015-a4d7-d7c593c01a88

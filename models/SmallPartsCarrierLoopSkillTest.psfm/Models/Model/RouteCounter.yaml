@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Name: RouteCounter
+Coordinate3D: [15,-26,0]
+Origin: c3f73d39-d7ac-41db-a87a-218352941aff
+UUID: f1595607-202d-4dc4-9e26-e1c7d12b391d
+$SequenceNumber: 56
+$DataType: integer
+Value: 0

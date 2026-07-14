@@ -1,0 +1,17 @@
+InternalClassType: Station
+Name: MS1
+Coordinate3D: [4,6,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 2c9eac70-7d9e-4b93-8888-9d9c6ba58a4e
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 8
+EntranceCtrl: ".Models.Model.CountMS1"
+$SequenceNumber: 7
+$Successors:
+-
+ $Succ: 495da1d4-66e6-440b-9345-c4d20ea73e22
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 2051cc1b-a0b1-4eb9-ae05-faa5180aa39c
+ $SequenceNumber: 105
+$Predecessors:
+- ea3ebee7-11e6-4b92-a8dc-7b83b41f2914

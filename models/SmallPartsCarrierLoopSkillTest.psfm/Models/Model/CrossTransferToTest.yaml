@@ -1,0 +1,29 @@
+InternalClassType: Track
+Name: CrossTransferToTest
+Coordinate3D: [12.45,-7.45,0]
+Origin: 06e495f2-6ab3-4f21-906a-47984e891534
+UUID: c1f01d2b-b479-4037-80d9-829403edaf9a
+ShiftcalendarObject: "ShiftCalendar"
+Length: 4
+Width: 1.2
+TransferLengthToObject: true
+ExitCtrl: ".Models.Model.AGVToFront"
+ExitCtrlFront: true
+ExitCtrlRear: false
+ExitCtrlOnce: false
+BwExitCtrl: ".Models.Model.AGVToBack"
+BwExitCtrlFront: false
+BwExitCtrlRear: true
+InitCtrl: ".Models.Model.InitTrackTo"
+$SequenceNumber: 23
+$Successors:
+-
+ $Succ: ffc14a5a-882d-4488-99ae-5e518498caae
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 7b610ed6-fe49-420a-81d1-bd911d4705d1
+ $SequenceNumber: 122
+$Predecessors:
+- 8c30d9c6-8d5e-4929-a91f-d1eb360617c7
+$CurveSegments:
+- 0
+- [-90,4,0]

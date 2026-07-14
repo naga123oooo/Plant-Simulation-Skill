@@ -1,0 +1,17 @@
+InternalClassType: Station
+Name: AS5
+Coordinate3D: [1,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: 9a57c79b-3c51-45d6-850a-fc6e357de4ae
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 6
+$SequenceNumber: 28
+$Successors:
+-
+ $Succ: 7fbf4c09-f017-4ba6-bf84-607a30d41048
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 79653461-d0c2-4c7b-99a2-eda5a32f460c
+ $SequenceNumber: 127
+$Predecessors:
+- 38a47d47-d3d9-4b9b-9498-9e7ab146844a
+- d7598858-fc01-4423-a870-c1246701920d

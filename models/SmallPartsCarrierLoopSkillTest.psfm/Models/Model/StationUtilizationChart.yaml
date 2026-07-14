@@ -1,0 +1,17 @@
+InternalClassType: Chart
+Name: StationUtilizationChart
+Coordinate3D: [5.75,13.5,0]
+Origin: 4eaedeef-39df-48e7-b361-445c488bd974
+UUID: e138d868-d6f8-40ea-9615-5fe926dfea30
+Label: "Station Utilization"
+Title: "Shift-normalized station utilization"
+ChartType: "Columns"
+CollectData: true
+DataInColumn: true
+DataRange: "{1,1}..{2,*}"
+DataTable: ".Models.Model.StationUtilization"
+LegendLocation: "Right"
+UseInputChannels: false
+XLabel: "Station"
+YLabel: "Utilization %"
+$SequenceNumber: 84

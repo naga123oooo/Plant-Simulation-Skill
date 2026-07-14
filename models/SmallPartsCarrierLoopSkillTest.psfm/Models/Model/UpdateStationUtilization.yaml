@@ -1,0 +1,100 @@
+InternalClassType: Method
+Name: UpdateStationUtilization
+Coordinate3D: [21,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 8302e258-21de-4ee3-a0b3-bc291cd36aa6
+$SequenceNumber: 231
+Program: |+1
+ ------------------------------------------------------------
+ --| Function : calculate shift-normalized station utilization and rank
+ --| Called   : InitKPITracking, then every hour by SampleHourlyKPI
+ ------------------------------------------------------------
+ -> string
+ var stations:object[]
+ var station:object
+ var details:object := current.StationUtilization
+ var elapsedSeconds:real := current.EventController.SimTime
+ var remainingSeconds:real := elapsedSeconds
+ var activeSeconds:real := 0.0
+ var activeShare:real := 1.0
+ var calendarWorking:real
+ var utilization:real
+ var waiting:real
+ var blocked:real
+ var rank:integer
+ var bottlenecks:string := ""
+
+ stations.append(current.MS1)
+ stations.append(current.AS1)
+ stations.append(current.AS2)
+ stations.append(current.MS2)
+ stations.append(current.MS3)
+ stations.append(current.MS4)
+ stations.append(current.AS3)
+ stations.append(current.AS4)
+ stations.append(current.MS5)
+ stations.append(current.AS5)
+
+ while remainingSeconds >= 86400.0
+     activeSeconds += 28800.0
+     remainingSeconds -= 86400.0
+ end
+ if remainingSeconds > 28800.0
+     activeSeconds += 28800.0
+ else
+     activeSeconds += remainingSeconds
+ end
+ if elapsedSeconds > 0.0
+     activeShare := activeSeconds / elapsedSeconds
+ end
+ if activeShare <= 0.0
+     activeShare := 1.0
+ end
+
+ details.setDataType(1, "string")
+ details.setDataType(2, "real")
+ details.setDataType(3, "real")
+ details.setDataType(4, "real")
+ details.setDataType(5, "real")
+ details.setDataType(6, "integer")
+ details.setDataType(7, "integer")
+ details.setDataType(8, "boolean")
+
+ for var i := 1 to stations.Dim
+     station := stations[i]
+     calendarWorking := station.StatWorkingPortion * 100.0
+     utilization := calendarWorking / activeShare
+     waiting := station.StatWaitingPortion * 100.0 / activeShare
+     blocked := station.StatBlockingPortion * 100.0 / activeShare
+     if utilization > 100.0 then utilization := 100.0 end
+     if waiting > 100.0 then waiting := 100.0 end
+     if blocked > 100.0 then blocked := 100.0 end
+
+     details[1,i] := station.Name
+     details[2,i] := utilization
+     details[3,i] := calendarWorking
+     details[4,i] := waiting
+     details[5,i] := blocked
+     details[6,i] := station.StatNumOut
+ next
+
+ for var k := 1 to stations.Dim
+     rank := 1
+     for var j := 1 to stations.Dim
+         if details[2,j] > details[2,k]
+             rank += 1
+         end
+     next
+     details[7,k] := rank
+     details[8,k] := (rank = 1)
+     if rank = 1
+         if bottlenecks /= ""
+             bottlenecks += ","
+         end
+         bottlenecks += stations[k].Name
+     end
+ next
+
+ current.BottleneckStation := bottlenecks
+ current.SystemSummary[2,6] := bottlenecks
+ return current.BottleneckStation

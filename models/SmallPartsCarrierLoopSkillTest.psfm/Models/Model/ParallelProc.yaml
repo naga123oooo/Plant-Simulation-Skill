@@ -1,0 +1,18 @@
+InternalClassType: ParallelStation
+Name: ParallelProc
+Coordinate3D: [-2,8,0]
+Origin: 300afeb6-bf59-441a-b6d6-48b7f61cb871
+UUID: 9856939a-49a8-4c13-97b1-9d908f9e4278
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 8
+XDim: 2
+YDim: 2
+$SequenceNumber: 3
+$Successors:
+-
+ $Succ: f66e4533-c8a3-4322-8513-f86fb9a8daf7
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 19fab8d8-9cbd-4657-ab1d-cd701defb2cd
+ $SequenceNumber: 102
+$Predecessors:
+- f16b191d-ad0a-4a9e-89e1-3dcd50e16f19

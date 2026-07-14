@@ -1,0 +1,21 @@
+InternalClassType: Method
+Name: InitTrackTo
+Coordinate3D: [1,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: 99795c1f-7ab9-420c-848d-8e2ab4074780
+$SequenceNumber: 36
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Create the outbound cross-transfer vehicle from scratch.
+ -- Called by CrossTransferToTest.InitCtrl.
+ -- ------------------------------------------------------------
+ -> boolean
+ var agv: object
+
+ if current.CrossTransferToTest.NumMU = 0
+     agv := .MUs.Transporter.create(current.CrossTransferToTest, 2)
+     agv.Backwards := true
+     agv.Stopped := false
+ end
+
+ return current.CrossTransferToTest.NumMU = 1

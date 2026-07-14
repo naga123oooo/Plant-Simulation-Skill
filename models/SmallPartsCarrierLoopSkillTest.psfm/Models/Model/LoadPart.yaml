@@ -1,0 +1,22 @@
+InternalClassType: Method
+Name: LoadPart
+Coordinate3D: [17,-24,0]
+Origin: e9640074-f663-4598-b36d-6ef4ce367e09
+UUID: f4ab9295-c1d6-49b5-bd1b-a48966f92f8c
+$SequenceNumber: 44
+Program: |+1
+ -- ------------------------------------------------------------
+ -- Load one staged part into an empty carrier entering F0.
+ -- Called by F0.EntranceCtrl; @ is the carrier.
+ -- ------------------------------------------------------------
+ -> boolean
+ var moved: boolean := false
+
+ if @.NumMU = 0 and current.LoadStation.NumMU > 0
+     moved := current.LoadStation.MU(1).move(@)
+     if moved
+         current.LoadedCount += 1
+     end
+ end
+
+ return moved

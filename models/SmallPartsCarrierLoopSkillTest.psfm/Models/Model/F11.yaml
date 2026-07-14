@@ -1,0 +1,25 @@
+InternalClassType: Conveyor
+Name: F11
+Coordinate3D: [0,-8.0000001,0]
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 7fbf4c09-f017-4ba6-bf84-607a30d41048
+ShiftcalendarObject: "ShiftCalendar"
+Length: 8.1415926535897931
+Speed: 1
+Width: 1
+AutomaticStop: false
+TransferLengthToObject: false
+EntranceCtrl: ".Models.Model.UnloadAndReturn"
+$SequenceNumber: 29
+$Successors:
+-
+ $Succ: 116ef971-47a4-467c-ae1a-ffc021c7bfee
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 537f6aad-424f-4b18-bd6d-5e21d5b4fe3a
+ $SequenceNumber: 128
+$Predecessors:
+- 79653461-d0c2-4c7b-99a2-eda5a32f460c
+$CurveSegments:
+- 0
+- [180,90,1.9999999999999998,0]
+- [0,5,0]

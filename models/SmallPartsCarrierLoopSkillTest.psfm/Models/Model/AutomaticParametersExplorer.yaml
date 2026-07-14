@@ -1,0 +1,22 @@
+InternalClassType: AttributeExplorer
+Comment: "Automatic station cycle-time, availability, repair and shift settings"
+Coordinate3D: [-4.25,13.5,0]
+CreateIn3D: true
+Label: "Automatic Station Parameters"
+Name: AutomaticParametersExplorer
+Origin: 02b2ba03-d59f-4caa-9455-89b4857b6095
+UUID: 1dd8f4fc-cfba-44df-a59d-211813f64456
+$SequenceNumber: 59
+$Objects:
+- ["AS1"]
+- ["AS2"]
+- ["AS3"]
+- ["AS4"]
+- ["AS5"]
+$Attributes:
+- ["procTime","Processing time"]
+- ["Availability","Availability (%)"]
+- ["MTTR","Mean time to repair"]
+- ["ShiftcalendarObject","Shift calendar"]
+$ColumnWidths: [1,18]
+

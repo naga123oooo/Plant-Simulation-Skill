@@ -1,0 +1,25 @@
+InternalClassType: Conveyor
+Name: Line2
+Coordinate3D: [26.05,0,0]
+Origin: 160d9eeb-feb9-45b7-970e-8fafda287bd9
+UUID: 6a6e4dcc-d42b-45fc-9969-2cc01cad0d4c
+ShiftcalendarObject: "ShiftCalendar"
+Length: 8
+Speed: 1
+Width: 1
+AutomaticStop: false
+TransferLengthToObject: false
+$SequenceNumber: 32
+$Successors:
+-
+ $Succ: 5b54f856-3ae9-48fb-a235-8f5bb45e2e21
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 1fd59366-6596-49a3-ad33-18dbb282d639
+ $SequenceNumber: 131
+$Predecessors:
+- 7e8210cf-9775-495e-b881-a22c9c6e6f4a
+$CurveSegments:
+- 0
+- [-90,2,0]
+- [90,4,0]
+- [90,2,0]

@@ -1,0 +1,16 @@
+InternalClassType: Station
+Name: AS4
+Coordinate3D: [15,-8,0]
+Origin: 5cdcfda0-aa22-413c-be9d-584ce54d1904
+UUID: f99d8bba-f641-4318-ad6e-a2ec27a9119e
+ShiftcalendarObject: "ShiftCalendar"
+ProcTime: 6
+$SequenceNumber: 20
+$Successors:
+-
+ $Succ: 5e1ab3cd-0ecd-4877-90b1-d89028e5a180
+ Origin: 612f95de-cd47-416c-8822-5587b5c7cf26
+ UUID: 7f57e386-f24a-47a0-8a23-6ca655d35957
+ $SequenceNumber: 118
+$Predecessors:
+- e071ecd7-67fe-4539-b343-e76ff7b7d4cd

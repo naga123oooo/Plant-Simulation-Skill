@@ -1,0 +1,12 @@
+InternalClassType: Display
+Active: true
+Color: 33023
+Comment: "Current rank-1 bottleneck candidates:"
+Coordinate3D: [5.8,-5.2,0]
+Font: 4
+Name: BottleneckDisplay
+Origin: 8a1d998d-74ae-4625-8646-d6c865b0020c
+Path: "BottleneckStation"
+Transparent: true
+UUID: 9bd4f759-1ff5-4c76-a364-7b970af448cf
+$SequenceNumber: 81
