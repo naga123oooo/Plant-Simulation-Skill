@@ -1,0 +1,98 @@
+InternalClassType: Track
+Coordinate3D: [26.0163,-31.3563,0]
+ExitCtrl: "self.OnExit"
+Length: 102.34746326794897
+Name: Track1
+Origin: eb7ce655-9157-4e1c-b259-07719da6af27
+RandomSeed: 1073746071
+UUID: 00ab2084-beb7-415f-b05c-26500b432015
+Width: 0.2
+$SequenceNumber: 5
+3D:
+ BaseHeight: 0.01
+ ExtConfiguration:
+ -
+  Name: "Lanes"
+  Extrusion Profile: [[-0.5,-0.01],[0.5,-0.01],[0.5,0],[-0.5,0],[-0.5,-0.01]]
+  Configuration Type: 2
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xa6dd,0x292929,0x0,0x0,0,0]
+$CustomAttributes:
+-
+ Name: OnSensor
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748582
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  --Activating the sensor moves the parts from the
+  --container to the specified destination
+  
+  InterArrival2.newArrival
+  
+  @.stopped := true
+  
+  var Destination:object := PickAndPlace5
+  
+  while not @.Empty
+  	var mu: object := @.cont
+  	if not mu.move(Destination)
+  		stopuntil mu.location /= @ and not Destination.isLoading
+  	end
+  end
+  
+  @.stopped := false
+-
+ Name: OnExit
+ ID: 2
+ DataType: method
+ RandomSeed: 1073748581
+ Value: |+1
+  if @.BatCharge <= @.BatReserve
+  	@.move(2)
+  else
+  	@.move(1)
+  end
+$Successors:
+-
+ $Succ: 99ae6a4a-5d11-4d05-912e-ef2bfe1e06b7
+ Name: Connector4
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: bc9db37b-8665-40eb-953f-0237cd222432
+ $SequenceNumber: 136
+-
+ $Succ: 9f1eb3d1-fc67-41e6-ae4f-3dea90894fca
+ Name: Connector49
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 7e45eeab-5b79-4f29-b3c0-a948294b2cf1
+ $SequenceNumber: 137
+$Predecessors:
+- 969a8ee7-cf23-44b2-8d97-1237640b2d52
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 52.399999999999991
+ FromEnd: false
+ Control: "self.OnSensor"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 0
+- [0,8.9585999999999988,0]
+- [0,-90,2,0]
+- [0,35.986700000000006,0]
+- [0,90,2,0]
+- [0,4.1060999999999979,0]
+- [0,90,2,0]
+- [0,90,2,0]
+- [0,2.148,0]
+- [0,-90,2,0]
+- [0,35.440099999999994,0]

@@ -1,0 +1,14 @@
+InternalClassType: Buffer
+Origin: a59cda5d-cfd3-4027-aa85-f8679d894e81
+RandomSeed: 1073746462
+UUID: f9a50daa-2475-4f61-bd45-ee445f1eec90
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748593
+$Predecessors:
+- abeb65c9-5b2d-4e0b-bf32-1c3158ad41ed
+InheritEntranceExitLockedOnReset: false

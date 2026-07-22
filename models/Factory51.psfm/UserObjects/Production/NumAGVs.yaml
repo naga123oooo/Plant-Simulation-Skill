@@ -1,0 +1,8 @@
+InternalClassType: Variable
+Coordinate3D: [17,-19,0]
+Name: NumAGVs
+Origin: 68fe277b-ec69-4b6f-a15e-c7b69fca78c7
+UUID: e363145d-d0ca-4fd3-9214-274cf84d047e
+$SequenceNumber: 111
+$DataType: integer
+Value: 4

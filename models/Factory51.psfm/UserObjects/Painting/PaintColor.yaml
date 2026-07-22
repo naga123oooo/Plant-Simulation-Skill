@@ -1,0 +1,11 @@
+InternalClassType: Variable
+Coordinate3D: [-2,5,0]
+DataType: string
+Name: PaintColor
+Origin: 68fe277b-ec69-4b6f-a15e-c7b69fca78c7
+UUID: 773c7935-d719-4a7e-a92f-77dde6c1fe07
+$SequenceNumber: 2
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+Value: "Aubergine"

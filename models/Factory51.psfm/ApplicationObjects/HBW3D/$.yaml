@@ -1,0 +1,23 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: HBW3D
+PermitDeleteCtrl:
+RenameCtrl:
+RootFolder: true
+UUID: c72aec9b-ef26-4972-b379-272919ed09f1
+$SequenceNumber: 1
+3D:
+ BackgroundColor: -1
+Password:
+LibInfo:
+ Name: "HBW"
+ Version: "2302.0001"
+ Description: |+1
+  This example library is a demonstrator which exemplifies how to model a high bay warehouse.\r
+  \r
+
+ Requires3D: true
+ ProhibitAccess: true

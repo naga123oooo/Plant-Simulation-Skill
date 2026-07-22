@@ -18,12 +18,14 @@ or change a model and prove the result over COM.
 
 | Area | Status | Source |
 |------|--------|--------|
+| Engineering model contract | Static gate verified | [reference/model-contract.md](reference/model-contract.md), `templates/model-contract.*.json`, `python/validate_model_contract.py`, `scripts/test_model_contract.ps1` |
 | SimTalk house style and gotchas | Verified | [reference/simtalk-house-style.md](reference/simtalk-house-style.md), [reference/gotchas.md](reference/gotchas.md) |
 | Basic `.psfm` folder authoring | Verified | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md), [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) |
 | COM validation harness | Verified | [reference/com-testing.md](reference/com-testing.md), [scripts](scripts) |
 | Static `.psfm` structure validation | Verified | [scripts/validate_psfm.ps1](scripts/validate_psfm.ps1) against the seed and `../models/ExampleModel.psfm` |
 | Focused model analysis | Verified | `analyze_model.py --frame/--recursive/--business-only` against Small Parts Production and the from-scratch analog |
 | Existing-model structure analysis | Verified | [reference/model-analysis.md](reference/model-analysis.md), [python/analyze_model.py](python/analyze_model.py) against ExampleModel and Small Parts Production |
+| 3D/Transporter/Marker/Worker/HBW/Cranes analysis | Static/load verified; fleet/truck flow, active-3D fork joints, PickAndPlace repair dispatch/recovery, HBW WMS reservation contract, workers, and crane-storage boundary runtime-pinned; visible smoke observed | [reference/3d-transport-and-libraries.md](reference/3d-transport-and-libraries.md), inherited `3D:` regression tests, `../scripts/test_factory51_advanced.ps1`, `../scripts/test_factory51_fork_3d.ps1`, `../scripts/test_factory51_pickandplace_repair.ps1`, `../scripts/test_factory51_hbw_contract.ps1`, and active-3D inspection against `../models/Factory51.psfm` |
 | Resolved cross-model layout comparison | Verified | [python/compare_layout.py](python/compare_layout.py); pinned fixture compares frame AxesOrigin, 42 core production/resource object types/positions, and 16 Conveyor/Track segment sets and lengths |
 | From-scratch model seed | Verified | [templates/empty.psfm/](templates/empty.psfm/) |
 | Worker/Broker/Workplace and ShiftCalendar | Verified from scratch | Repository fixtures `../models/WorkerTest.psfm`, `../models/ShiftTest.psfm` |
@@ -36,12 +38,14 @@ or change a model and prove the result over COM.
 
 | Priority | Job | Done When |
 |----------|-----|-----------|
+| P0 | Connect model analysis to the engineering contract. | `analyze_model.py` reports explicit `move(...)` dependencies, resource-service relationships, and KPI candidates in machine-readable form that can seed a contract without claiming uncertain facts. |
+| P0 | Pin Factory51 advanced mechanisms with focused runtime probes. | Dedicated tests assert Track-created AGV populations, Source-created trucks, Marker-route milestones and fork joints, Worker service requests, PickAndPlace repair recovery, HBW put/get, and crane storage cycles; visible 3D checks remain separate from headless state assertions. |
+| P0 | Build a standard production KPI package. | A reusable from-scratch fixture creates bound hourly/daily output and utilization tables/Charts; COM proves non-empty data, scheduled-time normalization, and bottleneck selection. |
 | P0 | Turn regression prompts into runnable repro models/tests. | Each high-risk gotcha has a small red/green fixture, asserted output, and non-zero failure exit. |
 | P0 | Separate the distributable Skill from maintainer-only material. | A deterministic package contains only `SKILL.md`, `agents/`, required references, scripts, and assets. |
 | P1 | Add a machine-readable evidence ledger. | Every verified claim names its fixture, Plant version/build, command, and expected result. |
-| P1 | Add a Model Assistant workflow package. | A focused doc or companion skill links root assistant docs/tests and defines the regression sequence. |
+| Paused | Extend or package Model Assistant workflows. | Resume only on explicit request; assistant work must not block the engineering-contract, semantic-analysis, KPI, or validation roadmap. |
 | P1 | Add cross-version validation. | Core probes run against at least one non-24.4 ProgID or are explicitly marked pending. |
-| P2 | Expand analysis semantics. | Reports already identify finite carrier Sources and graph cycles; done when they also identify explicit `move(...)` dependencies, resource-service relationships, and KPI candidates. |
 
 ## Verification Standard For New Facts
 

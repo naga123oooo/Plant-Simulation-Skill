@@ -1,0 +1,11 @@
+InternalClassType: Comment
+Coordinate3D: [0.80000000000000016,-5.9,0]
+Origin: e985ae5c-5065-4ef2-afd0-85d00f4e9aaa
+Text: |+1
+ We use the station and the lockout zone
+ to be able to request a worker!
+UUID: 6faa9c09-50eb-4ae2-9d80-b7571b620893
+$SequenceNumber: 6
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []

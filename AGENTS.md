@@ -59,6 +59,10 @@ Project-specific harness (root `scripts/`, targets the Model Assistant library):
 powershell -File scripts/test_all_assistants.ps1      # verify every Model Assistant loads, has an icon, opens its dialog
 powershell -File scripts/test_modelsynccopy.ps1       # the ModelSyncCopy clone tool
 powershell -File scripts/compare_models.ps1           # run two models a simulated day, compare KPIs
+powershell -File scripts/test_factory51_advanced.ps1  # 3D/Track/Marker/Worker/crane runtime baseline
+powershell -File scripts/test_factory51_fork_3d.ps1   # active-3D fork joint time and end positions
+powershell -File scripts/test_factory51_pickandplace_repair.ps1 # deterministic repair dispatch/recovery
+powershell -File scripts/test_factory51_hbw_contract.ps1 # WMS getStock/placeIntoStock reservation contract
 ```
 
 The root scripts default to models under `D:\Plant Simulation Skill\models\`.

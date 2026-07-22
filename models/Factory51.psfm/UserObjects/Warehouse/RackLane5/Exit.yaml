@@ -1,0 +1,18 @@
+InternalClassType: Interface
+Coordinate3D: [0,-4,0.2]
+Origin: e387c125-4218-4e95-9c90-f83b17e9dd44
+RandomSeed: 1073751346
+UUID: f5e8f711-73ae-4ad6-b395-6ed2c6bec046
+$SequenceNumber: 11
+3D:
+ VisibleGraphicGroups: ["connected"]
+$Successors:
+-
+ $Location: b587ccc9-72a3-43e2-bbc6-d90a94e30784
+ $Succ: c0e2f516-cd96-47ef-ae51-a65d3316d9e7
+ Name: Connector5
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 90e0873d-2dd7-4495-92d3-1dfe0057c7cb
+ $SequenceNumber: 14
+$Predecessors:
+- 640541a8-fcef-42ef-b126-ce7cf25c3b78

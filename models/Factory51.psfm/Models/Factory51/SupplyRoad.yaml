@@ -1,0 +1,70 @@
+InternalClassType: TwoLaneTrack
+Coordinate3D: [-49,-60,-0.09]
+Name: SupplyRoad
+Origin: 25c99d32-0cf6-4a46-b7d5-ed7252f658f3
+RandomSeed: 1073746264
+TrackPitch: 3
+UUID: e57b66f1-0559-40e6-9938-8b022a0018d2
+Width: 6
+$SequenceNumber: 23
+$CustomAttributes:
+-
+ Name: OnSensor1
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748575
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  @.stopped := true
+  
+  TrucksArrived += 1
+  
+  UnloadTruck(@)
+-
+ Name: OnSensor2
+ ID: 2
+ DataType: method
+ RandomSeed: 1073748574
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  if @.FrontMU /= void
+  	@.Speed := 0
+  end
+-
+ Name: OnEntrance
+ ID: 3
+ DataType: method
+ RandomSeed: 1073748573
+ Value: |+1
+  @.TargetPosition := 61
+  
+  waituntil @.TargetPosition = -1
+  
+  UnloadTruck(@)
+$Successors:
+-
+ $Succ: 4d13af34-8261-4de4-929b-03f574efeb07
+ Name: Connector41
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 33925c96-7eb2-4ea0-84e0-5e895f69cd1d
+ $SequenceNumber: 133
+ $PredFlipped: true
+$Predecessors:
+- aa9e1f76-2966-4b52-8e1d-a8f746b59fa6
+InheritEntranceExitLockedOnReset: false
+$LaneA:
+ BwEntranceCtrl: null
+ Length: 83
+$LaneB:
+ EntranceCtrl: "self.OnEntrance"
+ EntranceCtrlFront: false
+ EntranceCtrlRear: true
+ ExitCtrl: null
+ ExitCtrlFront: true
+ ExitCtrlRear: false
+ Length: 83
+$CurveSegments:
+- 0
+- [-89.9999999999848,83,0]

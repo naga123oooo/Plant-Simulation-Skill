@@ -1,0 +1,43 @@
+InternalClassType: Conveyor
+Coordinate3D: [17.5,-12.9,0]
+Length: 23.815783749362993
+Name: Line30
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746327
+Speed: 1
+UUID: 6ebd2632-ffd9-4256-87eb-fbe3126bd72a
+$SequenceNumber: 87
+$Successors:
+-
+ $Succ: b479f51f-1471-43f4-befe-da844c65e534
+ Name: Connector84
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 93872031-3476-4f6f-b173-72495e91021d
+ $SequenceNumber: 177
+ $SuccFlipped: true
+$Predecessors:
+- efe50218-6a76-4b72-b1b5-b58df4904b9f
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 9.8
+ FromEnd: false
+ Control: ""
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 1.5000000000000002
+- [0,5,-1.5]
+- [0,-90,1,0]
+- [0,3.148,0]
+- [0,2.6,0.4]
+- [0,4.652,0]
+- [0,-90,1,0]
+- [0,1.6,0]
+- [0,3.4,-0.4]

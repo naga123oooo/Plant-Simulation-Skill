@@ -1,0 +1,27 @@
+InternalClassType: Converter
+Coordinate3D: [39,15,0]
+FreeSpaceFeedIn: 3
+Length: 1.2
+Name: Converter2
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073746487
+Strategy: "Feed in"
+UUID: 6ff34ca6-0d0e-4b3f-b297-ea91889a14de
+$SequenceNumber: 42
+$Successors:
+-
+ $Succ: f0e1ef34-82b0-4204-b24b-317ca8341df9
+ Name: Connector10
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 4bfc26c2-7154-4252-b58a-819b99c7a826
+ $SequenceNumber: 99
+$Predecessors:
+- 2b4b3bb9-12d4-4fd4-9b95-7e66978674b2
+- 97b967a5-7b6a-431f-9eae-3ae2ca7218ad
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,1.2,0]
+$Side0: 4bfc26c2-7154-4252-b58a-819b99c7a826
+$Side2: 97b967a5-7b6a-431f-9eae-3ae2ca7218ad
+$Side3: 2b4b3bb9-12d4-4fd4-9b95-7e66978674b2

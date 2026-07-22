@@ -1,0 +1,27 @@
+InternalClassType: Station
+Coordinate3D: [-29.3,20,0]
+Name: UpperStoreExit
+Origin: b6fe5447-f96e-4746-898e-a6b015fb9fcc
+RandomSeed: 1073747581
+UUID: 451e95a4-3f61-4724-8662-0be0095e3141
+$SequenceNumber: 74
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ StatesForColoring: 0xf7f
+ StatesOrientation: "(Off)"
+ $StatesTransformations:
+  HorizontalStatesPosition: [-0.96,0.96,2]
+  HorizontalStatesScale: [1,1,1]
+  HorizontalStatesScaleWithObject: true
+  VerticalStatesPosition: [-0.96,0.96,2]
+  VerticalStatesScale: [1,1,1]
+  VerticalStatesScaleWithObject: true
+$Successors:
+-
+ $Succ: d11ecc11-a936-4ff4-9c27-a9381ede0e02
+ Name: Connector67
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 9cca6010-7bdf-47fb-886a-65d1424791b5
+ $SequenceNumber: 141
+InheritEntranceExitLockedOnReset: false

@@ -1,0 +1,14 @@
+InternalClassType: Frame
+Coordinate3D: [-5,-6,0]
+Name: ClearPaint
+Origin: 6714df70-5192-4d3e-88ef-0951e0ca645a
+UUID: 73795658-f5b9-4550-b58d-6d6d840f1995
+$SequenceNumber: 32
+3D:
+ NameLabelEnabled: true
+ NameLabelPosition: [-1.1,0.3,2.6]
+ NameLabelRotation: [0,0,0,-1]
+ NameLabelScale: [1,1,1]
+ Rotation: [-90,0,0,-1]
+$BlockedOrigins:
+- 773c7935-d719-4a7e-a92f-77dde6c1fe07

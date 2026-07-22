@@ -193,37 +193,50 @@ Follow this verbatim to turn a natural-language description into a validated mod
 Object schemas are in [object-yaml-catalog.md](object-yaml-catalog.md); the `Origin`
 UUID table is in [psfm-yaml-format.md](psfm-yaml-format.md).
 
-1. **Scaffold a model folder.** `scripts/scaffold_model.ps1 -Dest <New.psfm> -Uuids N`.
+1. **Freeze an engineering contract.** Start from
+   `templates/model-contract.example.json`, distinguish facts, assumptions, and open
+   questions, and follow [model-contract.md](model-contract.md). Run
+   `python/validate_model_contract.py <contract.json> --require-ready`; do not author
+   business objects until it passes. Treat entity roles, carrier/AGV populations,
+   routes, transfers, layout policy, shifts, KPIs, and acceptance probes as the build
+   specification.
+2. **Scaffold a model folder.** `scripts/scaffold_model.ps1 -Dest <New.psfm> -Uuids N`.
    It clones the known-good skeleton and prints (a) the per-model class UUIDs to stamp
    as each object's `Origin`, and (b) N fresh instance UUIDs to hand out.
-2. **Parse the request into an object list + wiring graph.** Name each station/source/
-   buffer/drain; decide the directed links (who feeds whom); note multi-input joins
-   (AssemblyStation) and multi-output splits (a reject/scrap branch).
-3. **Assign IDs.** Give every object a fresh `UUID` and a unique `$SequenceNumber`;
+3. **Translate the contract into an object list + wiring graph.** Preserve the stable
+   contract IDs in the implementation notes; decide every directed connector and every
+   non-connector load/unload/`move(...)` transfer. Do not collapse product, carrier,
+   and Transporter routes into one generic flow.
+4. **Assign IDs.** Give every object a fresh `UUID` and a unique `$SequenceNumber`;
    give every link a fresh connector `UUID`. Stamp the matching class UUID on `Origin`.
-4. **Emit object YAML (structure)** under `<New.psfm>\Models\Model\`, one file per
+5. **Emit object YAML (structure)** under `<New.psfm>\Models\Model\`, one file per
    object, copying the catalog blocks. Encode each link in **both** places
    (`$Successors` on the source, the same connector UUID in the target's
    `$Predecessors`). Bake plain scalars (`Interval`, `ProcTime`, conveyor
    `Length`/`Speed`/`Width`, `MainMU`, `AssemblyMode`), verified `Source.Path`, and
    control-method **path strings** (`EntranceCtrl`/`ExitCtrl`) directly on objects.
-5. **Author control methods + `Init`** for runtime-only things: counters, exit
+6. **Author control methods + `Init`** for runtime-only things: counters, exit
    routing, a chart monitor. Wire `InitCtrl: "Init"` on the frame `$.yaml` only if you
    add an `Init` method. Put a typed/object-ref assignment in `Init` only when its
    serialized representation is not verified.
-6. **Validate load:** `scripts/com_validate.ps1 -Model "<New.psfm>\`$.spp"`. A
+7. **Validate load:** `scripts/com_validate.ps1 -Model "<New.psfm>\`$.spp"`. A
    `RPC_E_SERVERFAULT` (`-2147417851`) ⇒ bad YAML (wrong `Origin`, missing DataTable
    `$Data:`, baked ref attr) — bisect by moving files out.
-7. **Probe topology + functionally test** each method (`run_simtalk.ps1`): walk
+8. **Probe topology + functionally test** each method (`run_simtalk.ps1`): walk
    `obj.succ(1)` from the source, check `obj.NumPred`, call each control method and
    assert its return (remember the golden rule — a void return = a silent break).
-8. **Simulate and assert throughput:** set `EventController.Realtime := false` and
+9. **Simulate and assert the contract:** set `EventController.Realtime := false` and
    `.End := str_to_time("24:00:00")`, `StartSimulation`, poll `IsSimulationRunning()`,
-   then assert `Drain.StatNumIn > 0`. Non-zero throughput proves wiring AND that
-   `Init`/controls fired. Pin it with `scripts/test_vibe_e2e.ps1`.
+   then execute every `acceptance.simulation` probe. At minimum assert
+   `Drain.StatNumIn > 0`; also prove carrier population, AGV movement, shift gating,
+   and non-empty KPI tables/Chart bindings when the contract requires them. Pin the
+   behavior with a dedicated COM regression.
 
 ### Success checklist (clear before declaring done)
 
+- [ ] The engineering contract passes `validate_model_contract.py --require-ready`;
+      every implemented object/control/output maps back to a contract ID or an explicit
+      implementation-only support object.
 - [ ] Every object has a `Name:` and the correct per-model `Origin:` UUID.
 - [ ] Every `$Successors` link is mirrored by the same connector UUID in the target's
       `$Predecessors` (and vice-versa) — no dangling half-links.

@@ -1,0 +1,63 @@
+InternalClassType: Station
+Coordinate3D: [0,-6,0]
+ExitLocked: false
+Name: Step3
+Origin: 8534d217-dfea-4b5c-93ed-cd5153e5a386
+RandomSeed: 1073746701
+UUID: 09db5da1-a30e-4939-a010-c5002c8601b6
+$SequenceNumber: 11
+3D:
+ Rotation: [90,0,0,-1]
+ $Objects:
+ -
+  Origin: cde0b6b3-bc3b-4922-b837-b6006e5ea943
+  UUID: 1ce73d9c-7b27-4bbd-8797-b758da0c6839
+ -
+  Origin: 9dd51347-b18f-4840-a0a8-2fa0c7df05cc
+  UUID: a505064b-ef56-4a12-8e1c-fca7f36d4648
+ -
+  Origin: 1f0666da-c3ca-45c7-b922-ee8064adf7de
+  UUID: cddf1fa9-2dbd-4428-afbc-6da09e48c13e
+ -
+  Origin: 3d227923-bfb3-4429-b75e-5348120baead
+  UUID: d75c253f-6114-417c-b80e-8d394f65b792
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747993
+-
+ Name: OnPull
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073747991
+-
+ Name: OnEntrance
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073747990
+-
+ Name: Reset
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073747989
+-
+ Name: SetAppearance
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073747987
+ Value: "@._3D.VisibleGraphicGroups := [\"Finished\"]"
+$Successors:
+-
+ $Succ: 18bf6309-0331-48f5-8249-9c8825af7601
+ Name: Connector6
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 8eceb4f7-ecb2-4ee8-bee9-ef36b6ed8fb8
+ $SequenceNumber: 17
+$Predecessors:
+- f56c19bb-e4b4-4de5-879c-916492b6c9dd
+InheritEntranceExitLockedOnReset: false
+$FailImp:
+ Active: true
+ BrokerPath: "~.Broker"

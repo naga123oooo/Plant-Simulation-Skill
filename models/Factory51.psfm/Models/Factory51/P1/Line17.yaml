@@ -1,0 +1,31 @@
+InternalClassType: Conveyor
+Length: 15.393504257825146
+Origin: a64754b9-697c-4b17-8151-78245672ffac
+RandomSeed: 1073746056
+UUID: 932b15f6-156b-430c-ae7b-d4ccf01ff59c
+$SequenceNumber: 52
+$CustomAttributes:
+-
+ Name: OnEntrance
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748726
+-
+ Name: BoxesDeleted
+ ID: 2
+ $DataType: integer
+ Value: 0
+-
+ Name: Reset
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073748725
+$Successors:
+-
+ $Succ: 1d874e96-07d2-4b2f-87f2-9cd9523e4e78
+ Origin: 0ea8063a-73c3-481c-9399-1d94b3d14f17
+ UUID: dbbf7a47-08eb-4d77-917f-10ef615def05
+ $SequenceNumber: 162
+$Predecessors:
+- 774aa9e3-3c57-424b-b560-d257521e432c
+InheritEntranceExitLockedOnReset: false

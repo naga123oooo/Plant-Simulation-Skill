@@ -1,0 +1,13 @@
+InternalClassType: Frame
+Coordinate3D: [-14,-4.5,0]
+LockStructure: true
+Name: Painting1
+Origin: 6714df70-5192-4d3e-88ef-0951e0ca645a
+UUID: c990cd6e-744e-48ff-94a1-87dee3b8b11b
+$SequenceNumber: 19
+3D:
+ NameLabelEnabled: true
+ NameLabelPosition: [1.1,-0.34,2.6]
+ NameLabelRotation: [180,0,0,-1]
+ NameLabelScale: [1,1,1]
+ Rotation: [180,0,0,-1]

@@ -1,0 +1,14 @@
+InternalClassType: Display
+Active: true
+Comment: ""
+Coordinate3D: [-2.5,1.2475000000000003,0.60000000000000009]
+Origin: 3d49b650-ffcd-4bd0-b41b-70e9095df237
+Path: "Polishing.statNumIn"
+Sampler: false
+UUID: ca293b9c-fd4f-4439-850a-1eee1b15499f
+$SequenceNumber: 4
+3D:
+ ExcludeFromShowContentOfLocation: false
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]

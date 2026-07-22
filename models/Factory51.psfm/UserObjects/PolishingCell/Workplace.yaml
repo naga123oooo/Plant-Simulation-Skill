@@ -1,0 +1,12 @@
+InternalClassType: Workplace
+Coordinate3D: [0,-1.5,0]
+LoadingTime: 1
+Origin: b1e894bf-5d4a-4c22-b619-ee52313cb093
+RandomSeed: 1073746436
+Station: "Buffer"
+UUID: 49de7216-68d9-4769-b87b-6c63ff942577
+$SequenceNumber: 2
+3D:
+ Rotation: [-90,0,0,-1]
+ VisibleGraphicGroups: ["assigned"]
+InheritEntranceExitLockedOnReset: false

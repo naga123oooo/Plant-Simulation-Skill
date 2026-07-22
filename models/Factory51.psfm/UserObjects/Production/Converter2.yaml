@@ -1,0 +1,25 @@
+InternalClassType: Converter
+Coordinate3D: [-12.5,-0.5,0]
+Length: 1
+Name: Converter2
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073745724
+UUID: 1d3e052e-86cc-425d-92c0-5308c0e9f392
+$SequenceNumber: 13
+$Successors:
+-
+ $Succ: ad768332-2e5f-471e-af46-620e31dfa9c6
+ Name: Connector16
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: b87c2ba9-dcd6-4c12-b9fc-5d83855d7ee5
+ $SequenceNumber: 132
+$Predecessors:
+- 0ac76634-b436-4c80-90ec-422e3042ce59
+- 7c25a852-4424-49b4-9542-8515b6191ab3
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,1,0]
+$Side0: b87c2ba9-dcd6-4c12-b9fc-5d83855d7ee5
+$Side2: 7c25a852-4424-49b4-9542-8515b6191ab3
+$Side3: 0ac76634-b436-4c80-90ec-422e3042ce59

@@ -1044,3 +1044,26 @@ This file records Plant Simulation model-open validation runs executed through C
   so it can't place a dialog into the copied frame at an arbitrary parent. A true full-fidelity
   cross-version transfer would be a separate whole-assistant writeObject/loadObjectAs mode (lands at
   library path). Flagged to the user for the placement decision before building.
+
+## 2026-07-22 (Factory51 focused 3D, repair, and HBW contracts)
+
+- Fixture: `models/Factory51.psfm`; COM ProgID
+  `Tecnomatix.PlantSimulation.RemoteControl.24.4`; source model never saved.
+- `scripts/test_factory51_fork_3d.ps1`: 3D kernel active, OpenGL suppressed. Forklift
+  prismatic joint reported velocity `0.3`; `moveFork` produced `1.33333333333333 s`,
+  `3.66666666666667 s`, and `4.83333333333333 s` for targets `0.4`, `1.5`, and `0.05`.
+  `JointCurrentValue` reached every target. RESULT: PASS.
+- `scripts/test_factory51_pickandplace_repair.ps1`: disabled only P1
+  PickAndPlaceAGV's stochastic profile in memory, called `startFailure(60)`, ran to
+  30 s, observed aggregate Service `StatServicesRepairingCount=2`, called
+  `endFailure`, and observed `Failed=false` plus `ServiceTeam.NumMU=6`. RESULT: PASS.
+- `scripts/test_factory51_hbw_contract.ps1`: `getStock` produced an empty but correctly
+  headed `Product`/`Available` snapshot. An isolated PalletSmall call to
+  `placeIntoStock(...,"SkillProbe",7)` returned true, changed WMS free/occupied from
+  `500/0` to `499/1`, and assigned
+  `.Models.Factory51.Warehouse.RackLane5.RackLeft[1,1]` plus product/quantity metadata.
+  RESULT: PASS.
+- Important boundaries: `Position` is a graphic's base coordinate; joint state is
+  `JointCurrentValue`. `placeIntoStock` reserves a box but does not post Content or
+  Inventory; `TransportFinished` is the later inventory-posting boundary. Full Marker
+  route milestones, physical RSU transport, and crane remove/store cycles remain open.

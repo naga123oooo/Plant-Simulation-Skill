@@ -1,0 +1,13 @@
+InternalClassType: Interface
+Coordinate3D: [-0.5,-0.67,0.2]
+Origin: 7bcd32bf-3682-411d-93fc-3477f8741ad0
+RandomSeed: 1073751083
+UUID: b0084b92-78b2-4842-9101-79355a0adef5
+$SequenceNumber: 1
+$Successors:
+-
+ $Succ: 4756d0fe-0cc2-4296-bb1c-a87b65b2df59
+ Origin: 0e81a606-778b-434a-9fb0-c063c766c399
+ UUID: 60a088f8-dc1f-4990-942c-98657f27c145
+ $SequenceNumber: 63
+ $SuccFlipped: true

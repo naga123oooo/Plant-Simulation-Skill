@@ -1,18 +1,19 @@
 ---
 name: plant-sim-skill
 description: >
-  Develop, debug, and validate Siemens Tecnomatix Plant Simulation models and
-  SimTalk 2.0 code. Use when Codex needs to write or review SimTalk; edit or
-  author .psfm YAML folder models; work with .spp/.psobj files, material-flow
-  objects, dialogs, resources, experiments, Model Assistants, or RemoteControl
-  COM; or prove model behavior headlessly through load, functional-call,
-  simulation, and KPI assertions.
+  Specify, analyze, develop, debug, and validate Siemens Tecnomatix Plant
+  Simulation models and SimTalk 2.0 code. Use when Codex needs to turn
+  engineering requirements into an executable model contract; write or review
+  SimTalk; edit or author .psfm YAML folder models; work with .spp/.psobj files,
+  material-flow objects, dialogs, resources, experiments, Model Assistants, or
+  RemoteControl COM; or prove model behavior headlessly through load,
+  functional-call, simulation, and KPI assertions.
 ---
 
 # Plant Simulation & SimTalk 2.0 — Vibe-Coding Skill
 
-Develop and test Plant Simulation models through an
-**edit → static-check → load → functional-call → simulate → assert** loop. Treat
+Develop and test Plant Simulation models through a
+**contract → edit → static-check → load → functional-call → simulate → assert** loop. Treat
 Plant Simulation 2404 COM observations as the verified baseline; mark other
 versions as unverified until they pass the same probes.
 
@@ -22,12 +23,14 @@ Read only the references needed for the task:
 
 | Task | Read first |
 |------|------------|
+| Turn engineering requirements into a build specification | [reference/model-contract.md](reference/model-contract.md) |
 | Analyze an existing model and map its structure | [reference/model-analysis.md](reference/model-analysis.md), then [reference/psfm-yaml-format.md](reference/psfm-yaml-format.md) |
 | Write, review, or debug SimTalk | [reference/simtalk-house-style.md](reference/simtalk-house-style.md), then [reference/gotchas.md](reference/gotchas.md) |
 | Look up syntax or a built-in | [reference/simtalk-quickref.md](reference/simtalk-quickref.md) |
 | Edit existing `.psfm` YAML | [reference/psfm-yaml-format.md](reference/psfm-yaml-format.md) |
 | Build a model from natural language | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md), then [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) |
 | Add workers, shifts, carriers, or loops | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) |
+| Analyze active 3D, Transporters, Marker routes, HBW, or cranes | [reference/3d-transport-and-libraries.md](reference/3d-transport-and-libraries.md), then [reference/model-analysis.md](reference/model-analysis.md) |
 | Drive or diagnose COM | [reference/com-testing.md](reference/com-testing.md) |
 
 ## The golden rule (read this first)
@@ -49,23 +52,28 @@ Corollary traps that this rule exposes (full list in
   accumulated string**, not just the current node — one throwing node nukes
   everything. Guard risky reads.
 
-## Workflow: edit → validate → fix
+## Workflow: contract → edit → validate → fix
 
-1. **Edit** the YAML object files under `<model>.psfm/...`.
-2. **Check structure** with `scripts/validate_psfm.ps1 -Model <model>.psfm`.
-3. **Validate load** with `scripts/com_validate.ps1`. Use `-TrustModel` only for a
+1. **Freeze the engineering contract.** Fill
+   `templates/model-contract.example.json`, distinguish facts from assumptions and
+   open questions, then run `python/validate_model_contract.py ... --require-ready`.
+   Do not author business objects while mechanism-changing questions remain open.
+2. **Edit** the YAML object files under `<model>.psfm/...`.
+3. **Check structure** with `scripts/validate_psfm.ps1 -Model <model>.psfm`.
+4. **Validate load** with `scripts/com_validate.ps1`. Use `-TrustModel` only for a
    model whose embedded SimTalk/Python code is trusted.
-4. **Functionally test** every changed method with `scripts/run_simtalk.ps1` and an
+5. **Functionally test** every changed method with `scripts/run_simtalk.ps1` and an
    explicit assertion such as `-RequireNonEmpty`, `-Expected`, or `-ExpectedRegex`.
-5. **Run the clock** with `scripts/run_sim.ps1` when flow, controls, throughput, or
+6. **Run the clock** with `scripts/run_sim.ps1` when flow, controls, throughput, or
    KPIs can change. Supply boolean `-Assert` expressions.
-6. **Pin the behavior** with [templates/com-functional-test.ps1](templates/com-functional-test.ps1)
-   and rerun the relevant tests.
+7. **Pin the behavior** by turning every contract acceptance item into a static,
+   typed functional, or simulation assertion; rerun the relevant tests.
 
 ## Reference files
 
 | File | What's in it |
 |------|--------------|
+| [reference/model-contract.md](reference/model-contract.md) | Machine-readable engineering requirement workflow: entity roles, carrier/AGV mechanisms, routes, transfers, shifts, KPI bindings, assumptions, and executable acceptance gates. |
 | [reference/simtalk-house-style.md](reference/simtalk-house-style.md) | **The crown jewel.** Verified SimTalk 2.0 conventions, object/dialog/table/socket APIs, the InternalClassName map, reserved words, and every trap learned by COM-probing 2404. Start here for any code. |
 | [reference/simtalk-quickref.md](reference/simtalk-quickref.md) | Language syntax + verified built-ins (distributions, conversions, scheduling, strings, tables, arrays). |
 | [reference/com-testing.md](reference/com-testing.md) | The PowerShell + COM testing recipe: ProgID, `ExecuteSimTalk` return-type rule, headless flags, how to read return values, two-process socket testing, error-code decoder. |
@@ -74,21 +82,27 @@ Corollary traps that this rule exposes (full list in
 | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md) | **Authoring a working production line as `.psfm` YAML** — the connection graph, persisted-vs-runtime split, `InitCtrl` wiring, **the vibe-coding procedure (NL → model) + success checklist**, and how to validate by simulating. Verified by building a 13-object assembly line from scratch. |
 | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | Beyond the basic line: **ParallelStation** (verified), DismantleStation, and the **Worker/WorkerPool/Broker/Workplace/Importer + ShiftCalendar** mechanism — learned by introspecting the Siemens demo over COM. Flags what's verified vs. still-to-build. |
 | [reference/gotchas.md](reference/gotchas.md) | The full hard-won trap list — read before debugging anything mysterious. |
+| [reference/3d-transport-and-libraries.md](reference/3d-transport-and-libraries.md) | Inherited `3D:` structure, JT graphics, poses/joints/MU animations, Track/Source/Marker Transporter patterns, Worker/PickAndPlace analysis, HBW3D/CranesAndMore boundaries, and visible-3D verification levels. |
 
 ## Skill-building assets
 
 | File | Purpose |
 |------|---------|
 | [ROADMAP.md](ROADMAP.md) | Maintainer roadmap: coverage status, verification rules, and next jobs for growing the skill. |
+| [templates/model-contract.example.json](templates/model-contract.example.json) | Fillable production-system contract with a carrier loop, AGV, 8-hour shift, KPI tables/Charts, and acceptance probes. |
+| [templates/model-contract.schema.json](templates/model-contract.schema.json) | JSON Schema for contract interchange and editor assistance. |
 | [templates/method.yaml](templates/method.yaml) | Fill-in Method object template using the verified `Program: |+1` pattern. |
 | [templates/object.yaml](templates/object.yaml) | Generic object/connector YAML template for frame authoring after `scaffold_model.ps1`. |
 | [templates/com-functional-test.ps1](templates/com-functional-test.ps1) | Copyable functional-test scaffold for proving one behavior via COM. |
 | [tests/regression-cases.md](tests/regression-cases.md) | Regression prompt set for silent failures, bad origins, broken wiring, and multi-output jams. |
+| [tests/test_static_analysis.py](tests/test_static_analysis.py) | Dependency-free regression proving `3D:` is parsed and its child properties resolve independently through Origin inheritance. |
 
 ## Scripts (portable, no external deps)
 
 | Script | Purpose |
 |--------|---------|
+| [python/validate_model_contract.py](python/validate_model_contract.py) | Dependency-free structural and semantic gate for model contracts; catches unresolved IDs, non-finite carriers, open loops, missing load/unload, AGV/Track errors, and empty Chart bindings. |
+| [scripts/test_model_contract.ps1](scripts/test_model_contract.ps1) | Static regression proving a valid engineering contract passes while unresolved questions and an empty Chart binding fail. |
 | [scripts/scaffold_model.ps1](scripts/scaffold_model.ps1) | Clone the empty `.psfm` skeleton to a new path; print the per-model class UUIDs (`Origin`s) + fresh instance UUIDs. The start of any from-scratch build. |
 | [scripts/com_validate.ps1](scripts/com_validate.ps1) | Load a model headless, optionally run one SimTalk probe; PASS/FAIL + exit code. |
 | [scripts/run_simtalk.ps1](scripts/run_simtalk.ps1) | Load a model and run an arbitrary SimTalk expression, printing the result. |
@@ -119,8 +133,9 @@ paste-ready YAML), `--inherited Program` (audit which objects inherit an attribu
 
 **Analyze a whole model:** [python/analyze_model.py](python/analyze_model.py) emits a
 Markdown or JSON structure report with frame hierarchy, resolved settings, controls,
-methods, every material-flow edge, Track geometry, and inherited embedded
-`.MUs.*.create(...)` calls. Follow
+methods, every material-flow edge, Track geometry, Transporter creation/Marker routes,
+inherited `3D:` properties and animation collections, Worker/PickAndPlace resource
+configuration, and HBW3D/CranesAndMore derivations. Follow
 [reference/model-analysis.md](reference/model-analysis.md), then confirm runtime facts
 over COM before editing. For large demos, start with
 `--frame <path> --business-only`; add `--recursive` only when nested frames

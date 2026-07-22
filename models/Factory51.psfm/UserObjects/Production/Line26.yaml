@@ -1,0 +1,41 @@
+InternalClassType: Conveyor
+Coordinate3D: [-21,11.198000000000002,0]
+ExitCtrl: "self.OnExit"
+Length: 3.8
+Name: Line26
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746278
+Speed: 1
+UUID: 7896c0ad-217b-4577-a81f-30ac5f82aefa
+$SequenceNumber: 78
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748034
+ Value: |+1
+  if Polishing2.Polishing.Empty
+  	@.move(1)
+  else
+  	@.move(2)
+  end
+$Successors:
+-
+ $Succ: c42d3e3a-d698-4e7a-8742-8610238aa8a0
+ Name: Connector62
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: aec10cd0-d63a-46c4-9d45-fb135ae5c6cf
+ $SequenceNumber: 171
+-
+ $Succ: 35f4346b-bdba-4ec5-a167-1914b4ed8501
+ Name: Connector88
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 05994ea3-a42c-401a-b42f-e87c9462dee7
+ $SequenceNumber: 172
+$Predecessors:
+- 0a7d99d9-7f46-4204-9310-46258c2aa094
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,3.8,0]

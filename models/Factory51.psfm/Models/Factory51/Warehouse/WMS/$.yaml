@@ -1,0 +1,11 @@
+InternalClassType: Frame
+LockStructure: true
+Origin: a7a6d4f5-68ef-4d77-9530-a05603f963e0
+UUID: 130d6c34-536e-4af0-83a8-49447a550166
+$SequenceNumber: 3
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073750786

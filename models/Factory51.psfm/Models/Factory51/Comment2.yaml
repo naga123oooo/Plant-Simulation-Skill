@@ -1,0 +1,11 @@
+InternalClassType: Comment
+Coordinate3D: [63.1011,16.1124,0.69999999999999862]
+Name: Comment2
+Origin: e985ae5c-5065-4ef2-afd0-85d00f4e9aaa
+Text: "<- Create initial HBW content"
+UUID: 2d3a1e8c-e947-4de7-b9c9-8d4e1e2ff370
+$SequenceNumber: 45
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]

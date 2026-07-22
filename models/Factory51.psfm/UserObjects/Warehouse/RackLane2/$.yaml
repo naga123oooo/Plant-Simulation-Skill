@@ -1,0 +1,13 @@
+InternalClassType: Frame
+Coordinate3D: [-0.99999999999999956,6,0]
+LockStructure: true
+Name: RackLane2
+Origin: d2ab5f41-a201-4ded-894c-ad86810242d5
+UUID: 6e29bb74-b289-4089-bddf-b3cd8a91d84a
+$SequenceNumber: 5
+$CustomAttributes:
+-
+ Name: onOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073750951

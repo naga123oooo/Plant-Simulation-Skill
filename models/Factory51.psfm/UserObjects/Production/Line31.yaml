@@ -1,0 +1,23 @@
+InternalClassType: Conveyor
+Coordinate3D: [17,-2.7755575615628914e-17,0]
+Length: 4.0415926535897935
+Name: Line31
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746333
+Speed: 1
+UUID: a7dc393c-8b95-44a5-b617-6e08bf2c63f4
+$SequenceNumber: 89
+$Successors:
+-
+ $Succ: 678b6ed0-74c4-4124-8cb9-bbb87e180709
+ Name: Connector86
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 508e5778-3019-45f7-ae76-fcf0f0c0e85c
+ $SequenceNumber: 178
+$Predecessors:
+- c2611ebb-8147-44b2-8e3a-f8b2855c0cc4
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [-90,0.9,0]
+- [0,90,2,0]

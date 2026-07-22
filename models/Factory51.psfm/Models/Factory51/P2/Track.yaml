@@ -1,0 +1,40 @@
+InternalClassType: Track
+Origin: 1e65e065-fd51-43ec-81ba-8ae19d84c9c9
+RandomSeed: 1073746066
+UUID: 6364e0bc-6646-45e6-a6c0-9bf3ab1b80ae
+$SequenceNumber: 54
+$CustomAttributes:
+-
+ Name: OnSensor1
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748618
+-
+ Name: OnSensor2
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073748617
+-
+ Name: OnSensor3
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073748616
+-
+ Name: OnSensor4
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073748615
+-
+ Name: OnExit
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073748614
+$Successors:
+-
+ $Succ: f3627bf8-a5e7-4a96-a056-7743f3299d2c
+ Origin: b7bb8fa8-7078-4aff-8463-7eaee2160fab
+ UUID: 953ec8c0-ac4b-4483-9dae-2d93e2cd09c1
+ $SequenceNumber: 195
+$Predecessors:
+- d6737694-e861-4d8b-a589-ffa750bbfc23
+InheritEntranceExitLockedOnReset: false

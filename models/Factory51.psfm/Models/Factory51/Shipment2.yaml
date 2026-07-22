@@ -1,0 +1,11 @@
+InternalClassType: Drain
+Coordinate3D: [68,-32.8,0]
+Name: Shipment2
+Origin: 1ec064b1-9dc7-487b-94e8-a8593acb37f2
+RandomSeed: 1073746251
+TypeStatOn: true
+UUID: d5004af8-afce-445d-b949-5245baff8962
+$SequenceNumber: 13
+$Predecessors:
+- 06971b42-bd84-4624-a88b-2977002362ac
+InheritEntranceExitLockedOnReset: false

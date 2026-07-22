@@ -1,0 +1,155 @@
+InternalClassType: Dialog
+Label: "RackLane1"
+Origin: 68c5e763-4cbe-4593-aff2-168b46f7ab78
+UUID: 0378c1ab-b237-4980-b34d-112702d41233
+$SequenceNumber: 44
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073750884
+-
+ Name: initDialog
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073750882
+-
+ Name: applyDialog
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073750880
+-
+ Name: showStatistic
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073750878
+-
+ Name: changeAttribute
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073750876
+-
+ Name: applyAttributes
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073750874
+-
+ Name: initDerivates
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073750872
+-
+ Name: adoptParameters
+ ID: 8
+ $DataType: method
+ RandomSeed: 1073750870
+-
+ Name: reset
+ ID: 9
+ $DataType: method
+ RandomSeed: 1073750868
+$Elements:
+-
+ Type: EditText
+ Name: "Name_inp"
+ Caption: "RackLane1"
+-
+ Type: CheckBox
+ Name: "LabelInherit"
+ IsChecked: true
+-
+ Type: TabControl
+ Name: "tab_tab"
+ $Elements:
+ -
+  Type: TabPage
+  Name: "Rack_tab"
+  $Elements:
+  -
+   Type: CheckBox
+   Name: "NumberOfColumnsInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "NumberOfRowsInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "BoxWidthInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "GapInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "BoxHeightInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "FloorThicknessInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "BoxDepthInherit"
+   IsChecked: true
+  -
+   Type: EditText
+   Name: "GroundClearance_inp"
+   Caption: "0"
+ -
+  Type: TabPage
+  Name: "RSU_tab"
+  $Elements:
+  -
+   Type: CheckBox
+   Name: "TrackWidthInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "RSU_speedInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "RSU_accelerationInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "RSU_decelerationInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "LoadHandler_speedInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "Carrier_speedInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "RSU_AvailabilityInherit"
+   IsChecked: true
+ -
+  Type: TabPage
+  Name: "Conveyor_tab"
+  $Elements:
+  -
+   Type: CheckBox
+   Name: "ConveyorWidthInherit"
+   IsChecked: true
+  -
+   Type: CheckBox
+   Name: "ConveyorLengthInherit"
+   IsChecked: true
+  -
+   Type: EditText
+   Name: "BaseHeight_inp"
+   Caption: "0.2"
+  -
+   Type: CheckBox
+   Name: "ConveyorSpeedInherit"
+   IsChecked: true
+ -
+  Type: TabPage
+  Name: "statistic_tab"

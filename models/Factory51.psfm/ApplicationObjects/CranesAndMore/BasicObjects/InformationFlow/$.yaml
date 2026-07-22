@@ -1,0 +1,12 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: InformationFlow
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 304b3c72-5a43-416b-a279-1f91557a8f97
+$SequenceNumber: 2
+3D:
+ BackgroundColor: -1

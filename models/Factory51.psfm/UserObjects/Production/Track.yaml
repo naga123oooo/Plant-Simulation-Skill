@@ -1,0 +1,153 @@
+InternalClassType: Track
+Coordinate3D: [26.9819,-4.3,0]
+ExitCtrl: "self.OnExit"
+ExitCtrlFront: false
+ExitCtrlRear: true
+Length: 20.825985307179597
+Origin: eb7ce655-9157-4e1c-b259-07719da6af27
+RandomSeed: 1073746064
+UUID: 1e65e065-fd51-43ec-81ba-8ae19d84c9c9
+Width: 0.2
+$SequenceNumber: 54
+3D:
+ BaseHeight: 0.01
+ ExtConfiguration:
+ -
+  Name: "Lanes"
+  Extrusion Profile: [[-0.5,-0.01],[0.5,-0.01],[0.5,0],[-0.5,0],[-0.5,-0.01]]
+  Configuration Type: 2
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xa6dd,0x292929,0x0,0x0,0,0]
+$CustomAttributes:
+-
+ Name: OnSensor1
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748041
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  @.stopped := true
+  
+  wait _3D.getObject("AGV_Door1").moveTo(2)
+  
+  @.stopped := false
+-
+ Name: OnSensor2
+ ID: 2
+ DataType: method
+ RandomSeed: 1073748040
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  _3D.getObject("AGV_Door1").moveTo(0)
+-
+ Name: OnSensor3
+ ID: 3
+ DataType: method
+ RandomSeed: 1073748039
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  @.stopped := true
+  
+  wait _3D.getObject("AGV_Door2").moveTo(2)
+  
+  @.stopped := false
+  
+  PlatesInProduction -= 6
+-
+ Name: OnSensor4
+ ID: 4
+ DataType: method
+ RandomSeed: 1073748038
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  _3D.getObject("AGV_Door2").moveTo(0)
+-
+ Name: OnExit
+ ID: 5
+ DataType: method
+ RandomSeed: 1073748037
+ Value: "TPH := self.~.statNumIn / (EventController.SimTime / 3600)"
+$Successors:
+-
+ $Succ: 402e1fff-f291-49c1-b0e0-b26e5e4ce2fc
+ Name: Connector60
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: b7bb8fa8-7078-4aff-8463-7eaee2160fab
+ $SequenceNumber: 195
+$Predecessors:
+- 8aac72db-b545-4230-a8d8-9ece51f878fa
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 2
+ $CreatedHere: true
+ PositionAbs: 0.9
+ FromEnd: false
+ Control: "self.OnSensor1"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+-
+ Id: 3
+ $CreatedHere: true
+ PositionAbs: 3.9
+ FromEnd: false
+ Control: "self.OnSensor2"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 12.500000000000009
+ FromEnd: false
+ Control: ""
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+-
+ Id: 4
+ $CreatedHere: true
+ PositionAbs: 17.799999999999962
+ FromEnd: false
+ Control: "self.OnSensor3"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+-
+ Id: 5
+ $CreatedHere: true
+ PositionAbs: 20.600000000000009
+ FromEnd: false
+ Control: "self.OnSensor4"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+$CurveSegments:
+- 0
+- [-180,3.2828999999999997,0]
+- [0,90,2,0]
+- [0,7.9426000000000112,0]
+- [0,90,2,0]
+- [0,3.3173000000000004,0]

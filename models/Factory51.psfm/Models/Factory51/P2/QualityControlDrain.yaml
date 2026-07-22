@@ -1,0 +1,15 @@
+InternalClassType: Drain
+Origin: 99425bac-f785-4ff0-948e-30231af89fd4
+RandomSeed: 1073746159
+TypeStatOn: true
+UUID: d9bec5c9-2667-4147-92fe-1e0f84152a58
+$SequenceNumber: 72
+$CustomAttributes:
+-
+ Name: OnEntrance
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748612
+$Predecessors:
+- 3849779b-94da-4502-ba57-59ae8f86f4e9
+InheritEntranceExitLockedOnReset: false

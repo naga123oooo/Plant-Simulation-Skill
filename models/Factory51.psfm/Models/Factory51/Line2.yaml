@@ -1,0 +1,32 @@
+InternalClassType: Conveyor
+Acceleration: 0.5
+AccelerationEnabled: true
+Accumulating: false
+Coordinate3D: [61.5,15.75,0]
+Deceleration: 0.5
+Length: 9.2831853071795862
+MUDistance: 0.5
+MUDistanceType: "Minimum Gap"
+Name: Line2
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073755958
+Speed: 1.5
+UUID: a9a5679a-ef3f-413a-b772-7c9e79eda508
+$SequenceNumber: 86
+3D:
+ BaseHeight: 0.2
+$Successors:
+-
+ $Succ: 18824f0a-d822-4d76-a14a-8c17a96420fd
+ Name: Connector18
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: c0f4448d-cfba-4b9a-b691-497c5d333d39
+ $SequenceNumber: 110
+$Predecessors:
+- 6768e6be-a31e-4f61-80d4-db019672f735
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [179.99999999999997,-90,2,0]
+- [0,90,2,0]
+- [0,3,0]

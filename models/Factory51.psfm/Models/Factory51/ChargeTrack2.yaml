@@ -1,0 +1,61 @@
+InternalClassType: Track
+Coordinate3D: [38.933,-32.8097,0]
+Length: 22.58189265358979
+Name: ChargeTrack2
+Origin: eb7ce655-9157-4e1c-b259-07719da6af27
+RandomSeed: 1073746514
+UUID: 9f1eb3d1-fc67-41e6-ae4f-3dea90894fca
+Width: 0.2
+$SequenceNumber: 51
+3D:
+ BaseHeight: 0.01
+ ExtConfiguration:
+ -
+  Name: "Lanes"
+  Extrusion Profile: [[-0.5,-0.01],[0.5,-0.01],[0.5,0],[-0.5,0],[-0.5,-0.01]]
+  Configuration Type: 2
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xa6dd,0x292929,0x0,0x0,0,0]
+$CustomAttributes:
+-
+ Name: OnSensor1
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748557
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  @.Stopped := true
+  @.BatCharging := true
+  
+  ChargeCount1 += 1
+$Successors:
+-
+ $Succ: ba83c2d6-e70f-4457-b886-fffa69224f72
+ Name: Connector50
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: ecbf3779-33d4-44d3-b193-5ca57a036c95
+ $SequenceNumber: 90
+$Predecessors:
+- 7e45eeab-5b79-4f29-b3c0-a948294b2cf1
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 16.2
+ FromEnd: false
+ Control: "self.OnSensor1"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: false
+$CurveSegments:
+- 0
+- [90,8.4891999999999967,0]
+- [0,90,2,0]
+- [0,10.951099999999999,0]

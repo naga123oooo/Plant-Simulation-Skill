@@ -1,0 +1,15 @@
+InternalClassType: Interface
+Coordinate3D: [-27,1.3,1]
+ExitStrategyBlocking: true
+Name: BoxEntrance
+Origin: 2d7f401e-14dc-4e50-810c-763be5c915a9
+RandomSeed: 1073746060
+UUID: cb8d67ef-95d4-4a48-bfd4-4164f6184c92
+$SequenceNumber: 53
+$Successors:
+-
+ $Succ: a64754b9-697c-4b17-8151-78245672ffac
+ Name: Connector57
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: cb48fd52-5191-4ea2-8ed6-bb308d55e5cb
+ $SequenceNumber: 121

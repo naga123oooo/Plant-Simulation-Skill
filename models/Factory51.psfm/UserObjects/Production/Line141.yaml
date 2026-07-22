@@ -1,0 +1,21 @@
+InternalClassType: Conveyor
+Coordinate3D: [6.5,-9,0]
+Length: 4.5
+Name: Line141
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073745971
+UUID: 4fe33eff-a24a-4948-84bf-79ef989a9867
+$SequenceNumber: 46
+$Successors:
+-
+ $Succ: 82de2a8c-1c19-4a69-93c8-732144624e5d
+ Name: Connector52
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: b9a5f533-7846-45c9-91aa-3def0cc8b4d4
+ $SequenceNumber: 159
+$Predecessors:
+- ad3590a1-32bc-480d-aba7-fb691daf4a71
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,4.5,0]

@@ -1,0 +1,12 @@
+InternalClassType: Interface
+Origin: d371ad9b-ed43-4cd8-aff2-db2855d2e371
+RandomSeed: 1073750888
+UUID: cf315cef-a417-45e5-8fca-674d3a60f4ec
+$SequenceNumber: 1
+$Successors:
+-
+ $Succ: 0459011b-f7be-4e3e-8b2d-8df6c75c6b76
+ Origin: 6dd77d7f-ac9b-4969-8623-7c489180552f
+ UUID: afc94b74-3701-4391-a2a1-d27f9cd67400
+ $SequenceNumber: 63
+ $SuccFlipped: true

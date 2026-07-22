@@ -1,0 +1,11 @@
+InternalClassType: Comment
+Coordinate3D: [31.9,-41.500000000000007,2.5000000000000009]
+Name: Comment3
+Origin: e985ae5c-5065-4ef2-afd0-85d00f4e9aaa
+Text: "Charging"
+UUID: 2955c340-a820-45fb-8df7-692b7c2e8fe5
+$SequenceNumber: 60
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]

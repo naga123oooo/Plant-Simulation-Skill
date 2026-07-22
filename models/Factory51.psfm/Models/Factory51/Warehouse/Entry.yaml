@@ -1,0 +1,15 @@
+InternalClassType: Interface
+Origin: b5dab32e-8a6a-49e1-88bc-be11b081fe0d
+RandomSeed: 1073747696
+UUID: 2fee654f-3df9-4dba-a047-4558a8b0a752
+$SequenceNumber: 1
+3D:
+ VisibleGraphicGroups: ["connected"]
+$Successors:
+-
+ $Succ: 2f683a11-e1a5-4358-a9f3-52507e753220
+ Origin: 4593489d-dd41-463c-b25d-8d27e15c1dff
+ UUID: 446d806e-8b28-4e19-b79d-377493441c96
+ $SequenceNumber: 9
+$Predecessors:
+- b99294c6-4810-4906-bd2a-dcde62aed1be

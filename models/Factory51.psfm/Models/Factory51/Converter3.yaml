@@ -1,0 +1,24 @@
+InternalClassType: Converter
+Coordinate3D: [36.025,12.805,0]
+Name: Converter3
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073746520
+UUID: 0cf2c3f3-e8bb-4725-a599-5ab26b31cd06
+Width: 0.5
+$SequenceNumber: 56
+3D:
+ BaseHeight: 0.5
+$Successors:
+-
+ $Succ: 43ef34d9-078b-4e42-bbdd-6fd6102f8a6a
+ Name: Connector57
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 2080ace3-ec23-4cc6-b707-a803f67993f9
+ $SequenceNumber: 100
+$Predecessors:
+- 57a654e2-507d-480a-86eb-f056d64a28a3
+- 2eb4e096-e2e4-4221-ad90-08ac8aa83e30
+InheritEntranceExitLockedOnReset: false
+$Side0: 2080ace3-ec23-4cc6-b707-a803f67993f9
+$Side1: 2eb4e096-e2e4-4221-ad90-08ac8aa83e30
+$Side2: 57a654e2-507d-480a-86eb-f056d64a28a3

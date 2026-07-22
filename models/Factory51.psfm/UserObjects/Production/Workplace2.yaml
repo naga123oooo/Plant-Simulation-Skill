@@ -1,0 +1,12 @@
+InternalClassType: Workplace
+Coordinate3D: [-14,3.5,0]
+Name: Workplace2
+Origin: b1e894bf-5d4a-4c22-b619-ee52313cb093
+RandomSeed: 1073745703
+Station: "Milling2"
+UUID: 26c4c517-8f72-4329-933a-08179e76d7a0
+WorkerStaysHere: true
+$SequenceNumber: 6
+3D:
+ VisibleGraphicGroups: ["assigned"]
+InheritEntranceExitLockedOnReset: false

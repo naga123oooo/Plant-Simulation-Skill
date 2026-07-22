@@ -1,0 +1,12 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [2,-3,0.05]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: Resources
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: bdccf029-7eb1-4b5c-bf3c-a741f5fc78ba
+$SequenceNumber: 2
+3D:
+ BackgroundColor: -1

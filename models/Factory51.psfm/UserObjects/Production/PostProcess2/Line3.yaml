@@ -1,0 +1,17 @@
+InternalClassType: Conveyor
+Length: 2
+Origin: 18bf6309-0331-48f5-8249-9c8825af7601
+RandomSeed: 1073745930
+UUID: 56b0770c-2a66-4b5b-9710-df81911078a7
+$SequenceNumber: 7
+$Successors:
+-
+ $Location: 3e014d4c-37bd-4aab-92c8-cf08088fbef3
+ $Succ: e046bbb8-ecda-431e-8bd3-41e38bd2666e
+ Name: Connector47
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 046cbcda-b44b-4c9c-ad2b-d25fc2fe28da
+ $SequenceNumber: 193
+$Predecessors:
+- bad107fb-d6b2-489d-9476-176d444eb6d8
+InheritEntranceExitLockedOnReset: false

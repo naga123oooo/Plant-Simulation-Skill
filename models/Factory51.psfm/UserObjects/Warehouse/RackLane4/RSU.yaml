@@ -1,0 +1,112 @@
+InternalClassType: Station
+Coordinate3D: [1.25,-2.0000000000000004,0]
+Origin: ceba40fc-aecb-4a38-99df-7d3b125a0de5
+RandomSeed: 1073751257
+UUID: 7f45e01a-a952-4764-986d-101dd1164540
+$SequenceNumber: 43
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ $Objects:
+ -
+  GraphicGroupNames: ["default"]
+  JointAcceleration: 0
+  JointDeceleration: 0
+  JointLowerLimitActive: false
+  JointType: "Prismatic Joint"
+  JointUpperLimitActive: false
+  JointVelocity: 1
+  LockedGraphicGroups: []
+  Origin: d7cd90eb-7923-4607-9702-7deb1496db2d
+  UUID: 338bf3f5-86a5-406b-bf29-a3a6d00d1932
+  $Objects:
+  -
+   GraphicGroupNames: ["default"]
+   JointAcceleration: 0
+   JointDeceleration: 0
+   JointLowerLimitActive: false
+   JointType: "Prismatic Joint"
+   JointUpperLimitActive: false
+   JointVelocity: 2
+   LockedGraphicGroups: []
+   Origin: 2bf5f353-7ae4-4162-bd0e-b9ca62379988
+   UUID: 07876d47-6f7b-4676-908b-d4c830a664b8
+   $Objects:
+   -
+    GraphicGroupNames: ["default"]
+    JointAcceleration: 0
+    JointDeceleration: 0
+    JointLowerLimitActive: false
+    JointType: "Prismatic Joint"
+    JointUpperLimitActive: false
+    JointVelocity: 2
+    LockedGraphicGroups: []
+    Origin: b66fe008-126d-4e9e-a42b-ee506e25f6fe
+    UUID: 65d1a681-0c01-4567-877b-92d2d6e5b4fd
+$CustomAttributes:
+-
+ Name: Init
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073751255
+-
+ Name: waitPosReached
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073751253
+-
+ Name: ParametrizeRSU
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073751251
+-
+ Name: TrackWidth
+ ID: 4
+ $DataType: length
+ Value: 1.2
+-
+ Name: TrackLength
+ ID: 5
+ $DataType: length
+ Value: 11.54
+-
+ Name: Height
+ ID: 9
+ $DataType: length
+ Value: 6.18
+-
+ Name: transferPart
+ ID: 10
+ $DataType: method
+ RandomSeed: 1073751249
+-
+ Name: reset
+ ID: 13
+ $DataType: method
+ RandomSeed: 1073751247
+-
+ Name: SetSpeeds
+ ID: 14
+ $DataType: method
+ RandomSeed: 1073751245
+-
+ Name: state
+ ID: 15
+ $DataType: string
+-
+ Name: HomePositionX
+ ID: 16
+ $DataType: real
+-
+ Name: HomePositionY
+ ID: 17
+ $DataType: real
+-
+ Name: HomePositionZ
+ ID: 18
+ $DataType: real
+-
+ Name: OnFail
+ ID: 19
+ $DataType: method
+ RandomSeed: 1073751243

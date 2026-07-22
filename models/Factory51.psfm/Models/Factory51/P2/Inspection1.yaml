@@ -1,0 +1,14 @@
+InternalClassType: Station
+Origin: a5c5416c-212d-41be-b0ba-7fcb633325b0
+RandomSeed: 1073746120
+UUID: 917e54c4-8b78-47e0-bf65-978dcd7c3d9a
+$SequenceNumber: 61
+$Successors:
+-
+ $Succ: 9e92b78e-b224-4c67-bbbd-8379f64e817c
+ Origin: afaaebff-cbbe-4c6b-8c70-da5245099c30
+ UUID: 87f48068-8663-42de-ba67-0bebda3f2096
+ $SequenceNumber: 146
+$Predecessors:
+- 9a69fcf9-166b-4f77-b272-9374d821c2d3
+InheritEntranceExitLockedOnReset: false

@@ -1,0 +1,44 @@
+InternalClassType: Station
+Origin: 930f3f74-922b-4c2c-b0ae-e8d5bc6d4f65
+RandomSeed: 1073746304
+UUID: 91baeb10-76bf-4399-bbe7-1b872fbdd916
+$SequenceNumber: 81
+3D:
+ $Objects:
+ -
+  Origin: 0c8a1403-858f-418b-b442-3ab5313bfc7a
+  UUID: 94909ef8-ee95-4a4d-a395-f5f134a923d0
+ -
+  Origin: ff548ac8-7bd1-4968-bab3-ba933a46c7b1
+  UUID: 846fc6f7-2a70-40bd-93fc-1f293c77b60e
+ -
+  Origin: 2e4fd980-2793-4cfd-aa12-735c7c4c4e41
+  UUID: 55fc7f6c-8536-4f45-9c9d-047e7f2c0c86
+$CustomAttributes:
+-
+ Name: OnEntrance
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748604
+-
+ Name: IsAvailable
+ ID: 2
+ $DataType: boolean
+ Value: true
+-
+ Name: Reset
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073748603
+-
+ Name: OnExit
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073748602
+$Successors:
+-
+ $Succ: badace57-294c-4ccb-b0d1-a6c6c9f32502
+ Origin: ed147177-7aad-4fdd-84f9-81bb73d9be06
+ UUID: 6aee9dbf-a565-4ee8-b994-44375d877f36
+ $SequenceNumber: 188
+InheritEntranceExitLockedOnReset: false

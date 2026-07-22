@@ -1,0 +1,55 @@
+InternalClassType: Conveyor
+Coordinate3D: [40.2,15,0]
+Length: 15.488637671181113
+Name: Line1
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746109
+Speed: 1
+UUID: f0e1ef34-82b0-4204-b24b-317ca8341df9
+$SequenceNumber: 7
+$CustomAttributes:
+-
+ Name: OnSensor1
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748580
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  // Only load empty palettes
+  if @.Empty
+  	@.Stopped := true
+  	
+  	stopuntil @.Full
+  	wait 1
+  	@.Stopped := false
+  end
+$Successors:
+-
+ $Succ: 18824f0a-d822-4d76-a14a-8c17a96420fd
+ Name: Connector11
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 6b58f81d-3723-4aeb-82b3-bd61a60f64b8
+ $SequenceNumber: 103
+$Predecessors:
+- 4bfc26c2-7154-4252-b58a-819b99c7a826
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 2.1999999999999993
+ FromEnd: false
+ Control: "self.OnSensor1"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 0
+- [0,8,0]
+- [0,3.8,-0.5]
+- [0,90,2,-0.3]
+- [0,0.5,0]

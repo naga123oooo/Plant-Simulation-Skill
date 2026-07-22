@@ -1,0 +1,13 @@
+InternalClassType: Workplace
+Coordinate3D: [-1.5,-6,0]
+Name: Workplace2
+Origin: b1e894bf-5d4a-4c22-b619-ee52313cb093
+RandomSeed: 1073745905
+Station: "Step3"
+UUID: 3e9e6b3e-712c-4131-8aa8-d7470e228911
+WorkerStaysHere: false
+$SequenceNumber: 6
+3D:
+ Rotation: [0,0,0,-1]
+ VisibleGraphicGroups: ["assigned"]
+InheritEntranceExitLockedOnReset: false

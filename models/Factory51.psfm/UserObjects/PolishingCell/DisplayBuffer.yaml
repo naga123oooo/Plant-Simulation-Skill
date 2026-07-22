@@ -1,0 +1,21 @@
+InternalClassType: Display
+Active: true
+Comment: "Max="
+Coordinate3D: [-2.5,-0.4,0.5]
+Name: DisplayBuffer
+Origin: 3d49b650-ffcd-4bd0-b41b-70e9095df237
+Path: "Buffer.StatMaxNumMU"
+Sampler: false
+UUID: fa0c8ec8-f45e-4692-953e-3a822e888db8
+$SequenceNumber: 3
+3D:
+ ExcludeFromShowContentOfLocation: false
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]
+$CustomAttributes:
+-
+ Name: Tooltip
+ ID: 1
+ DataType: string
+ Value: "Maximum Buffer Content"

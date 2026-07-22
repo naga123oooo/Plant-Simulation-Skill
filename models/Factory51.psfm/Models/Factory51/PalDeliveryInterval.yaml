@@ -1,0 +1,10 @@
+InternalClassType: Variable
+Coordinate3D: [-38.9,16.6,0]
+DataType: randtime
+HasInitValue: false
+Name: PalDeliveryInterval
+Origin: 68fe277b-ec69-4b6f-a15e-c7b69fca78c7
+RandomSeed: 1073746560
+UUID: 4a1b0e1a-e93a-4155-886c-1edda4c18013
+$SequenceNumber: 65
+Value: [Uniform,5:30:00,6:30:00]

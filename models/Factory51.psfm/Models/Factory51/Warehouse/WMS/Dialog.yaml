@@ -1,0 +1,26 @@
+InternalClassType: Dialog
+Label: "WMS"
+Origin: 9631dc1f-2e01-449a-86ea-5a7eec4a12db
+UUID: df2e7fe3-627b-40ea-8894-ff8346d57f74
+$SequenceNumber: 29
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073750813
+-
+ Name: initDialog
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073750811
+-
+ Name: applyDialog
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073750809
+-
+ Name: reset
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073750807

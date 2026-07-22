@@ -1,0 +1,12 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [2,-6,0.05]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: MUs
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 319a9cd8-2490-4a61-bc78-cb1459bd13c5
+$SequenceNumber: 5
+3D:
+ BackgroundColor: -1

@@ -43,7 +43,12 @@ import re
 
 # huge serialized blocks we never need -- consume but don't store (saves memory)
 SKIP_BLOCKS = {"$IconArray", "$IconAttributes"}
-KEY_RE = re.compile(r"^(\$?[A-Za-z][\w]*):(.*)$")
+# Plant-generated YAML is mostly identifier-like keys, but the complete 3D state is
+# stored under the legal top-level key `3D:`. Keep the parser deliberately narrow
+# while admitting that numeric-leading key; otherwise every 3D block disappears from
+# inheritance resolution and downstream analysis without an error.
+KEY_RE = re.compile(r"^(\$?(?:[A-Za-z][\w]*|3D)):(.*)$")
+NESTED_KEY_RE = re.compile(r"^ (\$?[A-Za-z][\w]*):(.*)$")
 
 MF_TYPES = {"Source", "Station", "Conveyor", "Buffer", "AssemblyStation",
             "DismantleStation", "ParallelStation", "Drain", "FlowControl",
@@ -139,6 +144,63 @@ def resolve(uuid: str, key: str, index: dict):
     return None, None, hops
 
 
+def parse_nested_block(block: str | None) -> dict[str, str]:
+    """Parse one-space child keys from a captured top-level block.
+
+    Plant's `3D:` mapping is inherited property by property: a live object can store
+    only `VisibleGraphicGroups` while inheriting `Poses`, `$Objects`, or
+    `MUAnimations` from its class. Treating the complete `3D:` text as one scalar
+    loses those inherited children. Returned block values omit the child key line.
+    """
+    if not block or "\n" not in str(block):
+        return {}
+    lines = str(block).splitlines()[1:]
+    out: dict[str, str] = {}
+    i = 0
+    while i < len(lines):
+        match = NESTED_KEY_RE.match(lines[i])
+        if not match:
+            i += 1
+            continue
+        key = match.group(1)
+        scalar_value = match.group(2).strip()
+        j = i + 1
+        continuation: list[str] = []
+        while j < len(lines) and not NESTED_KEY_RE.match(lines[j]):
+            continuation.append(lines[j])
+            j += 1
+        if scalar_value:
+            out[key] = scalar_value
+        else:
+            out[key] = "\n".join(continuation).rstrip()
+        i = j
+    return out
+
+
+def resolve_nested(uuid: str, block_key: str, child_key: str, index: dict):
+    """Resolve a child mapping value independently through the Origin chain."""
+    seen = set()
+    hops = 0
+    cur = uuid
+    while cur and cur in index and cur not in seen:
+        seen.add(cur)
+        rec = index[cur]
+        children = parse_nested_block(rec["attrs"].get(block_key))
+        if child_key in children:
+            return children[child_key], rec["rel"], hops
+        cur = rec["origin"]
+        hops += 1
+    return None, None, hops
+
+
+def nested_keys(uuid: str, block_key: str, index: dict) -> set[str]:
+    """Return every child key visible across an inherited mapping block."""
+    keys: set[str] = set()
+    for rec in chain(uuid, index):
+        keys.update(parse_nested_block(rec["attrs"].get(block_key)))
+    return keys
+
+
 def chain(uuid: str, index: dict):
     out, seen, cur = [], set(), uuid
     while cur and cur in index and cur not in seen:
@@ -188,7 +250,11 @@ def cmd_object(target_rec, target_uuid, index, attr):
         print(f"  {'  ' * depth}{'^-- ' if depth else ''}{c['rel']}{tag}")
 
     if attr:
-        v, src, hops = resolve(target_uuid, attr, index)
+        if "." in attr:
+            block_key, child_key = attr.split(".", 1)
+            v, src, hops = resolve_nested(target_uuid, block_key, child_key, index)
+        else:
+            v, src, hops = resolve(target_uuid, attr, index)
         print(f"\n{attr}:  [{_src(hops, src) if v is not None else 'NOT DEFINED anywhere in chain'}]")
         if v is not None:
             print_block(v) if "\n" in v else print("  " + v)

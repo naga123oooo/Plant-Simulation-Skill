@@ -198,6 +198,7 @@ process exit code.
 | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | ParallelStation, Worker/Broker/Workplace/Importer, ShiftCalendar notes. |
 | [reference/gotchas.md](reference/gotchas.md) | Silent failures and debugging traps. |
 | [reference/model-analysis.md](reference/model-analysis.md) | Existing-model structure analysis and edit mapping. |
+| [reference/3d-transport-and-libraries.md](reference/3d-transport-and-libraries.md) | Active 3D inheritance, Transporter/Track/Marker patterns, Worker/PickAndPlace, HBW3D, CranesAndMore, and evidence levels. |
 
 ## Templates And Tests
 

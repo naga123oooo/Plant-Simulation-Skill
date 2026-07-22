@@ -1,0 +1,43 @@
+InternalClassType: Converter
+Coordinate3D: [37.025,10.805000000000001,0]
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073746518
+Strategy: "Method"
+StrategyCtrl: "self.OnStrategy"
+UUID: f5d3f906-e845-4c4f-9e36-ebc46e6fee08
+Width: 0.5
+$SequenceNumber: 54
+3D:
+ BaseHeight: 0.5
+$CustomAttributes:
+-
+ Name: OnStrategy
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748555
+ Value: |+1
+  param entranceNo: integer
+  
+  ?.ExitForMU := when @.Cont.Name = "Strawberry" then 0 else 1 /* number of exit */
+$Successors:
+-
+ $Succ: 989fc95f-ccb6-4acd-bab7-92879ae144ce
+ Name: Connector7
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 79a4e5e8-55b4-4137-9f1b-4462ee6a6ff6
+ $SequenceNumber: 91
+-
+ $Succ: 976e36a4-f660-4d28-9aaf-e6bd7cccb09d
+ Name: Connector58
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 598b13a6-607a-48fa-a2d3-167b14bac1f4
+ $SequenceNumber: 92
+$Predecessors:
+- 59cbc4dc-bc33-4110-90f2-245ffc9a26c4
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [-180,1,0]
+$Side0: 79a4e5e8-55b4-4137-9f1b-4462ee6a6ff6
+$Side1: 598b13a6-607a-48fa-a2d3-167b14bac1f4
+$Side2: 59cbc4dc-bc33-4110-90f2-245ffc9a26c4

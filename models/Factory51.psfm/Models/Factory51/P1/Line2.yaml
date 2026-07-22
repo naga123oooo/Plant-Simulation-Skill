@@ -1,0 +1,15 @@
+InternalClassType: Conveyor
+Length: 3
+Origin: a801adf8-1876-4a08-914f-f4af2ad5a840
+RandomSeed: 1073745737
+UUID: 74929dc0-71e9-443d-9d7d-82e2b47ad40f
+$SequenceNumber: 14
+$Successors:
+-
+ $Succ: d77264fd-26d9-40fe-8ace-59b01c9b8ace
+ Origin: bc0649aa-ec5a-4247-931a-671398d4f604
+ UUID: 41a25b95-ec3c-4073-b2bd-c8c8c62b596a
+ $SequenceNumber: 165
+$Predecessors:
+- 5c88cd65-49fd-407c-aeb9-89ded7fcebdc
+InheritEntranceExitLockedOnReset: false

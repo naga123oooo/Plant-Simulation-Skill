@@ -1,0 +1,41 @@
+InternalClassType: Conveyor
+Coordinate3D: [37.025,12.805,0]
+Length: 6
+Name: Line16
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746521
+Speed: 1
+UUID: 43ef34d9-078b-4e42-bbdd-6fd6102f8a6a
+Width: 0.5
+$SequenceNumber: 57
+3D:
+ BaseHeight: 0.5
+$CustomAttributes:
+-
+ Name: OnSensor
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748554
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  @.move(PickAndPlace1)
+$Predecessors:
+- 2080ace3-ec23-4cc6-b707-a803f67993f9
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 5
+ FromEnd: false
+ Control: "self.OnSensor"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 0
+- [0,6,0]

@@ -1,0 +1,38 @@
+InternalClassType: Track
+Coordinate3D: [38.933,-32.8097,0]
+Length: 20.838077960769425
+Name: Track2
+Origin: eb7ce655-9157-4e1c-b259-07719da6af27
+RandomSeed: 1073746513
+UUID: 99ae6a4a-5d11-4d05-912e-ef2bfe1e06b7
+Width: 0.2
+$SequenceNumber: 50
+3D:
+ BaseHeight: 0.01
+ ExtConfiguration:
+ -
+  Name: "Lanes"
+  Extrusion Profile: [[-0.5,-0.01],[0.5,-0.01],[0.5,0],[-0.5,0],[-0.5,-0.01]]
+  Configuration Type: 2
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xa6dd,0x292929,0x0,0x0,0,0]
+$Successors:
+-
+ $Succ: ba83c2d6-e70f-4457-b886-fffa69224f72
+ Name: Connector48
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 8e52423a-fe2e-4101-87f8-459a8d18954e
+ $SequenceNumber: 138
+$Predecessors:
+- bc9db37b-8665-40eb-953f-0237cd222432
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [90.000000000000185,0.59220000000002193,0]
+- [0,90,2,0]
+- [0,6.923,0]
+- [0,-90,2,0]
+- [0,3.8981000000000257,0]
+- [0,90,2,0]

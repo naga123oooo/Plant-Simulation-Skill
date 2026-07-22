@@ -1,0 +1,34 @@
+InternalClassType: Station
+Coordinate3D: [0,1,0]
+Origin: c8502401-8de5-4a58-946d-e28da342ab6e
+RandomSeed: 1073746437
+RecoveryTime: 2
+UUID: 3b8e807d-6ed9-44e2-841e-d47c62e9af97
+$SequenceNumber: 5
+3D:
+ Rotation: [90,0,0,-1]
+ $Objects:
+ -
+  Origin: 61f0d3dc-c6d2-4aaa-81a0-7bc993db32bf
+  UUID: 201486ff-2d57-4fc1-bd55-cebaf770fd26
+ -
+  Origin: 2c06d08d-d44c-4411-a4b9-fd6f1589dd94
+  UUID: 57d1c627-8001-4f03-a0fa-4ddae4b725d9
+$CustomAttributes:
+-
+ Name: OnEntrance
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073747974
+-
+ Name: OnExit
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073747973
+$Successors:
+-
+ $Succ: 6e4535d4-ad97-461d-b5cd-aab89729b65f
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 24c7358b-2164-4642-9a57-d758552266db
+ $SequenceNumber: 6
+InheritEntranceExitLockedOnReset: false

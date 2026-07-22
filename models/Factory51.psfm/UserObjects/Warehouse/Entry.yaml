@@ -1,0 +1,14 @@
+InternalClassType: Interface
+Coordinate3D: [-1,10,0]
+ExitStrategyBlocking: true
+Name: Entry
+Origin: 2d7f401e-14dc-4e50-810c-763be5c915a9
+RandomSeed: 1073747695
+UUID: b5dab32e-8a6a-49e1-88bc-be11b081fe0d
+$SequenceNumber: 1
+$Successors:
+-
+ $Succ: b97a0f65-8b9a-44b9-83d1-a5f53f315943
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 4593489d-dd41-463c-b25d-8d27e15c1dff
+ $SequenceNumber: 9

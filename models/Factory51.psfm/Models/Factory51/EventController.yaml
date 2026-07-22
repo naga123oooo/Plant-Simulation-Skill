@@ -1,0 +1,14 @@
+InternalClassType: EventController
+Coordinate3D: [29,-56.2,1]
+Date: 2016-1-4 6:00:00
+LongEventInterval: 10
+Name: EventController
+Origin: 9528b203-234b-432d-9166-90ded1a1bbbd
+RandomNumbersVariant: 1
+Realtime: true
+RealtimeScale: 3
+SkipLongEventIntervals: true
+UUID: 4639b501-ce8d-4596-b92c-0e9fec3b0d0d
+$SequenceNumber: 3
+3D:
+ Rotation: [45,1,0,0]

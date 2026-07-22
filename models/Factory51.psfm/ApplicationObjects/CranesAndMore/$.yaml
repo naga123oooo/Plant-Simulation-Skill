@@ -1,0 +1,23 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: CranesAndMore
+PermitDeleteCtrl:
+RenameCtrl:
+RootFolder: true
+UUID: 48abc0de-9a2f-4333-93b8-016906aa92ba
+$SequenceNumber: 2
+3D:
+ BackgroundColor: -1
+Password:
+LibInfo:
+ Name: "Cranes and More"
+ Version: "2404.0002"
+ Description: |+1
+  This example library is a demonstrator which exemplifies how to model a portal crane, a cross-sliding car, and a lift.\r
+  \r
+  ATTENTION: The CranesAndMore library was restructured, so upon updating to this version you will need to adjust models that utilize this library.
+ Requires3D: true
+ ProhibitAccess: true

@@ -1,0 +1,15 @@
+InternalClassType: Conveyor
+Coordinate3D: [0,-7,0]
+Length: 2
+Name: Line3
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073745909
+Speed: 1
+UUID: 18bf6309-0331-48f5-8249-9c8825af7601
+$SequenceNumber: 7
+$Predecessors:
+- 8eceb4f7-ecb2-4ee8-bee9-ef36b6ed8fb8
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [90,2,0]

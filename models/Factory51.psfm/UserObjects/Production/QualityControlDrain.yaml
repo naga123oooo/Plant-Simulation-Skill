@@ -1,0 +1,21 @@
+InternalClassType: Drain
+Coordinate3D: [-1.3,13.7,2.8]
+EntranceCtrl: "self.OnEntrance"
+Name: QualityControlDrain
+Origin: e19f8c68-c6f7-46e3-ad56-0a2b929319ba
+RandomSeed: 1073746157
+TypeStatOn: true
+UUID: 99425bac-f785-4ff0-948e-30231af89fd4
+$SequenceNumber: 72
+3D:
+ Rotation: [179.99999999999997,0,0,-1]
+$CustomAttributes:
+-
+ Name: OnEntrance
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748035
+ Value: "PlatesInProduction -= 1"
+$Predecessors:
+- ff9e7655-ff06-4700-ba20-1eded41169f4
+InheritEntranceExitLockedOnReset: false

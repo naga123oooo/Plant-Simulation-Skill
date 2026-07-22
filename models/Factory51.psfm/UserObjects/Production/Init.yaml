@@ -1,0 +1,16 @@
+InternalClassType: Method
+Coordinate3D: [17,-17,0]
+Name: Init
+Origin: 9f30bc1b-41d7-47fb-8f86-a224b3f18060
+Program: |+1
+ var startPos:length := 12
+ 
+ for var i := 1 to NumAGVs
+ 	var agv := .UserObjects.MUs.AGV.create(Track, startPos)
+ 	startPos -= agv.Length + 0.1
+ next
+RandomSeed: 1073748008
+UUID: da301c38-ee6d-4dda-b53b-e42e26cc6471
+$SequenceNumber: 110
+3D:
+ VisibleGraphicGroups: ["default","init"]

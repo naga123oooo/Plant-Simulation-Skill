@@ -4,7 +4,9 @@
 
 - `resolve_inherited.py` resolves any YAML attribute through the `Origin` chain.
 - `analyze_model.py` reports frames, resolved settings/geometry, connections, controls,
-  carrier cycles, and Track/embedded-Transporter mechanisms.
+  inherited 3D properties/animations/JT assets, Track and Marker Transporter evidence,
+  Worker/PickAndPlace resources, HBW3D/CranesAndMore derivations, carrier cycles, and
+  Track/embedded-Transporter mechanisms.
 - `compare_layout.py` matches two direct frames by object name and compares resolved
   types, positions (with an optional uniform translation), frame `AxesOrigin` for
   identity-layout checks, Conveyor/Track segments, and lengths.

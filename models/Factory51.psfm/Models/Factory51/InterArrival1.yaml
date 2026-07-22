@@ -1,0 +1,54 @@
+InternalClassType: Display
+Active: true
+Comment: "Ø Inter Arrival Time ="
+Coordinate3D: [28.3,6.6000000000000014,0.49999999999999956]
+Name: InterArrival1
+Origin: 3d49b650-ffcd-4bd0-b41b-70e9095df237
+Path: ""
+Sampler: false
+SmpPeriod: 0
+UUID: 41cf548e-9530-4cea-a5ac-406b26f7e105
+$SequenceNumber: 37
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]
+$CustomAttributes:
+-
+ Name: Reset
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748563
+ Value: |+1
+  self.~.TimesSum := 0.0
+  self.~.TimesCount := 0
+  self.~.LastTime := 0.0
+-
+ Name: LastTime
+ ID: 2
+ DataType: real
+ Value: 0
+-
+ Name: newArrival
+ ID: 3
+ DataType: method
+ RandomSeed: 1073748562
+ Value: |+1
+  var now := EventController.SimTime
+  
+  self.~.TimesSum   += now - self.~.LastTime
+  self.~.TimesCount += 1
+  
+  self.~.LastTime := now
+  
+  self.~.Value := round(self.~.TimesSum/self.~.TimesCount, 1)
+-
+ Name: TimesCount
+ ID: 4
+ DataType: integer
+ Value: 0
+-
+ Name: TimesSum
+ ID: 5
+ DataType: real
+ Value: 0

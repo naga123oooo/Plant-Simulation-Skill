@@ -1,0 +1,26 @@
+InternalClassType: DataTable
+Origin: d7f1d97f-3d21-481e-853a-72eb372a7b77
+UUID: 9aed84e0-5006-4e84-b4a7-362f6e136608
+$SequenceNumber: 39
+$Data:
+ ShowComment: true
+ ListFormat:
+  ColumnWidth: 3
+  DataType: integer
+  MaxXDim: 10
+  MaxYDim: 5
+  ShowDataType: true
+  ColumnFormat:
+  -
+   Index: 1
+  -
+   Index: 2
+  -
+   Index: 3
+  -
+   Index: 4
+  -
+   Index: 5
+  -
+   Index: 6
+ Columns:

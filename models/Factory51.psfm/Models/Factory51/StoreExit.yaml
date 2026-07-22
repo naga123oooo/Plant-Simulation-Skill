@@ -1,0 +1,89 @@
+InternalClassType: Buffer
+Capacity: 1
+Coordinate3D: [-32.05,-19,-0.01]
+ExitCtrl: "self.OnExit"
+Name: StoreExit
+Origin: 3ed203d7-35be-411a-87c0-e4b9f159c208
+ProcTime: 2
+RandomSeed: 1073747549
+UUID: 338bd4d5-e6aa-4712-97dc-c5e8cc70b93b
+$SequenceNumber: 68
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ MUAnimations:
+ -
+  Name: "Default"
+  AnchorPoints:
+  - [0,0,0.01,0,0,0,-1,~]
+ Rotation: [0,0,0,-1]
+ StatesForColoring: 0xd7f
+ StatesOrientation: "(Off)"
+ $StatesTransformations:
+  HorizontalStatesPosition: [-0.96,0.76,1]
+  HorizontalStatesScale: [1,1,1]
+  HorizontalStatesScaleWithObject: true
+  VerticalStatesPosition: [-0.96,0.76,1]
+  VerticalStatesScale: [1,1,1]
+  VerticalStatesScaleWithObject: true
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748356
+ Value: |+1
+  self.~.&Unload.executeNewCallChain(1, PickAndPlaceTop, @, ?)
+  self.~.&Unload.executeNewCallChain(2, PickAndPlaceBottom, @, ?)
+  
+  stopuntil @.Empty
+  wait 4
+  @.delete
+-
+ Name: Unload
+ ID: 2
+ DataType: method
+ RandomSeed: 1073748355
+ Value: |+1
+  param ypos:integer, target:object
+  
+  var box:object
+  
+  for var i := 1 to 2
+  	box := @[2, ypos].cont
+  	box.move(target)
+  	stopuntil box.Location /= @
+  																
+  	box := @[1, ypos].cont
+  	box.move(target)
+  	stopuntil box.Location /= @
+  next
+-
+ Name: Init
+ ID: 3
+ DataType: method
+ RandomSeed: 1073748354
+ Value: |+1
+  while true
+  	stopuntil not StorageArea.Empty and self.~.Empty
+  
+  	StorageArea.&removeProductTo.executeNewCallChain(1, @) // Order one part for the object which has the Init control
+  		
+  	stopuntil self.~.Full
+  end
+$Successors:
+-
+ $Succ: 626abc68-9b40-4b21-b3fd-1af0a96679a5
+ Name: Connector64
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: bc848b51-3695-4014-b457-e194f997cc43
+ $SequenceNumber: 129
+-
+ $Succ: 88939dfe-ff51-4f4d-9d3c-86b31d65bd42
+ Name: Connector65
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 020f617a-dfd1-466b-a327-e12f78522536
+ $SequenceNumber: 130
+$Predecessors:
+- b841e883-5dd1-4ffc-8b0b-c45316824da9
+InheritEntranceExitLockedOnReset: false

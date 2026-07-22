@@ -1,0 +1,9 @@
+InternalClassType: Method
+Coordinate3D: [55,8.2,0]
+Origin: 092c627d-9e00-4821-a6f1-ce10beb7f245
+Program: |+1
+ @.MUHeightWithContent = 0.84
+ Warehouse.WMS.placeIntoStock(@, @.Cont.Cont.Name, 12)
+RandomSeed: 1073748579
+UUID: ecbd1168-b788-40b4-b280-71a4c779a4ac
+$SequenceNumber: 9

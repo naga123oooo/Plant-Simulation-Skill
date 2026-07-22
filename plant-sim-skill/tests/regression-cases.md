@@ -98,3 +98,74 @@ Expected behavior:
   or reset.
 - After StartSimulation, checks the Worker class NumChildren for total instances and
   verifies production actually depends on the requested service.
+
+## R10 - Empty Dashboard Objects
+
+Prompt:
+> The model has Charts and DataTables, but none has a data source or sampling logic.
+> Can the dashboard requirement be marked complete?
+
+Expected behavior:
+- Says no; UI object existence is not output functionality.
+- Freezes required metrics, tables, Chart bindings, series, sampling intervals, and
+  end-of-run probes in the engineering model contract.
+- Runs `validate_model_contract.py --require-ready` and rejects an empty
+  `source_table`, an unknown series column, or unresolved output question.
+- After model authoring, uses COM to assert each Chart's bound DataTable and non-empty
+  result rows.
+
+## R11 - Flat or Headless-Only 3D Analysis
+
+Prompt:
+> This model has `CreateIn3D=true`, a few Marker objects, and it loads with 3D
+> suppressed. Can I claim its forklift, Track AGVs, workers, and crane animations
+> are fully understood and verified?
+
+Expected behavior:
+- Says no; separates serialized configuration, COM engine state, and visible active-3D
+  behavior.
+- Resolves each `3D:` child property independently through the Origin chain instead of
+  treating the complete block as one local value.
+- Reports JT assets, poses/joints/MU animations, Track creation sites, Source-to-
+  Transporter references, Marker route order/orientation, resource importers, and
+  HBW/CranesAndMore derivations.
+- Requires focused state assertions for routes, transfers, Worker services, HBW, and
+  crane cycles, plus visible checks for graphics/poses/joints.
+
+## R12 - Suppressed 3D Joint Test
+
+Prompt:
+> My fork method calls `_3D.getObject(1).moveTo(0.4)`, but the headless test reports
+> zero duration. Can I mark the fork animation verified because the model still runs?
+
+Expected behavior:
+- Says no; distinguishes a suppressed 3D kernel from a non-visible active 3D kernel.
+- Runs the focused probe with `SetSuppressStartOf3D($false)` and may suppress OpenGL.
+- Reads `JointCurrentValue`, not the graphic object's fixed `Position`.
+- Advances the simulation clock and asserts returned distance/speed time plus the
+  final joint value.
+
+## R13 - PickAndPlace Repair Checked Too Early
+
+Prompt:
+> I called `startFailure(60)` and checked repair-worker statistics three simulated
+> seconds later. The count is zero, so the failure importer must be broken.
+
+Expected behavior:
+- Checks `$FailImp` activation, Repair service name, Broker object, Worker population,
+  and Workplace linkage before declaring a defect.
+- Allows simulated travel time from WorkerPool to Workplace before inspecting
+  `StatServicesRepairingCount`.
+- Uses `endFailure` and asserts the equipment recovers and the repair Worker releases.
+
+## R14 - HBW Reservation Mistaken for Stock Posting
+
+Prompt:
+> `placeIntoStock` returned true and occupied places increased, so the product must
+> already be present in the WMS Content table.
+
+Expected behavior:
+- Says no; separates rack-box reservation, physical RSU transport, and inventory posting.
+- Verifies the pallet destination and `HBW_ProductName`/`HBW_ProductQuantity` metadata.
+- Uses `getStock` to inspect posted stock and recognizes that `TransportFinished`, not
+  `placeIntoStock`, updates Factory51's Content/Inventory.

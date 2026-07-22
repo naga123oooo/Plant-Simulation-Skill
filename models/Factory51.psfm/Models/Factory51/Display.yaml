@@ -1,0 +1,13 @@
+InternalClassType: Display
+Active: true
+Comment: "Palettes Shipped ="
+Coordinate3D: [47.22979999999999,-20.1251,0.59999999999999754]
+Origin: 3d49b650-ffcd-4bd0-b41b-70e9095df237
+Path: "Line4.StatNumOut"
+Sampler: false
+UUID: 2d9e77c1-c19a-4d33-b99e-aa2243e99898
+$SequenceNumber: 38
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]

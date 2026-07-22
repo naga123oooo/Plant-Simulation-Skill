@@ -1,0 +1,50 @@
+InternalClassType: Dialog
+Origin: 078541f1-b0ab-42f3-96fe-c0e8e7cb6577
+UUID: 509b700b-2ad4-4ff5-8d78-8e612e89ba60
+$SequenceNumber: 44
+$CustomAttributes:
+-
+ Name: callback
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073751469
+-
+ Name: initDialog
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073751467
+-
+ Name: applyDialog
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073751465
+-
+ Name: showStatistic
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073751463
+-
+ Name: changeAttribute
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073751461
+-
+ Name: applyAttributes
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073751459
+-
+ Name: initDerivates
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073751457
+-
+ Name: adoptParameters
+ ID: 8
+ $DataType: method
+ RandomSeed: 1073751455
+-
+ Name: reset
+ ID: 9
+ $DataType: method
+ RandomSeed: 1073751453

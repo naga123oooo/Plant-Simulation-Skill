@@ -1,0 +1,16 @@
+InternalClassType: Variable
+Color: 1048704
+Coordinate3D: [-41,-43,1]
+Font: 4
+HasInitValue: true
+InitValue: 0
+Name: TrucksMissed
+Origin: 68fe277b-ec69-4b6f-a15e-c7b69fca78c7
+UUID: 70d6cbf3-3f0e-419b-a96a-364d5f0ba976
+$SequenceNumber: 35
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]
+$DataType: integer
+Value: 0

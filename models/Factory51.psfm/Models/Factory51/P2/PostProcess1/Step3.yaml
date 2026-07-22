@@ -1,0 +1,55 @@
+InternalClassType: Station
+EntranceLocked: false
+Origin: 5b1eec9d-9dc4-46b0-abce-cddc33d1b8e2
+RandomSeed: 1073746704
+UUID: 521ddeae-6649-438a-8484-7793994862b7
+$SequenceNumber: 11
+3D:
+ $Objects:
+ -
+  Origin: 652ec950-e763-41c0-9fa7-6d217fc522e4
+  UUID: 052efe47-aa49-4c9e-bcaa-9fc29da22bd1
+ -
+  Origin: f86d974d-0ceb-444a-bf45-c3de7e243605
+  UUID: 07d1a704-c2ba-4405-9bea-b192bb450024
+ -
+  Origin: 6d8e00a3-9b59-4c69-9946-1836512c2ccc
+  UUID: bb90ef63-ca1e-44c7-8a0d-373ad7a20f5f
+ -
+  Origin: 03002f81-8eb0-4b93-8c52-89c55ed01751
+  UUID: 7eec7191-edf1-4e69-a614-caea766d9564
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748671
+-
+ Name: OnPull
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073748669
+-
+ Name: OnEntrance
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073748668
+-
+ Name: Reset
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073748667
+-
+ Name: SetAppearance
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073748665
+$Successors:
+-
+ $Succ: 6a4419be-4111-4910-89c6-fe64e2c4f37a
+ Origin: feaa3e39-49d4-4d24-9494-6360218130b0
+ UUID: 947d40a0-9c55-4045-8965-07aa112e631d
+ $SequenceNumber: 17
+$Predecessors:
+- e3a56e8d-3c2d-405f-a702-b1f65a9dea1f
+InheritEntranceExitLockedOnReset: false

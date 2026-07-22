@@ -1,0 +1,12 @@
+InternalClassType: Variable
+Coordinate3D: [-31,-11,0.5]
+HasInitValue: true
+InitValue: 0
+Name: PlatesInProduction
+Origin: 68fe277b-ec69-4b6f-a15e-c7b69fca78c7
+UUID: 04093cdf-fb1c-43cd-ba71-fcc798fa7cbc
+$SequenceNumber: 107
+3D:
+ ExcludeFromShowContentOfLocation: false
+ Rotation: [45,1,0,0]
+$DataType: integer

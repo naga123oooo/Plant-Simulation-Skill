@@ -1,0 +1,21 @@
+InternalClassType: Conveyor
+Coordinate3D: [15.4,-9,0]
+Length: 2.5
+Name: Line19
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746124
+UUID: f6a43d28-9c24-4eca-8680-61e280349f02
+$SequenceNumber: 63
+$Successors:
+-
+ $Succ: aabcac5f-cd4c-468b-941b-9df69efa4f21
+ Name: Connector75
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 96a87c81-178d-4eac-9176-c3e5e0fa350e
+ $SequenceNumber: 164
+$Predecessors:
+- b73a3cd4-7cc7-4124-a327-440e0a9027ec
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,2.5,0]

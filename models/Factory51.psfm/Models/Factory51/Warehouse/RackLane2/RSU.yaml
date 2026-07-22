@@ -1,0 +1,114 @@
+InternalClassType: Station
+FailureActive: true
+Origin: 1dc8d321-63d7-4853-b0a7-8d3d2bf9b85c
+RandomSeed: 1073751062
+UUID: e1fecee5-343e-4dbb-b64d-7c7f5cffa1de
+$SequenceNumber: 43
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ $Objects:
+ -
+  Origin: db718751-ea67-4ae0-8068-c1cfb40b9100
+  UUID: c91f805c-e27b-430c-8d16-70be3ef3d9b8
+  $Objects:
+  -
+   Origin: b36374fa-bd72-4e42-9f71-36c9b421b6b7
+   UUID: f1cf2252-d220-4956-a3a9-cb30ec0152ff
+   $Objects:
+   -
+    Origin: 96782cab-d9a1-4144-b89f-12676457a26a
+    UUID: 9f272623-2cb0-4794-9c36-1fc4b4af819a
+$CustomAttributes:
+-
+ Name: Init
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073751060
+-
+ Name: waitPosReached
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073751058
+-
+ Name: ParametrizeRSU
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073751056
+-
+ Name: TrackWidth
+ ID: 4
+ $DataType: length
+ Value: 1.2
+-
+ Name: TrackLength
+ ID: 5
+ $DataType: length
+ Value: 11.54
+-
+ Name: Height
+ ID: 9
+ $DataType: length
+ Value: 6.18
+-
+ Name: transferPart
+ ID: 10
+ $DataType: method
+ RandomSeed: 1073751054
+-
+ Name: OpenPartOrders
+ ID: 11
+ $DataType: queue
+ Value:
+  CommonFormat: false
+  Column:
+-
+ Name: waitingPart
+ ID: 12
+ $DataType: object
+ Value: ""
+-
+ Name: reset
+ ID: 13
+ $DataType: method
+ RandomSeed: 1073751052
+-
+ Name: SetSpeeds
+ ID: 14
+ $DataType: method
+ RandomSeed: 1073751050
+-
+ Name: state
+ ID: 15
+ $DataType: string
+ Value: "waiting"
+-
+ Name: HomePositionX
+ ID: 16
+ $DataType: real
+ Value: 0
+-
+ Name: HomePositionY
+ ID: 17
+ $DataType: real
+-
+ Name: HomePositionZ
+ ID: 18
+ $DataType: real
+ Value: 0
+-
+ Name: OnFail
+ ID: 19
+ $DataType: method
+ RandomSeed: 1073751048
+$Failures:
+-
+ Name: Failure
+ ID: 1
+ Active: true
+ Mode: SimulationTime
+ AvailabilityOn: true
+ Start: 0
+ Stop: 0
+ Interval: 0
+ Duration: 0

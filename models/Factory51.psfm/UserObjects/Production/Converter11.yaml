@@ -1,0 +1,44 @@
+InternalClassType: Converter
+AutomaticStop: false
+Coordinate3D: [17.9,-9,0]
+Length: 1
+Name: Converter11
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073746315
+Strategy: "Method"
+StrategyCtrl: "self.OnStrategy"
+UUID: aabcac5f-cd4c-468b-941b-9df69efa4f21
+$SequenceNumber: 83
+$CustomAttributes:
+-
+ Name: OnStrategy
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748024
+ Value: |+1
+  param entranceNo: integer
+  
+  ?.ExitForMU := when @.name = "Aubergine" then 0 else 3
+$Successors:
+-
+ $Succ: b61303d4-4ad8-4ec0-a113-9d6b259f0159
+ Name: Connector61
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 32c88f8d-e1db-4efa-94c4-ecf286f70caa
+ $SequenceNumber: 127
+ $PredFlipped: true
+-
+ $Succ: 781d50cf-b127-4f73-a883-cc5513c54a9b
+ Name: Connector81
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 3103dd39-9e12-44a7-bac7-570ad0147881
+ $SequenceNumber: 128
+$Predecessors:
+- 96a87c81-178d-4eac-9176-c3e5e0fa350e
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,1,0]
+$Side0: 3103dd39-9e12-44a7-bac7-570ad0147881
+$Side2: 96a87c81-178d-4eac-9176-c3e5e0fa350e
+$Side3: 32c88f8d-e1db-4efa-94c4-ecf286f70caa

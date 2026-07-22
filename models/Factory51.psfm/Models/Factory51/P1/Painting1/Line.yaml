@@ -1,0 +1,22 @@
+InternalClassType: Conveyor
+Length: 4
+Origin: f5b5f520-4694-40b3-8218-d3ff77dad013
+RandomSeed: 1073745753
+UUID: c7e9bab5-ca49-4b33-9ea9-b0fc3fb7b310
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: OnSensor1
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748794
+$Successors:
+-
+ $Location: ef99d7d2-8efb-4ee2-bdeb-9e6ca8485e1f
+ $Succ: d52c66b1-e74e-4858-826f-22eb14996ec7
+ Origin: f1ac5be3-fa02-4aa8-875b-9d86d084a645
+ UUID: c680d490-6fa7-4949-aff6-14d729728ab2
+ $SequenceNumber: 189
+$Predecessors:
+- 2fcf633f-2730-481c-a0f6-ccfe5f41147b
+InheritEntranceExitLockedOnReset: false

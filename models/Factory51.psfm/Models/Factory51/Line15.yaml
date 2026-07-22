@@ -1,0 +1,37 @@
+InternalClassType: Conveyor
+Coordinate3D: [41.025,10.805,0]
+EntranceLocked: false
+Length: 4
+Name: Line15
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746519
+Speed: 1
+UUID: 2d9949fc-7b25-4344-ae02-df46c55162bb
+Width: 0.5
+$SequenceNumber: 55
+3D:
+ BaseHeight: 0.5
+$Successors:
+-
+ $Succ: f5d3f906-e845-4c4f-9e36-ebc46e6fee08
+ Name: Connector55
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 59cbc4dc-bc33-4110-90f2-245ffc9a26c4
+ $SequenceNumber: 108
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 1.9
+ FromEnd: false
+ Control: ""
+ Destination: null
+ Front: false
+ Rear: true
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 0
+- [179.99999999999986,4,0]

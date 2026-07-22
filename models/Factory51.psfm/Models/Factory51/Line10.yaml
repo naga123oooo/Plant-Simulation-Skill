@@ -1,0 +1,22 @@
+InternalClassType: Conveyor
+Coordinate3D: [-31.2201,-34.60199999999999,0]
+Length: 5.3136926535897935
+Name: Line10
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746401
+UUID: 58fbaabd-2789-42bc-a0d3-910045a35065
+$SequenceNumber: 29
+$Successors:
+-
+ $Succ: 0c6dc2f9-d394-4321-ae8b-3bed246ebd0f
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 86340b79-9454-4779-b863-96ef7462e73c
+ $SequenceNumber: 104
+$Predecessors:
+- 293ac2bf-c443-447a-af6e-04a4a087553c
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [-90,0.952,0]
+- [0,90,2,0]
+- [0,1.2201,0]

@@ -1,0 +1,25 @@
+InternalClassType: PickAndPlace
+Origin: a0a0a1a7-f55e-4244-a95c-7e9d441e50ed
+RandomSeed: 1073746322
+UUID: 8a5d2e89-b6c6-4757-9e31-bf10664bb3ce
+$SequenceNumber: 85
+3D:
+ $Objects:
+ -
+  Origin: 39f7b6a2-f43a-45a4-9385-4cccb619d355
+  UUID: 67c75c1f-b99b-4783-9a66-2dd2cb225cbf
+  $Objects:
+  -
+   Origin: 91c9744b-604d-4c59-b2b3-82d18089fb67
+   UUID: 5a246b6e-c661-45b6-8854-91b3496d1e62
+   $Objects:
+   -
+    Origin: 297f5912-d107-4157-badc-bb5bea121dd1
+    UUID: cde9227c-fd91-4492-9b85-8f9a13c82903
+    $Objects:
+    -
+     Origin: 4be0c513-0775-4f2d-b735-3310d9b05ef8
+     UUID: 495f51e4-7f39-4f91-b43a-34d802debfe5
+$Predecessors:
+- 2ba9fe2f-161f-4abc-b166-0eb131d884c9
+InheritEntranceExitLockedOnReset: false

@@ -1,0 +1,21 @@
+InternalClassType: Button
+Control: "self.OnClicked"
+Coordinate3D: [36.9,-55.2,2]
+Label: "Reset Simulation"
+Name: Button1
+ObjectWidth: 6
+Origin: 4f7d3e03-b58b-4bdd-8ad2-d578669fe85d
+UUID: b4fbc059-1796-4bec-aec7-73508f0c5f73
+$SequenceNumber: 26
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]
+ Scale: [2,2,2]
+$CustomAttributes:
+-
+ Name: OnClicked
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748571
+ Value: "root.EventController.reset"

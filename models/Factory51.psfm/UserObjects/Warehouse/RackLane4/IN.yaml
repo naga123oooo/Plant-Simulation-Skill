@@ -1,0 +1,19 @@
+InternalClassType: Conveyor
+Length: 1.5
+Origin: 74df1518-ff21-4ddb-bf23-6f9d63ebdb2a
+RandomSeed: 1073751234
+Speed: 1
+UUID: 6d964d9a-e822-4154-8679-bbde5005f80e
+Width: 1.34
+$SequenceNumber: 28
+3D:
+ BaseHeight: 0.2
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073751232
+$Predecessors:
+- daa8e740-5765-4236-bf3b-ac20390d37b5
+InheritEntranceExitLockedOnReset: false

@@ -1,0 +1,14 @@
+InternalClassType: Display
+Active: true
+Coordinate3D: [-22.32,-5,0.5]
+Name: Display4
+Origin: 3d49b650-ffcd-4bd0-b41b-70e9095df237
+Path: "AngularConverter3.statNumIn"
+Sampler: false
+UUID: 65d295ef-898e-4499-af07-34224e1390b0
+$SequenceNumber: 77
+3D:
+ ExcludeFromShowContentOfLocation: false
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]

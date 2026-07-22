@@ -19,11 +19,18 @@ surface with model authoring; a separate skill would duplicate those foundations
    strongly connected material-flow components, processing resources, load/unload or
    assembly/dismantle points, buffers, routing controls, worker/shift resources,
    schedules, counters, tables, and drains.
+   For a 3D model, also map each independently inherited `3D:` child property,
+   JT graphic dependency, pose/joint/MU animation, Track/Source/Marker Transporter
+   pattern, Worker/PickAndPlace service graph, and application-library boundary.
 4. **Confirm runtime facts over COM.** Probe values that YAML inheritance alone cannot
    prove, call every relevant method with an asserted return, then run the clock and
    record KPIs.
-5. **Produce an edit map.** State which YAML objects, inherited ancestors, methods,
-   controls, and tests must change. Do not edit until this dependency map is clear.
+5. **Freeze the target engineering contract.** Map observed entity roles, routes,
+   non-connector transfers, controls, resources, layout constraints, KPI candidates,
+   and acceptance probes into `templates/model-contract.example.json`. Keep source
+   facts separate from target assumptions. Run `validate_model_contract.py
+   --require-ready`, then produce the YAML/method/test edit map. Do not edit until
+   both the contract and dependency map are clear.
 
 For an analyze-then-rebuild evaluation, freeze the functional specification before
 authoring and run `scripts/verify_no_copy.ps1` against the generated business
@@ -41,6 +48,13 @@ py python/analyze_model.py "D:\Plant Simulation Skill\models\ExampleModel.psfm"
 
 # Machine-readable report for tooling.
 py python/analyze_model.py "D:\...\Model.psfm" --format json --output structure.json
+
+# Factory51-scale 3D analysis. Inspect mechanisms.three_d, marker_transport,
+# track_transport, worker_resources, and application_libraries in the JSON.
+py python/analyze_model.py "D:\...\Factory51.psfm" --format json --output factory51.json
+
+# Gate the frozen target specification before authoring target YAML.
+py python/validate_model_contract.py "D:\...\model-contract.json" --require-ready
 
 # Focus a large model on one production frame and omit dashboards/tools.
 py python/analyze_model.py "D:\...\Model.psfm" --frame .Models.Assembly1 --business-only
@@ -77,8 +91,17 @@ The static analysis/comparison scripts use only the Python standard library.
   carrier Sources feed a cycle. This section prevents a recirculating fixture system
   from being mistaken for two product lines feeding a direct assembly.
 - **Track/Transporter mechanisms:** resolved Track positions/segments/controls plus
-  `.MUs.*.create(...)` calls found in inherited custom-method blocks. A Track connector
-  does not prove that the Transporter it needs is actually created.
+  `.MUs.*.create(Track,...)` calls found anywhere in the owning frame's inherited
+  methods. A Track connector does not prove that the Transporter it needs is created.
+- **3D configuration:** independently inherited `3D:` child properties, named
+  Poses/SelfAnimations/MUAnimations/graphic children, sibling JT assets, and `_3D.*`
+  API references. Static presence does not prove active animation.
+- **Marker transport:** Marker positions/orientations, AGVPool-to-Transporter class
+  resolution, and ordered `setRoute([...])` sequences with code sources.
+- **Worker/PickAndPlace resources:** WorkerPool counts/animations, Workplace station
+  bindings, and PickAndPlace importer blocks and controls.
+- **Application libraries:** model instances whose Origin chain enters HBW3D or
+  CranesAndMore, even when their ordinary type is Track, Conveyor, or Store.
 - **Config blocks:** resource configuration such as `$WorkersToCreate`,
   `$ShiftPlan`, `$Resources`, and station importer blocks. JSON output includes
   the resolved block content and its inheritance source.
@@ -90,6 +113,9 @@ For large Siemens demos, start with `--frame ... --business-only`; expand to
 
 The static report is evidence about serialized structure, not proof of behavior.
 Always finish with the COM workflow in [com-testing.md](com-testing.md).
+For active 3D, Transporter routes, workers, HBW, or cranes, continue with
+[3d-transport-and-libraries.md](3d-transport-and-libraries.md); do not use a
+headless 3D-suppressed load as animation proof.
 
 ### Carrier-loop interpretation checklist
 

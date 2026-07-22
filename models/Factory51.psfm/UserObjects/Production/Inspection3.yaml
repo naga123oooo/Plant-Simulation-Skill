@@ -1,0 +1,51 @@
+InternalClassType: Station
+Coordinate3D: [0.9,13.4,2.8]
+ExitLocked: false
+Name: Inspection3
+Origin: b6fe5447-f96e-4746-898e-a6b015fb9fcc
+ProcTime: 30
+RandomSeed: 1073746154
+UUID: 35cee521-c8d1-4500-ad31-6d216b9b455a
+$SequenceNumber: 71
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ MUAnimations:
+ -
+  Name: "Default"
+  AnchorPoints:
+  - [-0.6,0.3,0.85,0,0,0,-1,~]
+ MUSideToAttach: "Booking Point"
+ StatesForColoring: 0xf7f
+ StatesOrientation: "Vertical"
+ $StatesTransformations:
+  HorizontalStatesPosition: [-1,1,2]
+  HorizontalStatesScale: [1,1,1]
+  HorizontalStatesScaleWithObject: true
+  VerticalStatesPosition: [-0.9,0.6,0.85]
+  VerticalStatesScale: [1,1,1]
+  VerticalStatesScaleWithObject: true
+$Successors:
+-
+ $Succ: 99425bac-f785-4ff0-948e-30231af89fd4
+ Name: Connector72
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: ff9e7655-ff06-4700-ba20-1eded41169f4
+ $SequenceNumber: 148
+$Predecessors:
+- 58ca1ba9-f4f8-49b8-a6c1-445d9469cbf6
+InheritEntranceExitLockedOnReset: false
+$Failures:
+-
+ Name: Failure
+ ID: 1
+ Active: true
+ Mode: SimulationTime
+ AvailabilityOn: true
+ Start: 0
+ Stop: 0
+ Interval: [Negexp,56.666666666666657]
+ Duration: [Erlang,10,7.0710678118654755]
+$FailImp:
+ Active: true
+ BrokerPath: "Broker"

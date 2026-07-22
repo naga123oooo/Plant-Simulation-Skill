@@ -1,0 +1,30 @@
+InternalClassType: Converter
+Length: 1
+Origin: b721d307-c064-4b68-99ee-9229b288c338
+RandomSeed: 1073746122
+UUID: a0ff73f3-57e5-4181-a61b-8b284a568300
+$SequenceNumber: 62
+$CustomAttributes:
+-
+ Name: OnStrategy
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748719
+$Successors:
+-
+ $Succ: fcb109cc-f107-455c-afa7-ff042632f95b
+ Origin: b73a3cd4-7cc7-4124-a327-440e0a9027ec
+ UUID: 20d6753e-692d-4341-b51e-05249b8a2d1d
+ $SequenceNumber: 125
+-
+ $Succ: 3586118c-df91-4c47-b408-ea4d7bb9f7bb
+ Origin: 3ea543be-4538-4758-9f74-d681a4d354bf
+ UUID: fe6537d5-7a7c-47a1-91b5-b778915e336a
+ $SequenceNumber: 126
+ $PredFlipped: true
+$Predecessors:
+- c5303235-34ca-4dec-8bf3-d7fb5b47a23b
+InheritEntranceExitLockedOnReset: false
+$Side0: 20d6753e-692d-4341-b51e-05249b8a2d1d
+$Side2: c5303235-34ca-4dec-8bf3-d7fb5b47a23b
+$Side3: fe6537d5-7a7c-47a1-91b5-b778915e336a

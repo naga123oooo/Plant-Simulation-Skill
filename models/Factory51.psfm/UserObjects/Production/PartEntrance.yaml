@@ -1,0 +1,14 @@
+InternalClassType: Interface
+Coordinate3D: [-27,7.3,1]
+ExitStrategyBlocking: true
+Name: PartEntrance
+Origin: 2d7f401e-14dc-4e50-810c-763be5c915a9
+RandomSeed: 1073745664
+UUID: 6004d53a-d680-4d18-bb6d-d984b2b8d427
+$SequenceNumber: 2
+$Successors:
+-
+ $Succ: 8fba65b1-599e-473e-8547-8651edf268ae
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 46b82b6e-ecf9-4255-9531-918d34bb5617
+ $SequenceNumber: 191

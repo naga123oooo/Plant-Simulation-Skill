@@ -1,0 +1,16 @@
+InternalClassType: AngularConverter
+EntryLength: 3
+ExitLength: 2
+Origin: 4fad3515-a1ea-462c-9e23-7e16102e499b
+RandomSeed: 1073745820
+UUID: 16176b12-5111-4e76-9903-a6cd8345b5d4
+$SequenceNumber: 30
+$Successors:
+-
+ $Succ: a75d0e7a-8c8b-4090-aa8a-55c4edb345aa
+ Origin: 3030b73c-357d-4933-ae58-cc44e2ec2144
+ UUID: 97e6bf6a-f309-431b-bdbf-8bcd51e69937
+ $SequenceNumber: 118
+$Predecessors:
+- 78dad545-a7b2-4fa3-8204-fef71caf122d
+InheritEntranceExitLockedOnReset: false

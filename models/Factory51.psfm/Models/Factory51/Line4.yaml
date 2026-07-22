@@ -1,0 +1,67 @@
+InternalClassType: Conveyor
+Coordinate3D: [54,-13,0]
+CostingActive: false
+Length: 14.029936422442626
+Name: Line4
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746237
+Speed: 1
+UUID: adc342c6-18c4-4be8-92ff-5bfa6e6198c8
+$SequenceNumber: 11
+3D:
+ BaseHeight: 0.2
+ ExtConfiguration:
+ -
+  Name: "Legs_1"
+  Extrusion Profile: [[-0.5,-0.05],[-0.4,-0.05],[-0.4,0.05],[-0.5,0.05],[-0.5,-0.05]]
+  Configuration Type: 22
+  Offsets: [-0.1,0]
+  Repetition Interval: 2
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,67]
+ -
+  Name: "Legs_2"
+  Extrusion Profile: [[0.4,-0.05],[0.5,-0.05],[0.5,0.05],[0.4,0.05],[0.4,-0.05]]
+  Configuration Type: 22
+  Offsets: [-0.1,0]
+  Repetition Interval: 2
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,67]
+ -
+  Name: "Lanes"
+  Extrusion Profile: [[-0.475,-0.1],[0.475,-0.1],[0.475,0],[-0.475,0],[-0.475,-0.1]]
+  Configuration Type: 2
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0x2d2d2d,0x292929,0x0,0x0,0,10]
+ -
+  Name: "Frame_2"
+  Extrusion Profile: [[0.475,-0.1],[0.5,-0.1],[0.5,0],[0.475,0],[0.475,-0.1]]
+  Configuration Type: 0
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,67]
+ -
+  Name: "Frame_1"
+  Extrusion Profile: [[-0.5,-0.1],[-0.475,-0.1],[-0.475,0],[-0.5,0],[-0.5,-0.1]]
+  Configuration Type: 0
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,67]
+$Successors:
+-
+ $Succ: 4d154609-7bae-463a-9856-ffe4e591e69c
+ Name: Connector20
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 4024c8e6-62d4-4e21-8c99-4c3da3ef05d1
+ $SequenceNumber: 111
+$Predecessors:
+- c6c8ddcf-75a9-42ee-8b8e-bd0e9fe21aeb
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [90.0000000000001,9,0.3]
+- [0,5,0.5]

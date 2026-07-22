@@ -1,0 +1,46 @@
+InternalClassType: Converter
+Coordinate3D: [0,6,0]
+Length: 1
+Name: Converter5
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073745895
+Strategy: "Method"
+StrategyCtrl: "self.OnStrategy"
+UUID: 6eb2b2f2-972f-4b5e-98eb-ac085a14dee1
+$SequenceNumber: 38
+$CustomAttributes:
+-
+ Name: OnStrategy
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748087
+ Value: |+1
+  param entranceNo: integer
+  
+  if ?.succ(1).numMU < 2
+  	?.ExitForMU := 1
+  else
+  	?.ExitForMU := 0
+  end
+$Successors:
+-
+ $Succ: 9be86323-9b24-44bd-bb9e-186c45011fcc
+ Name: Connector38
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: b22b4f35-748c-4d4f-b9dd-8a16dd338df5
+ $SequenceNumber: 136
+-
+ $Succ: f4432f3b-a893-4fdc-80b1-6d9a979b2dcb
+ Name: Connector39
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 47378081-33c5-4f03-9b48-c703b9da79bf
+ $SequenceNumber: 137
+$Predecessors:
+- b2d7d869-ef96-414d-aa1c-567ffc1037e0
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,1,0]
+$Side0: 47378081-33c5-4f03-9b48-c703b9da79bf
+$Side1: b22b4f35-748c-4d4f-b9dd-8a16dd338df5
+$Side2: b2d7d869-ef96-414d-aa1c-567ffc1037e0

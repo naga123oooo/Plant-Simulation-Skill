@@ -1,0 +1,13 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [2,2,0]
+DestructorCtrl:
+HiddenWhenInLockedFolder: true
+MoveToFolderCtrl:
+Name: internal
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 9406ce44-f701-4b5c-b222-189502f29a46
+$SequenceNumber: 7
+3D:
+ BackgroundColor: -1

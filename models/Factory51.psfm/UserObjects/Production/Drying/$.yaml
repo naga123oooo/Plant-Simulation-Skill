@@ -1,0 +1,12 @@
+InternalClassType: Frame
+Coordinate3D: [-5,0,0]
+LockStructure: true
+Origin: a28a86cf-5ee7-4100-8f30-62ef0e0685b9
+UUID: 9607d25d-7baf-40a0-9142-f921364878e4
+$SequenceNumber: 34
+3D:
+ NameLabelEnabled: true
+ NameLabelPosition: [-0.8,0.3,2.6]
+ NameLabelRotation: [0,0,0,-1]
+ NameLabelScale: [1,1,1]
+ Rotation: [-90,0,0,-1]

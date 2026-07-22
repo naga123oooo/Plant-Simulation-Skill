@@ -1,0 +1,210 @@
+InternalClassType: Store
+Coordinate3D: [-36.2,-19,0]
+Origin: 6347ca38-c900-4979-872b-0af720eb2490
+RandomSeed: 1073747627
+UUID: bf9082c6-71b3-4f45-8245-48795b83304b
+XDim: 4
+YDim: 5
+ZDim: 2
+$SequenceNumber: 76
+3D:
+ Dimensions: [6,6,0.001]
+ FloorThickness:
+ Gap:
+ GroundClearance:
+ OriginX: "Center"
+ OriginY: "Center"
+ PostMaterialActive: true
+ PostMaterialAmbientColor: 13395507
+ PostMaterialDiffuseColor: 13395507
+ PostMaterialEmissiveColor: 0
+ PostMaterialShininess: 0.247
+ PostMaterialSpecularColor: 5855577
+ PostMaterialTransparency: 0
+ Rotation: [0,0,0,-1]
+ StorageAreaMaterialActive: true
+ StorageAreaMaterialAmbientColor: 9670004
+ StorageAreaMaterialDiffuseColor: 8946281
+ StorageAreaMaterialEmissiveColor: 0
+ StorageAreaMaterialShininess: 0.247
+ StorageAreaMaterialSpecularColor: 5855577
+ StorageAreaMaterialTransparency: 0
+ StoreType: "Floorspace"
+$CustomAttributes:
+-
+ Name: AutoRemoveActive
+ ID: 2
+ $DataType: boolean
+ Value: false
+-
+ Name: Content
+ ID: 3
+ $DataType: table
+ Value:
+  CommonFormat: false
+  Columns:
+-
+ Name: getFreePlace
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073748340
+-
+ Name: getPlaceOfProduct
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073748339
+-
+ Name: INIT
+ ID: 6
+ $DataType: method
+ RandomSeed: 1073748338
+-
+ Name: Layout
+ ID: 7
+ $DataType: table
+ Value:
+  CommonFormat: false
+  Columns:
+-
+ Name: occupyPlace
+ ID: 9
+ $DataType: method
+ RandomSeed: 1073748337
+-
+ Name: freePlace
+ ID: 10
+ $DataType: method
+ RandomSeed: 1073748336
+-
+ Name: removeInterval
+ ID: 11
+ $DataType: time
+ Value: 10:00
+-
+ Name: autoRemoveProduct
+ ID: 12
+ $DataType: method
+ RandomSeed: 1073748335
+-
+ Name: removingPortal
+ ID: 13
+ $DataType: object
+ Value: ""
+-
+ Name: RESET
+ ID: 14
+ $DataType: method
+ RandomSeed: 1073748334
+-
+ Name: StoreEntrance
+ ID: 15
+ $DataType: object
+ Value: c9c5210b-5ac7-4756-814c-03ef39fe7ad2
+-
+ Name: StoreExit
+ ID: 16
+ $DataType: object
+ Value: 338bd4d5-e6aa-4712-97dc-c5e8cc70b93b
+-
+ Name: storing
+ ID: 17
+ $DataType: method
+ RandomSeed: 1073748333
+-
+ Name: StoringPortal
+ ID: 18
+ $DataType: object
+ Value: ""
+-
+ Name: crane
+ ID: 19
+ $DataType: object
+ Value: 96f23172-03e3-41d3-bab7-e194e4c4c9b5
+-
+ Name: OnDragDrop
+ ID: 20
+ $DataType: method
+ RandomSeed: 1073748332
+-
+ Name: OnOpen
+ ID: 21
+ $DataType: method
+ RandomSeed: 1073748331
+-
+ Name: openedDialog
+ ID: 22
+ $DataType: object
+ Value: ""
+-
+ Name: StoreLength
+ ID: 23
+ $DataType: length
+ Value: 1.5
+-
+ Name: StoreWidth
+ ID: 24
+ $DataType: length
+ Value: 1.2
+-
+ Name: userStoringMethod
+ ID: 25
+ $DataType: string
+ Value: ""
+-
+ Name: initBarredAreas
+ ID: 27
+ $DataType: method
+ RandomSeed: 1073748330
+-
+ Name: InitLayout
+ ID: 29
+ $DataType: method
+ RandomSeed: 1073748328
+-
+ Name: storeAtPlace
+ ID: 30
+ $DataType: method
+ RandomSeed: 1073748327
+-
+ Name: removeProductFromPlace
+ ID: 31
+ $DataType: method
+ RandomSeed: 1073748326
+-
+ Name: OnConnect
+ ID: 32
+ $DataType: method
+ RandomSeed: 1073748325
+-
+ Name: onEntrance
+ ID: 33
+ $DataType: method
+ RandomSeed: 1073748324
+-
+ Name: adjustCrane
+ ID: 34
+ $DataType: method
+ RandomSeed: 1073748323
+-
+ Name: removeProductTo
+ ID: 35
+ $DataType: method
+ RandomSeed: 1073748322
+-
+ Name: z
+ ID: 36
+ $DataType: randtime
+ RandomSeed: 1073761598
+-
+ Name: storeProduct
+ ID: 37
+ $DataType: method
+ RandomSeed: 1073748321
+$Successors:
+-
+ $Succ: 338bd4d5-e6aa-4712-97dc-c5e8cc70b93b
+ Name: Connector61
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: b841e883-5dd1-4ffc-8b0b-c45316824da9
+ $SequenceNumber: 128
+InheritEntranceExitLockedOnReset: false

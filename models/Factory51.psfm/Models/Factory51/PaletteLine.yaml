@@ -1,0 +1,83 @@
+InternalClassType: Conveyor
+Coordinate3D: [-28.8,20,0]
+ExitCtrl: "self.OnExit"
+Length: 51.8
+Name: PaletteLine
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746407
+Speed: 1
+UUID: d11ecc11-a936-4ff4-9c27-a9381ede0e02
+$SequenceNumber: 32
+3D:
+ ExtConfiguration:
+ -
+  Name: "Legs_1"
+  Extrusion Profile: [[-0.5,-0.05],[-0.4,-0.05],[-0.4,0.05],[-0.5,0.05],[-0.5,-0.05]]
+  Configuration Type: 22
+  Offsets: [-0.1,0]
+  Repetition Interval: 2
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,66]
+ -
+  Name: "Legs_2"
+  Extrusion Profile: [[0.4,-0.05],[0.5,-0.05],[0.5,0.05],[0.4,0.05],[0.4,-0.05]]
+  Configuration Type: 22
+  Offsets: [-0.1,0]
+  Repetition Interval: 2
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,66]
+ -
+  Name: "Lanes"
+  Extrusion Profile: [[-0.475,-0.1],[0.475,-0.1],[0.475,0],[-0.475,0],[-0.475,-0.1]]
+  Configuration Type: 2
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0x2d2d2d,0x292929,0x0,0x0,0,12]
+ -
+  Name: "Frame_2"
+  Extrusion Profile: [[0.475,-0.1],[0.5,-0.1],[0.5,0],[0.475,0],[0.475,-0.1]]
+  Configuration Type: 0
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,66]
+ -
+  Name: "Frame_1"
+  Extrusion Profile: [[-0.5,-0.1],[-0.475,-0.1],[-0.475,0],[-0.5,0],[-0.5,-0.1]]
+  Configuration Type: 0
+  Offsets: [0,0]
+  Repetition Interval: 0
+  Graphic Group ID: 0
+  Material: [0xcc6633,0xcc6633,0x595959,0x0,0,66]
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748566
+ Value: |+1
+  var succ1:object := ?.succ(1)
+  var succ2:object := ?.succ(2)
+  
+  @.move(when succ1.NumMU < succ2.NumMU then 1 else 2)
+$Successors:
+-
+ $Succ: ee796c1e-c0a5-4ff1-8c0e-59317b35dd64
+ Name: Connector12
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 02afa67d-fc11-4c83-8e17-e4156136d6b6
+ $SequenceNumber: 121
+-
+ $Succ: bf5d6bfe-3a39-458d-98d7-f85a6cadaa7f
+ Name: Connector17
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 5acfb4b4-d382-480c-a7d8-201bd738c606
+ $SequenceNumber: 122
+$Predecessors:
+- 2f0cd404-49ee-4e45-97ef-0b05031fcafe
+- 9cca6010-7bdf-47fb-886a-65d1424791b5
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,51.8,0]

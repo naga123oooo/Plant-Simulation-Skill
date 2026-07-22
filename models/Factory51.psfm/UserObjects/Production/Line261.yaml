@@ -1,0 +1,24 @@
+InternalClassType: Conveyor
+Coordinate3D: [-17.2,11.198,0]
+Length: 5.9707963267948969
+Name: Line261
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746420
+Speed: 1
+UUID: 35f4346b-bdba-4ec5-a167-1914b4ed8501
+$SequenceNumber: 98
+$Successors:
+-
+ $Succ: baf744e5-9eac-41af-84b7-c277ee356e97
+ Name: Connector34
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: c11725b6-5847-4b9d-92d6-bc1102d5e03c
+ $SequenceNumber: 173
+$Predecessors:
+- 05994ea3-a42c-401a-b42f-e87c9462dee7
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,4,0]
+- [0,90,1,0]
+- [0,0.4,0]

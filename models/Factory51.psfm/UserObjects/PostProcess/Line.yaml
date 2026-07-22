@@ -1,0 +1,19 @@
+InternalClassType: Conveyor
+Coordinate3D: [0,5,0]
+Length: 2
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073745860
+Speed: 1
+UUID: 98d7e424-2546-454b-9bdc-30869c042c20
+$SequenceNumber: 1
+$Successors:
+-
+ $Succ: 05ddffd8-3afb-420c-a992-1527dae62b31
+ Name: Connector4
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: fbdd4994-e3f9-4bc7-9cc4-074439b391a5
+ $SequenceNumber: 12
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [90,2,0]

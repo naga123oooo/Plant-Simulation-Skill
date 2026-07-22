@@ -1,0 +1,12 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: MaterialFlow
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: 31c91e73-df6f-4346-8d0f-d5cadfd7cea6
+$SequenceNumber: 1
+3D:
+ BackgroundColor: -1

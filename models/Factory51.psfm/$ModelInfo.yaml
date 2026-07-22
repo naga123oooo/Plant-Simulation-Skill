@@ -1,0 +1,40 @@
+ApplicationVersion: "24.4.12.3221"
+ModelFormat: 1
+CompactFormat: false
+UUID: 2af2c4a3-5c47-45a5-a8ef-00e5c43ac45b
+ModelSettings:
+ Language: "English"
+ DateFormat: 1
+ ConnectorDrawing: true
+ AutoConnect: true
+ 3DOnlyModel: true
+ InterpStack: 5000
+ InterpChain: 10000
+ InterpSuspended: 5000
+ Epsilon: 1e-08
+ FPS: 100
+ DisplayPanelFPSDivider: 3
+ MaxSamples: 10
+ LoopTimeout: 7000
+ UnitLU: 1
+ TimeScale: [1,24,60,60]
+ DayLight: [3,-1,0,2,10,-1,0,3]
+ BaseYear: 2016
+ Units: [1,1,1,0,0]
+ MoneyUnit: €
+ ScreenCoverageThreshold: 5
+ GridConfiguration:
+  AxisColor: 0xf0
+  BasePlateMaterial: [0x80dcdcdc,0x0,0x0,0x0]
+  LineSets:
+  - [0.2,0xd2d2d2,true]
+  - [1,0x919191,true]
+  - [10,0x0,true]
+  GridSnapLineSet: 2
+  SnapMode: 3
+Animation: true
+$CameraMarks:
+- ["HBW",.Models.Factory51,[8.744156763389114,-22.749111899686259,-10.159258469763556],[-1.303751149816968,1.5395229730548829]]
+- ["Production",.Models.Factory51,[8.1819729534232888,22.413726060922336,-72.682440355675908],[-1.0157718232379049,0.30906585039888235]]
+- ["Material Delivery",.Models.Factory51,[26.11951634718999,-3.6237707644353208,-52.943346040790054],[-1.1641248096574226,-0.33670597283901937]]
+- ["Overview",.Models.Factory51,[11.32015493805803,13.214065198252214,-146.25056193391191],[-1.1553981633974504,0.22179938779916578]]

@@ -1,0 +1,12 @@
+InternalClassType: Folder
+ChangePathCtrl:
+Coordinate3D: [0,0,0]
+DestructorCtrl:
+MoveToFolderCtrl:
+Name: ApplicationObjects
+PermitDeleteCtrl:
+RenameCtrl:
+UUID: ef4b9d41-37c1-43d4-bb28-f861fb13bd68
+$SequenceNumber: 6
+3D:
+ BackgroundColor: -1

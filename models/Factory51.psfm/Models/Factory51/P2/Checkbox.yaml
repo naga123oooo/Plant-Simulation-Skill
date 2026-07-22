@@ -1,0 +1,12 @@
+InternalClassType: Checkbox
+Origin: 6d9a0d01-e971-4eda-9a3d-0c0ce486db7f
+UUID: 001a4a30-0e1c-42fe-be08-8202e22042cd
+$SequenceNumber: 109
+3D:
+ VisibleGraphicGroups: ["default","true"]
+$CustomAttributes:
+-
+ Name: OnClicked
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748586

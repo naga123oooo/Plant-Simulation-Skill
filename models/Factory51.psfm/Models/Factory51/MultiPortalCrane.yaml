@@ -1,0 +1,253 @@
+InternalClassType: Track
+Coordinate3D: [-42.2,-19,0]
+Label: ""
+Length: 12
+Origin: 018412fb-a99d-404e-8262-80a6b8823d91
+RandomSeed: 1073747625
+UUID: 96f23172-03e3-41d3-bab7-e194e4c4c9b5
+Width: 8
+$SequenceNumber: 75
+$CustomAttributes:
+-
+ Name: INIT
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748351
+-
+ Name: PortalList
+ ID: 2
+ $DataType: table
+ Value:
+  CommonFormat: false
+  ColumnIndex: [string,2,~,"Portal"]
+  Columns:
+  - [1,object,1,""]
+-
+ Name: useStore
+ ID: 3
+ $DataType: boolean
+ Value: true
+-
+ Name: PortalLength
+ ID: 4
+ $DataType: length
+ Value: 2
+-
+ Name: NumberOfPortals
+ ID: 5
+ $DataType: integer
+ Value: 1
+-
+ Name: RailWidth
+ ID: 6
+ $DataType: length
+ Value: 8
+-
+ Name: PortalWidth
+ ID: 7
+ $DataType: length
+ Value: 11
+-
+ Name: Overhang
+ ID: 8
+ $DataType: length
+ Value: 1
+-
+ Name: createPortal
+ ID: 9
+ $DataType: method
+ RandomSeed: 1073748350
+-
+ Name: PortalHeight
+ ID: 10
+ $DataType: length
+ Value: 3.5
+-
+ Name: PortalSpeed
+ ID: 11
+ $DataType: speed
+ Value: 0.75
+-
+ Name: PortalAvailability
+ ID: 12
+ $DataType: real
+ Value: 99
+-
+ Name: PortalMTTR
+ ID: 13
+ $DataType: time
+ Value: 10:00
+-
+ Name: createTrolley
+ ID: 15
+ $DataType: method
+ RandomSeed: 1073748349
+-
+ Name: UserCollisionCtrl
+ ID: 16
+ $DataType: object
+ Value: ""
+-
+ Name: UserGraphics
+ ID: 17
+ $DataType: boolean
+ Value: false
+-
+ Name: parametrizeHook
+ ID: 18
+ $DataType: method
+ RandomSeed: 1073753175
+-
+ Name: HookSpeed
+ ID: 19
+ $DataType: speed
+ Value: 1
+-
+ Name: PortalAccelerationActive
+ ID: 20
+ $DataType: boolean
+ Value: true
+-
+ Name: TrolleyAccelerationActive
+ ID: 21
+ $DataType: boolean
+ Value: true
+-
+ Name: HookAccelerationActive
+ ID: 22
+ $DataType: boolean
+ Value: true
+-
+ Name: PortalAcceleration
+ ID: 23
+ $DataType: acceleration
+ Value: 0.15
+-
+ Name: PortalDeceleration
+ ID: 24
+ $DataType: acceleration
+ Value: 0.15
+-
+ Name: TrolleyAcceleration
+ ID: 25
+ $DataType: acceleration
+ Value: 0.65
+-
+ Name: TrolleyDeceleration
+ ID: 26
+ $DataType: acceleration
+ Value: 0.65
+-
+ Name: HookAcceleration
+ ID: 27
+ $DataType: acceleration
+ Value: 1
+-
+ Name: HookDeceleration
+ ID: 28
+ $DataType: acceleration
+ Value: 1
+-
+ Name: PortalsCreated
+ ID: 29
+ $DataType: boolean
+ Value: false
+-
+ Name: TrolleySpeed
+ ID: 31
+ $DataType: speed
+ Value: 2.5
+-
+ Name: TrolleyLength
+ ID: 32
+ $DataType: length
+ Value: 1
+-
+ Name: TrolleyHeight
+ ID: 33
+ $DataType: length
+ Value: 0.5
+-
+ Name: onOpen
+ ID: 35
+ $DataType: method
+ RandomSeed: 1073748347
+-
+ Name: openedDialog
+ ID: 36
+ $DataType: object
+ Value: ""
+-
+ Name: DefaultHookHeight
+ ID: 38
+ $DataType: length
+ Value: 0.3
+-
+ Name: assignedStore
+ ID: 39
+ $DataType: object
+ Value: bf9082c6-71b3-4f45-8245-48795b83304b
+-
+ Name: d_leg
+ ID: 40
+ $DataType: length
+ Value: 0.2
+-
+ Name: d_crossbeam
+ ID: 41
+ $DataType: length
+ Value: 0.5
+-
+ Name: getPortals
+ ID: 42
+ $DataType: method
+ RandomSeed: 1073748346
+-
+ Name: OnCreate
+ ID: 43
+ $DataType: method
+ RandomSeed: 1073748344
+-
+ Name: adjustCraneToStore
+ ID: 44
+ $DataType: method
+ RandomSeed: 1073748343
+-
+ Name: OnPull
+ ID: 45
+ $DataType: method
+ RandomSeed: 1073748342
+-
+ Name: CheckBlockingList
+ ID: 47
+ $DataType: method
+ RandomSeed: 1073748341
+-
+ Name: reset
+ ID: 48
+ $DataType: method
+ RandomSeed: 1073749241
+-
+ Name: createPortalGraphics
+ ID: 49
+ $DataType: method
+ RandomSeed: 1073753173
+-
+ Name: checkCraneCoordinates
+ ID: 50
+ $DataType: method
+ RandomSeed: 1073753171
+-
+ Name: calculateTargetPosition
+ ID: 51
+ $DataType: method
+ RandomSeed: 1073753169
+-
+ Name: Portal1
+ ID: 52
+ DataType: object
+ Value: ""
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,12,0]

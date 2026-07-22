@@ -1,0 +1,23 @@
+InternalClassType: AngularConverter
+Coordinate3D: [19.75,12.7,2.8]
+EntryLength: 1
+ExitLength: 1
+Name: AngularConverter9
+Origin: a0ac50ef-a21a-4ac2-aec6-ba9f6b385932
+RandomSeed: 1073746139
+UUID: 629dfc5c-2ba8-4802-844e-e85058b9bc86
+$SequenceNumber: 66
+$Successors:
+-
+ $Succ: dfbfc895-fa1a-488d-a3e9-66493235e41e
+ Name: Connector66
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 694546e8-1d5e-44a9-ad17-e79d249446d3
+ $SequenceNumber: 120
+$Predecessors:
+- a7490d8c-863e-42fa-9841-a4cf8321dbfb
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [-90,1,0]
+- [-90,1,0]

@@ -1,0 +1,14 @@
+InternalClassType: Frame
+Coordinate3D: [-5,-1,0]
+LockStructure: true
+Origin: f2c13264-d911-4421-ab63-cd6cb539a778
+UUID: a7a6d4f5-68ef-4d77-9530-a05603f963e0
+$SequenceNumber: 3
+3D:
+ ExcludeFromShowContentOfLocation: true
+$CustomAttributes:
+-
+ Name: OnOpen
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073750751

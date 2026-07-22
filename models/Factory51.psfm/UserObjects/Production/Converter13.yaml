@@ -1,0 +1,27 @@
+InternalClassType: Converter
+Coordinate3D: [17,-1,0]
+FreeSpaceFeedIn: 1
+Length: 1
+Name: Converter13
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073746330
+Strategy: "Feed in"
+UUID: b479f51f-1471-43f4-befe-da844c65e534
+$SequenceNumber: 88
+$Successors:
+-
+ $Succ: a7dc393c-8b95-44a5-b617-6e08bf2c63f4
+ Name: Connector85
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: c2611ebb-8147-44b2-8e3a-f8b2855c0cc4
+ $SequenceNumber: 131
+$Predecessors:
+- 93872031-3476-4f6f-b173-72495e91021d
+- 2e407158-73d8-4008-be1d-daf1a21bbed0
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [-90,1,0]
+$Side0: c2611ebb-8147-44b2-8e3a-f8b2855c0cc4
+$Side1: 93872031-3476-4f6f-b173-72495e91021d
+$Side2: 2e407158-73d8-4008-be1d-daf1a21bbed0

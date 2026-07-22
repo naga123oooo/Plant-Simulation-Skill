@@ -1,0 +1,24 @@
+InternalClassType: Converter
+Coordinate3D: [11,6,0]
+DefaultExit: 1
+Length: 1
+Name: Converter9
+Origin: ae1814ce-34e6-442c-af43-5c05e01ab6c9
+RandomSeed: 1073746028
+UUID: 03f7a18d-16c1-4c9c-b55b-1537bf6163aa
+$SequenceNumber: 49
+$Successors:
+-
+ $Succ: 59aa3b72-f454-4eb2-9992-83e95a6a74c3
+ Name: Connector43
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 001d760f-28ac-4d30-a64c-24f2be4c927f
+ $SequenceNumber: 142
+$Predecessors:
+- bb514bc4-aa91-4c8c-b3ff-0eb947722b48
+InheritEntranceExitLockedOnReset: false
+$CurveSegments:
+- 0
+- [0,1,0]
+$Side1: 001d760f-28ac-4d30-a64c-24f2be4c927f
+$Side2: bb514bc4-aa91-4c8c-b3ff-0eb947722b48

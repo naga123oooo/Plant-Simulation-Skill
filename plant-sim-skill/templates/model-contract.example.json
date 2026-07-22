@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Fixture carrier loop",
+    "target_version": "24.4",
+    "target_frame": ".Models.Model",
+    "mechanism": "Parts are loaded into finite fixtures, processed on a closed conveyor loop, unloaded to a drain, and the empty fixtures return to loading.",
+    "layout_policy": "conceptual",
+    "simulation_days": 2
+  },
+  "calendar": {
+    "enabled": true,
+    "workdays": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    "shifts": [
+      {
+        "id": "day",
+        "start": "06:00:00",
+        "end": "14:00:00",
+        "breaks": []
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "part",
+      "role": "product",
+      "class_path": ".MUs.Part",
+      "source_object": "part_source",
+      "finite_count": null
+    },
+    {
+      "id": "fixture",
+      "role": "carrier",
+      "class_path": ".MUs.Container",
+      "source_object": "fixture_source",
+      "finite_count": 12
+    },
+    {
+      "id": "vehicle",
+      "role": "transporter",
+      "class_path": ".MUs.Transporter",
+      "source_object": null,
+      "finite_count": 1
+    }
+  ],
+  "objects": [
+    { "id": "part_source", "name": "PartSource", "type": "Source", "role": "product feed", "position": [1, -2, 0], "parameters": { "Interval": 45 } },
+    { "id": "part_queue", "name": "LoadStation", "type": "Station", "role": "one-part staging queue", "position": [3, -2, 0], "parameters": { "ProcTime": 0 } },
+    { "id": "fixture_source", "name": "FixtureSource", "type": "Source", "role": "finite fixture feed", "position": [1, -5, 0], "parameters": { "Number": 12, "Path": ".MUs.Container" } },
+    { "id": "loop_entry", "name": "F0", "type": "Conveyor", "role": "load point and loop entry", "position": [4, -5, 0], "parameters": { "Length": 4, "Speed": 1 } },
+    { "id": "station_1", "name": "MS1", "type": "Station", "role": "processing", "position": [9, -5, 0], "parameters": { "ProcTime": 60 } },
+    { "id": "loop_exit", "name": "F1", "type": "Conveyor", "role": "unload point and return", "position": [14, -5, 0], "parameters": { "Length": 4, "Speed": 1 } },
+    { "id": "drain", "name": "Drain", "type": "Drain", "role": "finished product sink", "position": [17, -2, 0], "parameters": {} },
+    { "id": "cross_track", "name": "CrossTransfer", "type": "Track", "role": "AGV transfer", "position": [9, -9, 0], "parameters": { "Length": 8 } }
+  ],
+  "routes": [
+    {
+      "id": "fixture_loop",
+      "entity": "fixture",
+      "kind": "cycle",
+      "nodes": ["loop_entry", "station_1", "loop_exit"],
+      "closed": true
+    },
+    {
+      "id": "product_route",
+      "entity": "part",
+      "kind": "linear",
+      "nodes": ["part_source", "part_queue", "loop_entry", "station_1", "loop_exit", "drain"],
+      "closed": false
+    }
+  ],
+  "transfers": [
+    {
+      "id": "load_part",
+      "action": "load",
+      "entity": "part",
+      "from": "part_queue",
+      "to": "loop_entry",
+      "carrier": "fixture",
+      "control": "load_control"
+    },
+    {
+      "id": "unload_part",
+      "action": "unload",
+      "entity": "part",
+      "from": "loop_exit",
+      "to": "drain",
+      "carrier": "fixture",
+      "control": "unload_control"
+    }
+  ],
+  "controls": [
+    { "id": "init", "owner": "loop_entry", "trigger": "InitCtrl", "purpose": "Reset counters and schedule KPI sampling." },
+    { "id": "load_control", "owner": "loop_entry", "trigger": "EntranceCtrl", "purpose": "Move one queued part into each empty fixture." },
+    { "id": "unload_control", "owner": "loop_exit", "trigger": "EntranceCtrl", "purpose": "Move the part out of a loaded fixture to the drain." },
+    { "id": "agv_init", "owner": "cross_track", "trigger": "InitCtrl", "purpose": "Create one Transporter on the Track." },
+    { "id": "sample_kpis", "owner": "loop_entry", "trigger": "scheduled", "purpose": "Record output and station state portions every hour." }
+  ],
+  "resources": {
+    "workers": [],
+    "agvs": [
+      {
+        "id": "cross_agv",
+        "entity": "vehicle",
+        "count": 1,
+        "track": "cross_track",
+        "init_control": "agv_init"
+      }
+    ]
+  },
+  "outputs": {
+    "required_metrics": ["hourly_output", "daily_output", "station_utilization", "bottleneck_station"],
+    "metrics": [
+      { "id": "hourly_output", "source": "Drain.StatNumIn delta", "aggregation": "hour", "scheduled_time_only": false },
+      { "id": "daily_output", "source": "Drain.StatNumIn delta", "aggregation": "day", "scheduled_time_only": false },
+      { "id": "station_utilization", "source": "MS1.StatWorkingPortion", "aggregation": "scheduled shift", "scheduled_time_only": true },
+      { "id": "bottleneck_station", "source": "maximum station utilization", "aggregation": "end of run", "scheduled_time_only": true }
+    ],
+    "tables": [
+      { "id": "hourly_output", "columns": ["SimulationHour", "Output"], "sample": "hourly" },
+      { "id": "daily_output", "columns": ["SimulationDay", "Output"], "sample": "daily" },
+      { "id": "station_utilization", "columns": ["Station", "Working", "Waiting", "Blocked", "Failed"], "sample": "end of run" }
+    ],
+    "charts": [
+      { "id": "hourly_output_chart", "type": "Line", "source_table": "hourly_output", "series": ["Output"] },
+      { "id": "daily_output_chart", "type": "Bars", "source_table": "daily_output", "series": ["Output"] },
+      { "id": "station_utilization_chart", "type": "Stacked bars", "source_table": "station_utilization", "series": ["Working", "Waiting", "Blocked", "Failed"] }
+    ]
+  },
+  "acceptance": {
+    "static": [
+      { "id": "valid_psfm", "probe": "validate_psfm.ps1", "expected": "exit 0" },
+      { "id": "closed_fixture_loop", "probe": "fixture_loop.closed", "expected": true }
+    ],
+    "functional": [
+      { "id": "controls_return_values", "probe": "ExecuteSimTalk each authored Method with a declared return type", "expected": "non-void" },
+      { "id": "agv_created", "probe": "CrossTransfer.NumMU and runtime MU class", "expected": "1 Vehicle" }
+    ],
+    "simulation": [
+      { "id": "throughput", "probe": "Drain.StatNumIn after two days", "expected": "> 0" },
+      { "id": "fixed_fixture_population", "probe": "fixture count after run", "expected": 12 },
+      { "id": "off_shift_output", "probe": "hourly output outside 06:00-14:00", "expected": 0 },
+      { "id": "dashboard_bound", "probe": "all Chart.DataTable paths and table row counts", "expected": "bound and non-empty" }
+    ]
+  },
+  "assumptions": [
+    "Each fixture carries at most one part.",
+    "The two-day run starts on a scheduled workday."
+  ],
+  "open_questions": []
+}

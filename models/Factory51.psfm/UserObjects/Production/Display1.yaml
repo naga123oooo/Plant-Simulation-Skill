@@ -1,0 +1,13 @@
+InternalClassType: Display
+Active: true
+Coordinate3D: [19.41,-4.4500000000000011,0.6]
+Name: Display1
+Origin: 3d49b650-ffcd-4bd0-b41b-70e9095df237
+Path: "PickAndPlaceStrawberry.StatNumIn"
+Sampler: false
+UUID: b1b24753-82a3-4007-96c7-bec60c0857e2
+$SequenceNumber: 59
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]

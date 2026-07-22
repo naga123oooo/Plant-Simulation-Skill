@@ -1,0 +1,8 @@
+InternalClassType: Workplace
+Origin: 62516ba0-7f17-4392-a10c-39abe4cc7f65
+RandomSeed: 1073745950
+UUID: 35cacbde-5f66-4d25-88c7-7e205e30f9ab
+$SequenceNumber: 4
+3D:
+ VisibleGraphicGroups: ["assigned"]
+InheritEntranceExitLockedOnReset: false

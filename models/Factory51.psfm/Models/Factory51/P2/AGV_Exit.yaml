@@ -1,0 +1,17 @@
+InternalClassType: Interface
+Origin: 402e1fff-f291-49c1-b0e0-b26e5e4ce2fc
+RandomSeed: 1073746079
+UUID: f3627bf8-a5e7-4a96-a056-7743f3299d2c
+$SequenceNumber: 57
+3D:
+ VisibleGraphicGroups: ["connected"]
+$Successors:
+-
+ $Location: c4e47bbf-a090-453c-aa91-4abb6b5ddb4d
+ $Succ: 46f3c5bf-7891-4d80-af5b-5b6b3e0cf976
+ Name: Connector8
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 95bd9404-e05e-43ce-9c25-e4730cdf7185
+ $SequenceNumber: 120
+$Predecessors:
+- 953ec8c0-ac4b-4483-9dae-2d93e2cd09c1

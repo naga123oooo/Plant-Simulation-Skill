@@ -1,0 +1,17 @@
+InternalClassType: Converter
+Length: 1
+Origin: 03f7a18d-16c1-4c9c-b55b-1537bf6163aa
+RandomSeed: 1073746030
+UUID: 111e3621-0592-4701-8d56-cd8f3a267410
+$SequenceNumber: 49
+$Successors:
+-
+ $Succ: 2d9b809d-44b1-4469-b133-552137eca596
+ Origin: 001d760f-28ac-4d30-a64c-24f2be4c927f
+ UUID: febcd86a-1bca-4cd9-a48c-da70e82bd37b
+ $SequenceNumber: 142
+$Predecessors:
+- f4eb752c-e03a-4076-9bf5-1a8e41bfa038
+InheritEntranceExitLockedOnReset: false
+$Side1: febcd86a-1bca-4cd9-a48c-da70e82bd37b
+$Side2: f4eb752c-e03a-4076-9bf5-1a8e41bfa038

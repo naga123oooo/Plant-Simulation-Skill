@@ -1,0 +1,25 @@
+InternalClassType: Conveyor
+Origin: 8fba65b1-599e-473e-8547-8651edf268ae
+RandomSeed: 1073745660
+UUID: e7fec615-9261-4d90-851b-10b9de4c64ad
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748796
+$Successors:
+-
+ $Succ: 15087222-adfb-4898-8455-15cdc3116255
+ Origin: 0a7d99d9-7f46-4204-9310-46258c2aa094
+ UUID: 55ba84a8-6cab-4e5b-bc96-fbab08426a6b
+ $SequenceNumber: 150
+-
+ $Succ: c229fe4d-89d3-483d-9bb0-617d9afaf55a
+ Origin: 552acbe2-40a1-417e-90ed-1be8499dffda
+ UUID: 7918766e-2c22-4c95-8e51-6cf8934aa590
+ $SequenceNumber: 151
+$Predecessors:
+- 112219d0-7961-4cfa-b1bc-00ec552a3b29
+InheritEntranceExitLockedOnReset: false

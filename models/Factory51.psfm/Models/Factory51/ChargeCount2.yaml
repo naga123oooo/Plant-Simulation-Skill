@@ -1,0 +1,14 @@
+InternalClassType: Variable
+Coordinate3D: [29.7,-4.4,0.5]
+HasInitValue: true
+InitValue: 0
+Name: ChargeCount2
+Origin: 68fe277b-ec69-4b6f-a15e-c7b69fca78c7
+UUID: 31179d4d-eb10-4d03-ae56-c4cb03625985
+$SequenceNumber: 62
+3D:
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [45,1,0,0]
+$DataType: integer
+Value: 0

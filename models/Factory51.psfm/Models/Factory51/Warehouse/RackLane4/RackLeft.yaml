@@ -1,0 +1,23 @@
+InternalClassType: Store
+Origin: ba4dfa5b-c399-41b4-9b6f-c3b91bba5ee5
+RandomSeed: 1073751286
+UUID: 3bcde274-7f70-455c-b223-a52cdd2c3327
+XDim: 10
+YDim: 5
+$SequenceNumber: 18
+3D:
+ AutoGraphicsActive: true
+ MUAnimationAreaEnabled: true
+ MUAnimationAreaMURotation: [0,0,0,-1]
+ MUAnimationAreaOrientation: "XZ plane"
+ MUAnimationAreaRelativeCenter: [0,0,0.5]
+ MUAnimationAreaRelativeSize: [1,1]
+ MUAnimationAreaShowMUsAsCuboids: false
+ VisibleGraphicGroups: ["default"]
+$CustomAttributes:
+-
+ Name: OnEntrance
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073751284
+InheritEntranceExitLockedOnReset: false

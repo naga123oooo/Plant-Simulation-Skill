@@ -1,0 +1,37 @@
+InternalClassType: Conveyor
+Coordinate3D: [23,20,0]
+Length: 19.283185307179586
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746485
+Speed: 1
+UUID: ee796c1e-c0a5-4ff1-8c0e-59317b35dd64
+$SequenceNumber: 41
+$Successors:
+-
+ $Succ: 6ff34ca6-0d0e-4b3f-b297-ea91889a14de
+ Name: Connector13
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 97b967a5-7b6a-431f-9eae-3ae2ca7218ad
+ $SequenceNumber: 102
+$Predecessors:
+- 02afa67d-fc11-4c83-8e17-e4156136d6b6
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 13.2
+ FromEnd: false
+ Control: ""
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 0
+- [0,90,2,0]
+- [0,1,0]
+- [0,-90,2,0]
+- [0,12,0]

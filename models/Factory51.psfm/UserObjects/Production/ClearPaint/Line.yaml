@@ -1,0 +1,44 @@
+InternalClassType: Conveyor
+Length: 4
+Origin: c6b20737-031c-4f4c-8d29-9c93af7a640d
+RandomSeed: 1073745835
+Speed: 2
+UUID: 3fbe3874-ff47-4795-8bef-021c535bc32e
+$SequenceNumber: 1
+$CustomAttributes:
+-
+ Name: OnSensor1
+ ID: 1
+ $DataType: method
+ RandomSeed: 1073748109
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  
+  @.Stopped := true
+  wait ?.PaintTime
+  
+  if @.name = "Aubergine"
+  	@._3D.MaterialSpecularColor := makeRGBValue(107, 0, 128)
+  elseif @.name = "Strawberry"
+  	@._3D.MaterialSpecularColor := makeRGBValue(255, 0, 128)
+  end
+  
+  @._3D.MaterialShininess := 0.2
+  
+  @.Stopped := false
+-
+ Name: PaintTime
+ ID: 2
+ $DataType: time
+ Value: 5
+$Successors:
+-
+ $Location: 3e014d4c-37bd-4aab-92c8-cf08088fbef3
+ $Succ: 5ab0f0d9-569f-4983-b463-a54ccec59fe5
+ Name: Connector37
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 01a2e1d1-e1cf-4ab0-a071-27bbd7e0978e
+ $SequenceNumber: 122
+$Predecessors:
+- a36fd1be-442e-4bd5-b87a-3c5624cae341
+InheritEntranceExitLockedOnReset: false

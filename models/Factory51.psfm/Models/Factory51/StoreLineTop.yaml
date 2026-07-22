@@ -1,0 +1,66 @@
+InternalClassType: Conveyor
+Coordinate3D: [-31,-17.2,0]
+Length: 34.353981633974485
+Name: StoreLineTop
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073747562
+Speed: 1.5
+UUID: 27e06cb1-0d82-4bfe-bfb6-a69ff0c687bb
+$SequenceNumber: 70
+$CustomAttributes:
+-
+ Name: OnSensor
+ ID: 1
+ DataType: method
+ RandomSeed: 1073748352
+ Value: |+1
+  param SensorID: integer, Front: boolean
+  --Activating the sensor moves the parts from the
+  --container to the specified destination
+  
+  @.stopped := true
+  
+  var Destination:object := PickAndPlace3
+  
+  while not @.Empty
+  	var mu: object := @.cont
+  	if not mu.move(Destination)
+  		stopuntil mu.location /= @ and not Destination.isLoading
+  	end
+  end
+  
+  @.stopped := false
+$Successors:
+-
+ $Succ: 2661cf51-a177-41b4-918b-dae060c1f46c
+ Name: Connector1
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 754be004-c114-4100-9406-b715362b84f2
+ $SequenceNumber: 132
+$Predecessors:
+- 317765a6-f17d-484f-a5c0-9bd9203fc402
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 30.9
+ FromEnd: false
+ Control: "self.OnSensor"
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 0
+- [0,2,0]
+- [0,-90,1,0]
+- [0,2.2,0]
+- [0,-90,1,0]
+- [0,5,0]
+- [0,90,1,0]
+- [0,12.3,0]
+- [0,90,2,0]
+- [0,5,0]

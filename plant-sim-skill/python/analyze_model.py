@@ -17,7 +17,14 @@ import re
 from pathlib import Path
 from typing import Any
 
-from resolve_inherited import build_index, chain, find_model_root, resolve
+from resolve_inherited import (
+    build_index,
+    chain,
+    find_model_root,
+    nested_keys,
+    resolve,
+    resolve_nested,
+)
 
 
 GUID_RE = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
@@ -39,6 +46,12 @@ SETTING_KEYS = (
     "WorkersTravelMode",
     "ShiftcalendarObject",
     "Station",
+    "AGV",
+    "UseRotationOfMarker",
+    "AutomaticRouting",
+    "BatteryUsed",
+    "BatCapacity",
+    "BatReserve",
 )
 CONFIG_BLOCK_KEYS = (
     "$ShiftPlan",
@@ -51,6 +64,7 @@ CONFIG_BLOCK_KEYS = (
 BUSINESS_TYPES = frozenset(
     {
         "AssemblyStation",
+        "AGVPool",
         "Broker",
         "Buffer",
         "Conveyor",
@@ -59,6 +73,8 @@ BUSINESS_TYPES = frozenset(
         "EventController",
         "FlowControl",
         "Interface",
+        "LockoutZone",
+        "Marker",
         "ParallelStation",
         "PickAndPlace",
         "ShiftCalendar",
@@ -66,12 +82,27 @@ BUSINESS_TYPES = frozenset(
         "Source",
         "Station",
         "Track",
+        "TwoLaneTrack",
         "WorkerPool",
         "Workplace",
     }
 )
 EMPTY_VALUES = {"", "~", "null", "void", '""', "\"VOID\""}
 CARRIER_PATH_TOKENS = ("carrier", "pallet", "palett", "container", "fixture", "skid", "tooling")
+THREE_D_SCALAR_KEYS = (
+    "AnimationObject",
+    "GraphicGroupNames",
+    "Mirror",
+    "MUAnimationAreaEnabled",
+    "MUSideToAttach",
+    "ObstacleForWorker",
+    "Rotation",
+    "Scale",
+    "SynchronizedJoints",
+    "VisibleGraphicGroups",
+)
+THREE_D_BLOCK_KEYS = ("Poses", "SelfAnimations", "MUAnimations", "$Objects")
+APPLICATION_LIBRARIES = ("HBW3D", "CranesAndMore")
 
 
 def normalized_rel(rel: str) -> str:
@@ -171,6 +202,136 @@ def program_mu_creations(uuid: str, index: dict[str, dict[str, Any]]) -> dict[st
         "mu_paths": sorted(paths),
         "sources": [normalized_rel(source)] if source else [],
     }
+
+
+def inherited_code_blocks(uuid: str, index: dict[str, dict[str, Any]]) -> list[tuple[str, str, str]]:
+    """Return distinct Program/custom-attribute code blocks visible in the Origin chain."""
+    blocks: list[tuple[str, str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for ancestor in chain(uuid, index):
+        for key in ("Program", "$CustomAttributes"):
+            value = ancestor["attrs"].get(key)
+            if not value:
+                continue
+            marker = (key, str(value))
+            if marker in seen:
+                continue
+            seen.add(marker)
+            blocks.append((str(value), normalized_rel(ancestor["rel"]), key))
+    return blocks
+
+
+def code_signals(uuid: str, index: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """Extract conservative, source-backed 3D/route/create signals from inherited code."""
+    api_sources: dict[str, set[str]] = defaultdict(set)
+    routes: list[dict[str, Any]] = []
+    creations: list[dict[str, Any]] = []
+    seen_routes: set[tuple[str, tuple[str, ...], str]] = set()
+    seen_creations: set[tuple[str, str, str]] = set()
+    for code, source, _kind in inherited_code_blocks(uuid, index):
+        for api in re.findall(r"(?i)(?:\.?_3D|\.3D)\.([A-Za-z_][A-Za-z0-9_]*)", code):
+            # SimTalk attribute lookup is case-insensitive. Canonicalize here so the
+            # JSON never contains keys that collide in PowerShell/.NET consumers.
+            api_sources[api.casefold()].add(source)
+        for route_text in re.findall(r"(?is)\.setRoute\s*\(\s*\[([^\]]*)\]", code):
+            markers = tuple(
+                part.strip().strip('"')
+                for part in route_text.split(",")
+                if part.strip()
+            )
+            key = (source, markers, route_text.strip())
+            if key not in seen_routes:
+                seen_routes.add(key)
+                routes.append({"markers": list(markers), "source": source})
+        for mu_path, target in re.findall(
+            r"(?i)(\.[A-Za-z_][A-Za-z0-9_.]*)\.create\s*\(\s*([A-Za-z_][A-Za-z0-9_.]*)",
+            code,
+        ):
+            key = (mu_path, target, source)
+            if key not in seen_creations:
+                seen_creations.add(key)
+                creations.append({"mu_path": mu_path, "target": target, "source": source})
+    if not api_sources and not routes and not creations:
+        return None
+    return {
+        "three_d_apis": [
+            {"api": api, "sources": sorted(sources)}
+            for api, sources in sorted(api_sources.items(), key=lambda item: item[0].lower())
+        ],
+        "marker_routes": sorted(routes, key=lambda item: (item["source"], item["markers"])),
+        "creations": sorted(creations, key=lambda item: (item["target"], item["mu_path"], item["source"])),
+    }
+
+
+def named_entries(block: str | None) -> list[str]:
+    if not block:
+        return []
+    return sorted(set(re.findall(r'(?im)^\s+Name:\s*"?([^"\r\n]+?)"?\s*$', block)))
+
+
+def list_entry_count(block: str | None) -> int:
+    if not block:
+        return 0
+    return len(re.findall(r"(?m)^\s*-\s*$", block))
+
+
+def three_d_profile(
+    uuid: str,
+    index: dict[str, dict[str, Any]],
+    root: str,
+) -> dict[str, Any] | None:
+    create = resolved_scalar(uuid, "CreateIn3D", index)
+    available_keys = nested_keys(uuid, "3D", index)
+    if not available_keys and not create:
+        return None
+
+    scalars: dict[str, Any] = {}
+    blocks: dict[str, Any] = {}
+    sources: set[str] = set()
+    for key in THREE_D_SCALAR_KEYS:
+        value, source, hops = resolve_nested(uuid, "3D", key, index)
+        if value is None:
+            continue
+        source = normalized_rel(source)
+        sources.add(source)
+        scalars[key] = {"value": str(value).strip(), "source": source, "hops": hops}
+    for key in THREE_D_BLOCK_KEYS:
+        value, source, hops = resolve_nested(uuid, "3D", key, index)
+        if value is None:
+            continue
+        source = normalized_rel(source)
+        sources.add(source)
+        blocks[key] = {
+            "names": named_entries(str(value)),
+            "entries": list_entry_count(str(value)),
+            "source": source,
+            "hops": hops,
+        }
+
+    graphics: list[str] = []
+    for ancestor in chain(uuid, index):
+        yaml_path = Path(ancestor["file"])
+        jt_path = yaml_path.with_suffix(".jt")
+        if jt_path.is_file():
+            graphics.append(normalized_rel(os.path.relpath(jt_path, root)))
+
+    return {
+        "create_in_3d": create,
+        "available_keys": sorted(available_keys),
+        "properties": scalars,
+        "collections": blocks,
+        "jt_graphics": sorted(set(graphics)),
+        "sources": sorted(sources),
+    }
+
+
+def application_library(uuid: str, index: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    for ancestor in chain(uuid, index):
+        rel = normalized_rel(ancestor["rel"])
+        match = re.match(r"ApplicationObjects/([^/]+)/", rel)
+        if match and match.group(1) in APPLICATION_LIBRARIES:
+            return {"name": match.group(1), "source": rel}
+    return None
 
 
 def strongly_connected_components(
@@ -292,10 +453,11 @@ def derive_mechanisms(
     track_transport = []
     objects_by_path = {item["path"]: item for item in objects}
     for item in objects:
-        if item["type"] != "Track":
+        if item["type"] not in ("Track", "TwoLaneTrack"):
             continue
         created_paths: set[str] = set()
         creation_sources: set[str] = set()
+        creation_sites: list[dict[str, str]] = []
         embedded = item.get("embedded_mu_creations")
         if embedded:
             created_paths.update(embedded["mu_paths"])
@@ -307,6 +469,23 @@ def derive_mechanisms(
             if created:
                 created_paths.update(created["mu_paths"])
                 creation_sources.update(created["sources"])
+        for owner in objects:
+            signals = owner.get("code_signals") or {}
+            for creation in signals.get("creations", []):
+                target = creation["target"].lstrip(".")
+                candidate = target if target.startswith("Models.") else f"{owner['frame']}.{target}"
+                candidate = candidate if candidate.startswith(".") else "." + candidate
+                if candidate != item["path"]:
+                    continue
+                created_paths.add(creation["mu_path"])
+                creation_sources.add(creation["source"])
+                creation_sites.append(
+                    {
+                        "owner": owner["path"],
+                        "mu_path": creation["mu_path"],
+                        "source": creation["source"],
+                    }
+                )
         track_transport.append(
             {
                 "path": item["path"],
@@ -316,13 +495,129 @@ def derive_mechanisms(
                 "controls": {key: value["value"] for key, value in item["controls"].items()},
                 "created_mu_paths": sorted(created_paths),
                 "creation_sources": sorted(creation_sources),
+                "creation_sites": sorted(
+                    creation_sites,
+                    key=lambda creation: (creation["owner"], creation["mu_path"], creation["source"]),
+                ),
             }
         )
+
+    three_d_objects = [item for item in objects if item.get("three_d")]
+    api_counter: Counter[str] = Counter()
+    pose_objects: list[dict[str, Any]] = []
+    joint_objects: list[dict[str, Any]] = []
+    for item in three_d_objects:
+        for api in (item.get("code_signals") or {}).get("three_d_apis", []):
+            api_counter[api["api"]] += 1
+        collections = item["three_d"].get("collections", {})
+        poses = collections.get("Poses")
+        if poses and (poses["names"] or poses["entries"]):
+            pose_objects.append({"path": item["path"], **poses})
+        joints = collections.get("$Objects")
+        if joints and (joints["names"] or joints["entries"]):
+            joint_objects.append({"path": item["path"], **joints})
+
+    markers = []
+    for item in objects:
+        if item["type"] != "Marker":
+            continue
+        markers.append(
+            {
+                "path": item["path"],
+                "position": item["position"]["value"] if item["position"] else None,
+                "use_rotation": item["settings"].get("UseRotationOfMarker", {}).get("value"),
+                "rotation": (item.get("three_d") or {}).get("properties", {}).get("Rotation", {}).get("value"),
+            }
+        )
+    marker_routes = []
+    for item in objects:
+        for route in (item.get("code_signals") or {}).get("marker_routes", []):
+            marker_routes.append({"owner": item["path"], **route})
+    agv_pools = []
+    for item in objects:
+        if item["type"] != "AGVPool":
+            continue
+        agv_pools.append(
+            {
+                "path": item["path"],
+                "agv_class": item.get("references", {}).get("AGV"),
+                "routes": (item.get("code_signals") or {}).get("marker_routes", []),
+            }
+        )
+
+    worker_pools = []
+    workplaces = []
+    pick_and_place = []
+    for item in objects:
+        if item["type"] == "WorkerPool":
+            workers = item["configuration"].get("$WorkersToCreate")
+            count_match = re.search(r"(?m)^-\s*\[[^,]+,\s*(\d+)\s*,", workers["value"]) if workers else None
+            worker_pools.append(
+                {
+                    "path": item["path"],
+                    "workers": workers,
+                    "worker_count": int(count_match.group(1)) if count_match else None,
+                    "broker": item["settings"].get("BrokerPath"),
+                    "mu_animations": (item.get("three_d") or {}).get("collections", {}).get("MUAnimations"),
+                }
+            )
+        elif item["type"] == "Workplace":
+            workplaces.append(
+                {
+                    "path": item["path"],
+                    "station": item["settings"].get("Station"),
+                    "position": item["position"]["value"] if item["position"] else None,
+                }
+            )
+        elif item["type"] == "PickAndPlace":
+            pick_and_place.append(
+                {
+                    "path": item["path"],
+                    "broker": item["settings"].get("BrokerPath"),
+                    "process_importer": item["configuration"].get("$ProcImp"),
+                    "failure_importer": item["configuration"].get("$FailImp"),
+                    "controls": {key: value["value"] for key, value in item["controls"].items()},
+                }
+            )
+
+    libraries: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for item in objects:
+        library = item.get("application_library")
+        if library:
+            libraries[library["name"]].append(
+                {"path": item["path"], "type": item["type"], "source": library["source"]}
+            )
 
     return {
         "carrier_sources": sorted(carrier_sources, key=lambda item: item["path"]),
         "cycles": cycles,
         "track_transport": sorted(track_transport, key=lambda item: item["path"]),
+        "three_d": {
+            "objects": len(three_d_objects),
+            "create_in_3d": sum(
+                1
+                for item in three_d_objects
+                if (item["three_d"].get("create_in_3d") or {}).get("value", "").lower() == "true"
+            ),
+            "with_jt_graphics": sum(1 for item in three_d_objects if item["three_d"].get("jt_graphics")),
+            "api_object_counts": dict(sorted(api_counter.items(), key=lambda item: item[0].lower())),
+            "pose_objects": sorted(pose_objects, key=lambda item: item["path"]),
+            "joint_objects": sorted(joint_objects, key=lambda item: item["path"]),
+        },
+        "marker_transport": {
+            "markers": sorted(markers, key=lambda item: item["path"]),
+            "routes": sorted(marker_routes, key=lambda item: (item["owner"], item["source"], item["markers"])),
+            "agv_pools": sorted(agv_pools, key=lambda item: item["path"]),
+        },
+        "worker_resources": {
+            "worker_pools": sorted(worker_pools, key=lambda item: item["path"]),
+            "workplaces": sorted(workplaces, key=lambda item: item["path"]),
+            "pick_and_place": sorted(pick_and_place, key=lambda item: item["path"]),
+        },
+        "application_libraries": {
+            name: sorted(entries, key=lambda item: item["path"])
+            for name, entries in sorted(libraries.items())
+        },
     }
 
 
@@ -379,6 +674,17 @@ def build_report(root: str, include_libraries: bool = False) -> dict[str, Any]:
             item = resolved_scalar(uuid, key, index)
             if item is not None:
                 settings[key] = item
+        references: dict[str, dict[str, Any]] = {}
+        for key in ("AGV", "Path", "Station", "BrokerPath"):
+            value = settings.get(key, {}).get("value", "").strip().strip('"').lower()
+            referenced = index.get(value)
+            if referenced:
+                references[key] = {
+                    "uuid": value,
+                    "name": referenced["name"],
+                    "type": referenced["type"],
+                    "file": normalized_rel(referenced["rel"]),
+                }
 
         position = resolved_scalar(uuid, "Coordinate3D", index)
         controls = control_values(uuid, index)
@@ -395,6 +701,9 @@ def build_report(root: str, include_libraries: bool = False) -> dict[str, Any]:
         geometry = {"curve_segments": curve_segments} if curve_segments else {}
         creations = embedded_mu_creations(uuid, index)
         method_creations = program_mu_creations(uuid, index) if rec["type"] == "Method" else None
+        signals = code_signals(uuid, index)
+        profile_3d = three_d_profile(uuid, index, root)
+        library = application_library(uuid, index)
         item = {
             "path": paths[uuid],
             "frame": frame_path(rec),
@@ -406,11 +715,15 @@ def build_report(root: str, include_libraries: bool = False) -> dict[str, Any]:
             "origin_name": origin["name"] if origin else None,
             "position": position,
             "settings": settings,
+            "references": references,
             "controls": controls,
             "configuration": configuration,
             "geometry": geometry,
             "embedded_mu_creations": creations,
             "program_mu_creations": method_creations,
+            "code_signals": signals,
+            "three_d": profile_3d,
+            "application_library": library,
             "successors": outgoing.get(uuid, []),
             "predecessors": incoming.get(uuid, []),
         }
@@ -613,9 +926,103 @@ def markdown(report: dict[str, Any]) -> str:
     else:
         lines.append("- No Track objects were detected in the selected scope.")
 
+    three_d = mechanisms["three_d"]
     lines.extend([
         "",
-        "These are graph and configuration findings only. Sensors, controls, and COM runtime tests are still required to prove loading, unloading, and recirculation behavior.",
+        "### 3D configuration and animation",
+        "",
+        f"- Objects with resolved 3D state: {three_d['objects']}",
+        f"- Objects with `CreateIn3D=true`: {three_d['create_in_3d']}",
+        f"- Objects with inherited/local JT graphics: {three_d['with_jt_graphics']}",
+        f"- Objects with named poses: {len(three_d['pose_objects'])}",
+        f"- Objects with serialized graphic/joint children: {len(three_d['joint_objects'])}",
+    ])
+    if three_d["api_object_counts"]:
+        calls = ", ".join(
+            f"`{name}` ({count})" for name, count in three_d["api_object_counts"].items()
+        )
+        lines.append(f"- 3D APIs referenced by object code: {calls}")
+
+    marker_transport = mechanisms["marker_transport"]
+    lines.extend(["", "### Marker-routed transport", ""])
+    if marker_transport["markers"]:
+        lines.extend([
+            "| Marker | Position | Uses marker rotation | 3D rotation |",
+            "|--------|----------|:--------------------:|-------------|",
+        ])
+        for marker in marker_transport["markers"]:
+            lines.append(
+                f"| `{md_escape(marker['path'])}` | {md_escape(marker['position'] or '-')} | "
+                f"{md_escape(marker['use_rotation'] or '-')} | {md_escape(marker['rotation'] or '-')} |"
+            )
+    else:
+        lines.append("- No Marker objects were detected in the selected scope.")
+    if marker_transport["routes"]:
+        lines.extend([
+            "",
+            "| Route owner | Marker sequence | Code source |",
+            "|-------------|-----------------|-------------|",
+        ])
+        for route in marker_transport["routes"]:
+            lines.append(
+                f"| `{md_escape(route['owner'])}` | {md_escape(' -> '.join(route['markers']))} | "
+                f"`{md_escape(route['source'])}` |"
+            )
+    for pool in marker_transport["agv_pools"]:
+        agv = pool.get("agv_class") or {}
+        lines.append(
+            f"- `{md_escape(pool['path'])}` uses `{md_escape(agv.get('name', '-'))}` "
+            f"({md_escape(agv.get('type', 'unresolved'))}) from `{md_escape(agv.get('file', '-'))}`."
+        )
+
+    resources = mechanisms["worker_resources"]
+    lines.extend(["", "### Worker resources and PickAndPlace", ""])
+    lines.append(
+        f"- WorkerPools: {len(resources['worker_pools'])}; Workplaces: {len(resources['workplaces'])}; "
+        f"PickAndPlace objects: {len(resources['pick_and_place'])}."
+    )
+    if resources["worker_pools"]:
+        lines.extend([
+            "",
+            "| WorkerPool | Workers | Broker | MU animation entries |",
+            "|------------|--------:|--------|---------------------:|",
+        ])
+        for pool in resources["worker_pools"]:
+            broker = (pool.get("broker") or {}).get("value", "-")
+            animation_count = (pool.get("mu_animations") or {}).get("entries", 0)
+            lines.append(
+                f"| `{md_escape(pool['path'])}` | {md_escape(pool['worker_count'] or '-')} | "
+                f"{md_escape(broker)} | {animation_count} |"
+            )
+    if resources["pick_and_place"]:
+        failure_count = sum(1 for item in resources["pick_and_place"] if item.get("failure_importer"))
+        process_count = sum(1 for item in resources["pick_and_place"] if item.get("process_importer"))
+        lines.append(
+            f"- PickAndPlace importer blocks: process={process_count}, failure={failure_count}. "
+            "The JSON report retains each object's source-resolved blocks and controls."
+        )
+
+    libraries = mechanisms["application_libraries"]
+    lines.extend(["", "### Application-library instances", ""])
+    if libraries:
+        lines.extend([
+            "| Library | Model instances | Types | Example paths |",
+            "|---------|----------------:|-------|---------------|",
+        ])
+        for name, entries in libraries.items():
+            types = ", ".join(sorted({entry["type"] for entry in entries}))
+            examples = ", ".join(entry["path"] for entry in entries[:5])
+            if len(entries) > 5:
+                examples += f", ... (+{len(entries) - 5})"
+            lines.append(
+                f"| {md_escape(name)} | {len(entries)} | {md_escape(types)} | {md_escape(examples)} |"
+            )
+    else:
+        lines.append("- No HBW3D or CranesAndMore-derived model instances were detected.")
+
+    lines.extend([
+        "",
+        "These are graph, inheritance, code-reference, and configuration findings only. Sensors, controls, active 3D, and COM runtime tests are still required to prove loading, unloading, animation, and recirculation behavior.",
     ])
 
     lines.extend(["", "## Frame tree", ""])

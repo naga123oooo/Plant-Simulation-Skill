@@ -1,0 +1,118 @@
+InternalClassType: Conveyor
+Backwards: false
+Origin: bf7fd489-b126-4bd9-bec1-91c3d9a31824
+RandomSeed: 1073761595
+UUID: 5e860afd-fc93-4141-8e19-d2a024fa0f02
+$SequenceNumber: 108
+3D:
+ InternalClassType: SimulationObject
+ $Objects:
+ -
+  InternalClassType: AnimatableExtrusionObject
+  Origin: a1cc4fa8-bab0-41be-acca-647f5a4c47bd
+  UUID: 82893d0e-a016-4290-bdc6-bbedab304c0f
+$CustomAttributes:
+-
+ Name: OnExit
+ ID: 2
+ $DataType: method
+ RandomSeed: 1073761569
+-
+ Name: OnSensor
+ ID: 3
+ $DataType: method
+ RandomSeed: 1073761571
+-
+ Name: processPendingTransfers
+ ID: 4
+ $DataType: method
+ RandomSeed: 1073761573
+-
+ Name: OnBwExit
+ ID: 5
+ $DataType: method
+ RandomSeed: 1073761575
+-
+ Name: CurrentObject
+ ID: 6
+ $DataType: object
+ Value: ""
+-
+ Name: OnOpen
+ ID: 7
+ $DataType: method
+ RandomSeed: 1073761577
+-
+ Name: ParametrizeCar
+ ID: 11
+ $DataType: method
+ RandomSeed: 1073761579
+-
+ Name: driveHome
+ ID: 13
+ $DataType: method
+ RandomSeed: 1073761581
+-
+ Name: waitPosReached
+ ID: 17
+ $DataType: method
+ RandomSeed: 1073761583
+-
+ Name: state
+ ID: 18
+ $DataType: string
+ Value: "waiting"
+-
+ Name: OnPull
+ ID: 19
+ $DataType: method
+ RandomSeed: 1073761585
+-
+ Name: NewPart
+ ID: 21
+ $DataType: boolean
+-
+ Name: init
+ ID: 22
+ $DataType: method
+ RandomSeed: 1073761587
+-
+ Name: reset
+ ID: 23
+ $DataType: method
+ RandomSeed: 1073761589
+-
+ Name: OnEntrance
+ ID: 24
+ $DataType: method
+ RandomSeed: 1073761591
+-
+ Name: OnBwEntrance
+ ID: 25
+ $DataType: method
+ RandomSeed: 1073761593
+-
+ Name: FrontMU
+ ID: 26
+ $DataType: object
+ Value: ""
+-
+ Name: nextPart
+ ID: 1907909387
+ $DataType: object
+ Value: ""
+$Successors:
+-
+ $Succ: 80439885-0c27-401e-871f-f2a40dc7e7ea
+ Origin: 89a19524-f0ca-4ffb-8ac9-866615bce367
+ UUID: 800430c4-6474-4ad4-bb65-22f07bd1fe5e
+ $SequenceNumber: 149
+$Predecessors:
+- 55630a38-9b64-4a2c-acb0-5e9f700123c7
+$Sensors:
+-
+ Id: 1
+ PositionAbs: 1.25
+ FromEnd: false
+ Front: true
+ Rear: false

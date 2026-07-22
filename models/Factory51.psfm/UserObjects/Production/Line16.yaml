@@ -1,0 +1,43 @@
+InternalClassType: Conveyor
+Accumulating: true
+Coordinate3D: [17,-12.4,0]
+Length: 11.655627699771637
+MUDistance: 1
+MUDistanceType: "Minimum Gap"
+Name: Line16
+Origin: b5918b15-4f59-4f8d-9ea6-caef605f87ca
+RandomSeed: 1073746043
+UUID: 9ed70ab3-2b2b-470d-aa7d-d2f4ed10cf2e
+$SequenceNumber: 51
+3D:
+ ObstacleForWorker: "(None)"
+$Successors:
+-
+ $Succ: b479f51f-1471-43f4-befe-da844c65e534
+ Name: Connector5
+ Origin: ec2281af-6c30-4676-8625-1cad3524eb5f
+ UUID: 2e407158-73d8-4008-be1d-daf1a21bbed0
+ $SequenceNumber: 161
+$Predecessors:
+- 1302ffa2-8a87-4f06-a3bf-f2b8e8e5596e
+InheritEntranceExitLockedOnReset: false
+$Sensors:
+-
+ Id: 1
+ $CreatedHere: true
+ PositionAbs: 8.4000000000000021
+ FromEnd: false
+ Control: ""
+ Destination: null
+ Front: true
+ Rear: false
+ BookPosition: false
+ IfDestination: true
+ LightBarrierMode: true
+$CurveSegments:
+- 1.5000000000000002
+- [-90,2.6,0]
+- [0,2.3,-1]
+- [0,2.6,-0.5]
+- [0,2.1,0]
+- [0,1.8,0]

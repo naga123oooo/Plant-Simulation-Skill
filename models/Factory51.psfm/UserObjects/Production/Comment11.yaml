@@ -1,0 +1,15 @@
+InternalClassType: Comment
+BackgroundColor: 15793151
+Color: 1334412
+Coordinate3D: [16.1,10.75,2.7]
+Name: Comment11
+Origin: e985ae5c-5065-4ef2-afd0-85d00f4e9aaa
+Text: "Bathroom"
+UUID: 10240c9d-308e-4474-a070-3c11b7490ee6
+$SequenceNumber: 95
+3D:
+ ExcludeFromShowContentOfLocation: false
+ GraphicGroupNames: ["default"]
+ LockedGraphicGroups: []
+ Rotation: [90,1,0,0]
+ Scale: [0.7,0.7,0.7]

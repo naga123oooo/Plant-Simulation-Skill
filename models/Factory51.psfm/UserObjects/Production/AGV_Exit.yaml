@@ -1,0 +1,10 @@
+InternalClassType: Interface
+Coordinate3D: [27,7.64,0]
+Name: AGV_Exit
+Origin: 2d7f401e-14dc-4e50-810c-763be5c915a9
+RandomSeed: 1073746077
+Side: "Right"
+UUID: 402e1fff-f291-49c1-b0e0-b26e5e4ce2fc
+$SequenceNumber: 57
+$Predecessors:
+- b7bb8fa8-7078-4aff-8463-7eaee2160fab
