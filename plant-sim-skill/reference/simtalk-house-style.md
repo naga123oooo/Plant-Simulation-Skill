@@ -27,11 +27,17 @@ var obj:object
 var j:json                          -- json type for LLM responses
 ```
 
-- Declare every loop/local var ONCE per method. **Re-declaring the same var name
-  twice in a method silently breaks it** (returns void, no error).
+- Declare every method-scoped local ONCE. **Re-declaring the same method-scoped
+  `var` name silently breaks the method** (returns void/empty, no error). This
+  includes declarations placed in separate `if` branches or `switch` cases.
+- `for var i := ...` is different: the counter is local to that loop. Separate
+  sequential loops may each declare `i`; nested loops may not declare the same
+  counter name.
 - `var p:array` and `var x:integer[2,*]` are **invalid type declarations** that
   silently break the method. Use `string[]`/`object[]`, or let it infer:
   `var p := c.Coordinate3D`.
+- `result` is the implicit return variable. Assign `result := value` or use
+  `return value`; never declare `var result`.
 
 ## Object references — `current` and `rootfolder`
 
@@ -55,6 +61,13 @@ if FolderObj = void or FolderObj.InternalClassName /= "NwObjFolder" then return;
 ## Control flow
 
 ```simtalk
+-- Form 1: declare a method-scoped counter first, then reuse it.
+var i:integer
+for i := 1 to current.TabCandidate.YDimIndex
+    ...
+next
+
+-- Form 2: declare a counter local to this loop.
 for var i := 1 to current.TabCandidate.YDimIndex
     ...
 next
@@ -77,6 +90,71 @@ end
 ```
 
 Extra keywords: `continue`, `exitLoop [n]`, `div`, `mod`, `~=` (regex match).
+
+### Declarations and scope in control structures (verified 2404)
+
+Only `for` can declare a variable in its header:
+
+```simtalk
+for var i := 1 to 10       -- correct: i is local to this loop
+    ...
+next
+
+var i:integer
+for i := 1 to 10           -- correct: i was declared before the loop
+    ...
+next
+```
+
+`for i := ...` with no prior declaration silently breaks the method. A
+`for var` counter is not visible after `next`. Sequential, non-overlapping loops
+may each use `for var i`; a nested `for var i` conflicts with the active outer
+counter and silently breaks the method. A method-scoped `var i` also cannot be
+shadowed by a later `for var i`. Plant 2404 accepts a method-scoped `var i`
+declared only after an earlier loop-local `i` has ended, but do not depend on
+this asymmetric edge case; use distinct names or declare once. Use a different
+nested name such as `j`.
+
+Variables declared inside an `if`, `elseif`, `else`, `switch case`, `while`, or
+`repeat` body are **method-scoped**, not block-scoped:
+
+```simtalk
+if enabled
+    var branchValue:integer := 7
+end
+-- branchValue is known here; if the branch did not run, it has integer default 0.
+```
+
+Therefore do not declare the same name independently in two branches/cases:
+
+```simtalk
+-- WRONG: duplicate method-scoped declaration; whole method returns empty.
+if enabled
+    var value:integer := 1
+else
+    var value:integer := 2
+end
+```
+
+Prefer declaring shared locals once near the method header, then assigning them
+inside branches. `while`, `repeat`, `if`, and `switch` do not support a
+`for var`-style header declaration; declare every condition/selector variable
+before using it.
+
+Use the matching terminator:
+
+| Structure | Form | Terminator |
+|---|---|---|
+| `for` | `for [var] i := a to b [loop]` | `next` |
+| `while` | `while condition [loop]` | `end` |
+| `repeat` | `repeat ...` | `until condition` |
+| `if` | `if ... elseif ... else ...` | `end` |
+| `switch` | `switch ... case ... else ...` | `end` |
+
+`loop` is optional for `for` and `while`. `switch` cases do not fall through and
+need no `break`; multiple labels use `case 1, 2`. Use `continue` and `exitLoop`
+only inside loops. These rules are pinned by
+`scripts/test_control_flow_syntax.ps1`.
 
 ## Tables (DataTable) — bracket indexing
 
@@ -170,6 +248,9 @@ Do **NOT** name a var `root` (model root) or `ref` (reference keyword).
 compile — it returns `void` for every call, no error, and LoadModel won't flag it.
 Use `rootObj`/`rootFrame`, `ctrlRef`, etc. Tell-tale: a string-building method
 suddenly returns ~nothing for ALL inputs.
+
+`result` is also special: it is the implicit return variable. `result := value`
+is valid for a method with `-> type`; `var result:type` silently breaks it.
 
 ## `executeSilent` — runs SimTalk, swallows errors, NEUTRAL context
 

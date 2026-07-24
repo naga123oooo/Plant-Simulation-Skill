@@ -9,17 +9,63 @@ anything "mysterious."
 `LoadModel` does NOT check method bodies. These all compile-break a method so it
 returns `void` for **every** call, with no error and no load failure:
 
-1. **Reserved var names.** `var root := ...` (model root) and `var ref := ...`
-   (reference keyword) silently kill the whole method. Use `rootObj`, `ctrlRef`.
-2. **Duplicate var declaration.** Declaring the same var name twice in one method
-   (e.g. across two loops) silently breaks it. Hoist each var once at the top.
-3. **Invalid type declarations.** `var p:array`, `var x:integer[2,*]` are not valid
+1. **Reserved/special var names.** `var root := ...` (model root) and `var ref := ...`
+   (reference keyword) silently kill the whole method. Use `rootObj` and `ctrlRef`.
+   `result` is the implicit return variable: `result := value` is valid, but
+   `var result:string` silently fails.
+2. **Undeclared identifiers.** In particular, `for i := 1 to 10` fails unless
+   `i` was declared earlier. Write `for var i := ...` for a loop-local counter,
+   or declare `var i:integer` before the loop.
+3. **Duplicate method-scoped var declaration.** Declaring the same method local
+   twice silently breaks it, even when the two declarations appear in separate
+   `if` branches or `switch` cases. Hoist shared locals once. A `for var` counter
+   is loop-local and can be reused by later non-overlapping loops, but not by a
+   nested loop with the same name.
+4. **Invalid type declarations.** `var p:array`, `var x:integer[2,*]` are not valid
    — silently break the method. Use `string[]`/`object[]` or infer (`var p := expr`).
-4. **Bad block-scalar indentation** in the YAML `Program: |+1` field.
+5. **Wrong control terminator/context.** `for...end`, `while...next`,
+   `repeat...end`, or `continue`/`exitLoop` outside a loop silently fail.
+6. **Bad block-scalar indentation** in the YAML `Program: |+1` field.
 
 > **Tell-tale:** a string-building or value-returning method suddenly returns
 > nothing/empty for ALL inputs. → Suspect one of the above. Test via
 > `ExecuteSimTalk`, never trust LoadModel.
+
+## Control-flow declaration and scope traps
+
+Verified on Plant Simulation 2404:
+
+| Pattern | Result |
+|---|---|
+| `var i:integer` then `for i := ... next` | valid |
+| `for var i := ... next` | valid; `i` is loop-local |
+| `for i := ... next` without an earlier declaration | silent empty return |
+| Two sequential `for var i` loops | valid; scopes do not overlap |
+| Nested `for var i` inside outer `for var i` | silent empty return |
+| Method `var i` followed by `for var i` | silent empty return; cannot shadow method local |
+| `for var i ... next` followed later by method `var i` | accepted in 2404, but avoid this asymmetric edge case |
+| Read a `for var i` counter after `next` | silent empty return |
+| Declare `var x` inside an `if`/case/`while`/`repeat` body | valid, but method-scoped |
+| Declare `var x` in both `if` branches or two cases | silent empty return |
+| Branch/body containing an initializer is skipped | variable exists with its type default; initializer did not run |
+
+The surprising part is that ordinary `var` declarations inside control bodies
+are method-scoped, while a `for var` counter is genuinely loop-scoped. Avoid
+depending on conditional declarations: declare shared locals once near the
+method header, initialize them explicitly, and use different counter names in
+nested loops.
+
+Terminator/context rules are strict:
+
+- `for ... next`
+- `while ... end`
+- `repeat ... until condition`
+- `if`/`switch ... end`
+- `continue` and `exitLoop` only inside a loop
+
+`switch` cases do not fall through and need no `break`; group labels as
+`case 1, 2`. Run `scripts/test_control_flow_syntax.ps1 -TrustModel` when
+diagnosing a suspicious control-flow edit.
 
 ## A bad `Origin` can silently drop one object
 

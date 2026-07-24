@@ -26,7 +26,8 @@ return sum
 
 `->type` is the return-type declaration. **For COM `ExecuteSimTalk` you MUST
 declare a return type to get a value back** (`"->integer; return 2+3"`); a bare
-`return` errors.
+`return` errors. `result` is the implicit return variable: `result := value` is
+valid, but `var result:type` silently breaks the method.
 
 ## Types
 
@@ -52,13 +53,23 @@ else
     ...
 end
 
-for var i := 1 to n ... next
+for var i := 1 to n ... next          -- declares loop-local i
+var i:integer
+for i := 1 to n ... next              -- reuses predeclared i
 for var i := n downto 1 ... next
 while cond ... end
 repeat ... until cond
 switch x case a, b ... case c ... else ... end
 continue        exitLoop [levels]      return [value]      debug
 ```
+
+`for i := ...` without a prior declaration silently fails. A `for var` counter
+exists only through its matching `next`; sequential loops may reuse its name,
+but nested loops must use different names. Declarations inside `if`/`switch`/
+`while`/`repeat` bodies are method-scoped, so declaring the same name in two
+branches or cases silently fails. Match terminators exactly: `for`→`next`,
+`while`→`end`, `repeat`→`until`, `if`/`switch`→`end`. `continue` and `exitLoop`
+are loop-only.
 
 ## Verified built-ins
 

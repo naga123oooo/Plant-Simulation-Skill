@@ -43,9 +43,12 @@ Read only the references needed for the task:
 
 Corollary traps that this rule exposes (full list in
 [reference/gotchas.md](reference/gotchas.md)):
-- Naming a var `root` or `ref` (reserved) silently turns the **whole method** into
-  a no-op returning `void`. No error anywhere.
-- Re-declaring the same `var` name twice in one method silently breaks it.
+- Naming a var `root` or `ref`, or declaring the implicit return variable
+  as `var result`, silently turns the **whole method** into a no-op. No error anywhere.
+- `for i := ...` requires an earlier `var i:integer`; use `for var i := ...` for
+  a loop-local counter. An undeclared counter silently breaks the method.
+- Re-declaring the same method-scoped `var` name silently breaks it. A
+  `for var` counter is loop-local, but cannot be reused by a nested loop.
 - `var p:array` / `var x:integer[2,*]` are invalid type decls that silently break
   the method.
 - Any mid-loop abort in a string-accumulating method **discards the entire
@@ -103,6 +106,7 @@ Corollary traps that this rule exposes (full list in
 |--------|---------|
 | [python/validate_model_contract.py](python/validate_model_contract.py) | Dependency-free structural and semantic gate for model contracts; catches unresolved IDs, non-finite carriers, open loops, missing load/unload, AGV/Track errors, and empty Chart bindings. |
 | [scripts/test_model_contract.ps1](scripts/test_model_contract.ps1) | Static regression proving a valid engineering contract passes while unresolved questions and an empty Chart binding fail. |
+| [scripts/test_control_flow_syntax.ps1](scripts/test_control_flow_syntax.ps1) | COM regression for `for` counter declarations, control-body scope, matching terminators, loop-only keywords, `switch` behavior, and the implicit `result` variable. |
 | [scripts/scaffold_model.ps1](scripts/scaffold_model.ps1) | Clone the empty `.psfm` skeleton to a new path; print the per-model class UUIDs (`Origin`s) + fresh instance UUIDs. The start of any from-scratch build. |
 | [scripts/com_validate.ps1](scripts/com_validate.ps1) | Load a model headless, optionally run one SimTalk probe; PASS/FAIL + exit code. |
 | [scripts/run_simtalk.ps1](scripts/run_simtalk.ps1) | Load a model and run an arbitrary SimTalk expression, printing the result. |
