@@ -1,6 +1,6 @@
 InternalClassType: DataTable
 Name: DailyOutput
-Coordinate3D: [10.75,16,0]
+Coordinate3D: [10.75,11,0]
 Origin: fd5fbd6d-29be-4174-9f58-18c067b4d996
 UUID: 839c75d1-0cb1-4706-a50f-95017797db24
 Label: "Daily Output Data"

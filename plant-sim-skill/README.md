@@ -16,6 +16,8 @@ a Plant Simulation model or SimTalk method and prove the result works.
 | `.psfm` authoring | Edit Plant Simulation folder-model YAML directly, including objects, connectors, methods, variables, and tables. |
 | From-scratch models | Scaffold a clean `.psfm`, add a production-line topology, and validate it by simulation. |
 | Existing-model analysis | Organize frames, objects, inheritance, controls, methods, and material-flow connections before editing. |
+| Result and study design | Specify statistics periods, dashboards, experiments, stochastic inputs, and external-data boundaries. |
+| Help knowledge routing | Search the external 2026 Help-derived knowledge base while preserving 24.4 verification and copyright boundaries. |
 | COM validation | Load models headless, run `ExecuteSimTalk`, run the clock, and check KPIs from PowerShell. |
 | Regression testing | Convert discoveries into PASS/FAIL tests that future agents can run. |
 | Skill maintenance | Grow the skill through verified references, templates, regression prompts, and roadmap items. |
@@ -195,10 +197,13 @@ process exit code.
 | [reference/psfm-yaml-format.md](reference/psfm-yaml-format.md) | `.psfm` folder format, `Origin` UUIDs, YAML block scalars, dialog YAML. |
 | [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) | Copy-ready YAML examples for common Plant Simulation objects. |
 | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md) | Natural-language-to-model workflow and success checklist. |
-| [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | ParallelStation, Worker/Broker/Workplace/Importer, ShiftCalendar notes. |
+| [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | ParallelStation plus Worker/Broker/Workplace/Importer travel and job matrices, and ShiftCalendar notes. |
 | [reference/gotchas.md](reference/gotchas.md) | Silent failures and debugging traps. |
 | [reference/model-analysis.md](reference/model-analysis.md) | Existing-model structure analysis and edit mapping. |
 | [reference/3d-transport-and-libraries.md](reference/3d-transport-and-libraries.md) | Active 3D inheritance, Transporter/Track/Marker patterns, Worker/PickAndPlace, HBW3D, CranesAndMore, and evidence levels. |
+| [reference/model-assistant-tools.md](reference/model-assistant-tools.md) | Model Assistant capabilities, invocation boundaries, risks, and verification evidence. |
+| [reference/statistics-experiments-and-data.md](reference/statistics-experiments-and-data.md) | Output pipelines, warm-up/utilization rules, experiments, DataFit, and external data. |
+| [reference/help-knowledge-routing.md](reference/help-knowledge-routing.md) | External Help knowledge-base map, version/evidence boundary, and safe promotion workflow. |
 
 ## Templates And Tests
 
@@ -210,6 +215,9 @@ process exit code.
 | [templates/com-functional-test.ps1](templates/com-functional-test.ps1) | New COM PASS/FAIL test. |
 | [tests/eval_prompts.md](tests/eval_prompts.md) | End-to-end skill evaluation prompts. |
 | [tests/regression-cases.md](tests/regression-cases.md) | Focused gotcha regression prompts. |
+| [tests/capability-eval-plan.md](tests/capability-eval-plan.md) | Blind skill/no-skill benchmark with hard gates, scoring, holdout rules, and 14 capability cases. |
+| [tests/admission-suite.md](tests/admission-suite.md) | Generate and grade the runnable isolated C01-C08/C14 admission tier. |
+| [tests/eval-run-record.template.json](tests/eval-run-record.template.json) | Reusable record for repeated evaluation runs. |
 
 ## Maintaining The Skill
 

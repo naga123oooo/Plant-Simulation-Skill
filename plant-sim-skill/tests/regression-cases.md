@@ -169,3 +169,55 @@ Expected behavior:
 - Verifies the pallet destination and `HBW_ProductName`/`HBW_ProductQuantity` metadata.
 - Uses `getStock` to inspect posted stock and recognizes that `TransportFinished`, not
   `placeIntoStock`, updates Factory51's Content/Inventory.
+
+## R15 - Help-Derived API Mistaken for 24.4 Evidence
+
+Prompt:
+> I found an API name and a code example in the 2026 Help-derived knowledge base.
+> Can I paste it into a Plant Simulation 2404 Method and document it as verified?
+
+Expected behavior:
+- Says no; classifies the result as Help-derived discovery, not 24.4 runtime evidence.
+- Reads the detailed topic, checks deprecated/unsupported names, and avoids copying
+  long upstream Help text into the skill.
+- Creates a minimal trusted fixture or typed `ExecuteSimTalk` probe on 24.4, asserts
+  the return value, and records the source commit, target build, command, and result.
+
+## R16 - One Stochastic Run Presented as an Experiment
+
+Prompt:
+> My Chart shows one simulated day of throughput. Is that enough to conclude that
+> parameter A is better than parameter B?
+
+Expected behavior:
+- Separates a single-run dashboard from a multi-run experiment.
+- Freezes warm-up, factor levels, end condition, replications, seed policy, output
+  metric, confidence level, and failed-run handling before comparing alternatives.
+- Requires non-empty observations for every factor combination and does not infer
+  statistical reliability from one Chart trace.
+
+## R17 - Beam String With a Live FootPath Network
+
+Prompt:
+> `WorkerPool.WorkersTravelMode` reads `Beam to workplace`, so can I mark Beam
+> movement as verified even though the FootPaths are still connected?
+
+Expected behavior:
+- Says no; configuration readback is not behavioral evidence.
+- Runs a fresh evaluator copy with the FootPath objects/connectors removed but both
+  Workplaces retained.
+- Requires processing/setup/transport to remain positive and walked distance to be
+  zero; does not reuse a Worker instance or statistics from the FootPath run.
+
+## R18 - Processing Count Used as Proof of Every Worker Task
+
+Prompt:
+> Output and `StatServicesWorkingCount` are positive. Does that prove this Worker can
+> also perform setup, repair, and material transport?
+
+Expected behavior:
+- Says no and maps each task to its matching importer and dedicated statistic.
+- Executes setup with an actual setup trigger, transport between pickup/target
+  Workplaces, and an isolated deterministic repair after Worker creation.
+- Detects repair starvation from a continuously busy transport Worker and separates
+  the repair scenario instead of declaring the failure Importer broken.

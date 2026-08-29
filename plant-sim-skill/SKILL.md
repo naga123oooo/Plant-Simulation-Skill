@@ -31,7 +31,10 @@ Read only the references needed for the task:
 | Build a model from natural language | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md), then [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) |
 | Add workers, shifts, carriers, or loops | [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) |
 | Analyze active 3D, Transporters, Marker routes, HBW, or cranes | [reference/3d-transport-and-libraries.md](reference/3d-transport-and-libraries.md), then [reference/model-analysis.md](reference/model-analysis.md) |
+| Design statistics, dashboards, experiments, or data exchange | [reference/statistics-experiments-and-data.md](reference/statistics-experiments-and-data.md) |
+| Research an uncovered object/API in the Help-derived knowledge base | [reference/help-knowledge-routing.md](reference/help-knowledge-routing.md) |
 | Drive or diagnose COM | [reference/com-testing.md](reference/com-testing.md) |
+| Assess or invoke Model Assistant tools | [reference/model-assistant-tools.md](reference/model-assistant-tools.md), then [reference/com-testing.md](reference/com-testing.md) |
 
 ## The golden rule (read this first)
 
@@ -43,7 +46,7 @@ Read only the references needed for the task:
 
 Corollary traps that this rule exposes (full list in
 [reference/gotchas.md](reference/gotchas.md)):
-- Naming a var `root` or `ref`, or declaring the implicit return variable
+- Naming a var `root`, `ref`, or `pos`, or declaring the implicit return variable
   as `var result`, silently turns the **whole method** into a no-op. No error anywhere.
 - `for i := ...` requires an earlier `var i:integer`; use `for var i := ...` for
   a loop-local counter. An undeclared counter silently breaks the method.
@@ -83,9 +86,12 @@ Corollary traps that this rule exposes (full list in
 | [reference/psfm-yaml-format.md](reference/psfm-yaml-format.md) | The `.psfm` folder model format: per-object YAML, the **per-model `Origin` UUID table** (required) + harvest recipe, `Program:`/`PythonCode:` block scalars, `$CustomAttributes`/`$Elements`/`$IconArray`, dialog YAML, assistant wiring. |
 | [reference/object-yaml-catalog.md](reference/object-yaml-catalog.md) | **Copy-ready verified YAML** for the core object set (Source, Conveyor, Station, Buffer, AssemblyStation, Drain, Method, Variable, DataTable, Chart) + the wiring-graph encoding. Extracted from the proven ExampleModel. |
 | [reference/building-models-from-scratch.md](reference/building-models-from-scratch.md) | **Authoring a working production line as `.psfm` YAML** — the connection graph, persisted-vs-runtime split, `InitCtrl` wiring, **the vibe-coding procedure (NL → model) + success checklist**, and how to validate by simulating. Verified by building a 13-object assembly line from scratch. |
-| [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | Beyond the basic line: **ParallelStation** (verified), DismantleStation, and the **Worker/WorkerPool/Broker/Workplace/Importer + ShiftCalendar** mechanism — learned by introspecting the Siemens demo over COM. Flags what's verified vs. still-to-build. |
+| [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md) | Beyond the basic line: **ParallelStation**, DismantleStation, and the verified **Worker/WorkerPool/Broker/Workplace/Importer + ShiftCalendar** mechanism, including FootPath/Beam/free-3D travel and processing/setup/repair/transport task evidence. |
 | [reference/gotchas.md](reference/gotchas.md) | The full hard-won trap list — read before debugging anything mysterious. |
+| [reference/model-assistant-tools.md](reference/model-assistant-tools.md) | Verified Model Assistant capability map, safe invocation patterns, automation boundaries, known defects, and per-tool COM evidence. |
 | [reference/3d-transport-and-libraries.md](reference/3d-transport-and-libraries.md) | Inherited `3D:` structure, JT graphics, poses/joints/MU animations, Track/Source/Marker Transporter patterns, Worker/PickAndPlace analysis, HBW3D/CranesAndMore boundaries, and visible-3D verification levels. |
+| [reference/statistics-experiments-and-data.md](reference/statistics-experiments-and-data.md) | Output-pipeline design, warm-up/denominator rules, Chart/report selection, ExperimentManager/DataFit planning, data integration, and acceptance gates. |
+| [reference/help-knowledge-routing.md](reference/help-knowledge-routing.md) | Safe routing into the 2026 Help-derived knowledge base, topic map, evidence levels, version boundaries, and promotion workflow. |
 
 ## Skill-building assets
 
@@ -98,6 +104,9 @@ Corollary traps that this rule exposes (full list in
 | [templates/object.yaml](templates/object.yaml) | Generic object/connector YAML template for frame authoring after `scaffold_model.ps1`. |
 | [templates/com-functional-test.ps1](templates/com-functional-test.ps1) | Copyable functional-test scaffold for proving one behavior via COM. |
 | [tests/regression-cases.md](tests/regression-cases.md) | Regression prompt set for silent failures, bad origins, broken wiring, and multi-output jams. |
+| [tests/capability-eval-plan.md](tests/capability-eval-plan.md) | Blind capability benchmark: isolation rules, scoring, hard gates, 14 static/COM/end-to-end/3D cases, and execution order. |
+| [tests/admission-suite.md](tests/admission-suite.md) | Runnable isolated C01-C08/C14 admission workflow, including compact from-scratch, routing, finite-carrier, KPI-dashboard, and Worker movement/task-matrix simulations. |
+| [tests/eval-run-record.template.json](tests/eval-run-record.template.json) | Machine-readable record for skill/no-skill repetitions, Plant build, hashes, gates, scores, timing, and artifacts. |
 | [tests/test_static_analysis.py](tests/test_static_analysis.py) | Dependency-free regression proving `3D:` is parsed and its child properties resolve independently through Origin inheritance. |
 
 ## Scripts (portable, no external deps)
@@ -107,6 +116,8 @@ Corollary traps that this rule exposes (full list in
 | [python/validate_model_contract.py](python/validate_model_contract.py) | Dependency-free structural and semantic gate for model contracts; catches unresolved IDs, non-finite carriers, open loops, missing load/unload, AGV/Track errors, and empty Chart bindings. |
 | [scripts/test_model_contract.ps1](scripts/test_model_contract.ps1) | Static regression proving a valid engineering contract passes while unresolved questions and an empty Chart binding fail. |
 | [scripts/test_control_flow_syntax.ps1](scripts/test_control_flow_syntax.ps1) | COM regression for `for` counter declarations, control-body scope, matching terminators, loop-only keywords, `switch` behavior, and the implicit `result` variable. |
+| [tests/generate_admission_suite.ps1](tests/generate_admission_suite.ps1) | Generate agent-visible C01-C08/C14 tasks and separate evaluator-only randomized manifests/hashes. |
+| [tests/grade_admission_case.ps1](tests/grade_admission_case.ps1) | Grade syntax, structure, contract, topology/throughput, routing/carrier conservation, KPI table/Chart/off-shift behavior, counterfactuals, and trust boundaries. |
 | [scripts/scaffold_model.ps1](scripts/scaffold_model.ps1) | Clone the empty `.psfm` skeleton to a new path; print the per-model class UUIDs (`Origin`s) + fresh instance UUIDs. The start of any from-scratch build. |
 | [scripts/com_validate.ps1](scripts/com_validate.ps1) | Load a model headless, optionally run one SimTalk probe; PASS/FAIL + exit code. |
 | [scripts/run_simtalk.ps1](scripts/run_simtalk.ps1) | Load a model and run an arbitrary SimTalk expression, printing the result. |
@@ -115,6 +126,7 @@ Corollary traps that this rule exposes (full list in
 | [scripts/verify_no_copy.ps1](scripts/verify_no_copy.ps1) | For analyze-then-rebuild evaluations, prove fresh business UUIDs, no exact source YAML reuse, and optional approved-seed provenance without loading either model. |
 | [scripts/verify_no_source_code.ps1](scripts/verify_no_source_code.ps1) | Prove zero normalized SimTalk body/six-line-window overlap and reject model-load, object-copy, or source-frame references; static-only. |
 | [scripts/test_vibe_e2e.ps1](scripts/test_vibe_e2e.ps1) | End-to-end proof: load a from-scratch model, simulate one day, assert topology + `Drain.StatNumIn > 0`. |
+| [scripts/search_help_kb.ps1](scripts/search_help_kb.ps1) | Search a local clone of the external Help-derived knowledge base by topic without copying it into the skill. |
 
 The seed model for from-scratch authoring is [templates/empty.psfm/](templates/empty.psfm/)
 (see [templates/README.md](templates/README.md)).

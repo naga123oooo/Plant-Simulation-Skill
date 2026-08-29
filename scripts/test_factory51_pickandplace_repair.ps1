@@ -51,6 +51,24 @@ next
 return repairCount
 '@
 
+$travelDistanceProbe = @'
+->real
+var traveledDistance: real
+for var workerNo := 1 to .UserObjects.Service.NumChildren
+  traveledDistance += .UserObjects.Service.childNo(workerNo).StatTraveledDistance
+next
+return traveledDistance
+'@
+
+$enRouteCountProbe = @'
+->integer
+var enRouteCount: integer
+for var workerNo := 1 to .UserObjects.Service.NumChildren
+  enRouteCount += .UserObjects.Service.childNo(workerNo).StatServicesEnRouteToJobCount
+next
+return enRouteCount
+'@
+
 try {
   if (-not (Test-Path -LiteralPath $Model)) { throw "Model entry point not found: $Model" }
 
@@ -72,6 +90,8 @@ try {
   Assert-SimTalk "failure importer requests one Repair service" `
     "$Robot.failImp.Active and $Robot.failImp.BrokerPath = .Models.Factory51.P1.Broker"
   Assert-SimTalk "twelve Service workers exist across P1 and P2" ".UserObjects.Service.NumChildren = 12"
+  Assert-SimTalk "P1 repair workers use saved-3D free movement" `
+    '.Models.Factory51.P1.ServiceTeam.WorkersTravelMode = "Move freely within area"'
 
   # Isolate the deterministic test from the model's stochastic Failure profile.
   Invoke-SimTalk "$Robot.Failures.Failure.Active := false" | Out-Null
@@ -89,13 +109,23 @@ try {
   }
   Write-Host "[assert] PASS: Repair service was brokered (count=$repairCount)"
 
+  $travelDistance = Invoke-SimTalk $travelDistanceProbe
+  $enRouteCount = Invoke-SimTalk $enRouteCountProbe
+  if ($travelDistance -notmatch '^\d+(?:\.\d+)?$' -or [double]$travelDistance -le 0) {
+    throw "Free-moving Service workers recorded no traveled distance; distance=[$travelDistance]."
+  }
+  if ($enRouteCount -notmatch '^\d+$' -or [int]$enRouteCount -lt 1) {
+    throw "Free-moving Service workers recorded no en-route jobs; count=[$enRouteCount]."
+  }
+  Write-Host "[assert] PASS: Saved-3D free movement recorded distance=$travelDistance enRoute=$enRouteCount"
+
   Invoke-SimTalk "$Robot.endFailure" | Out-Null
   Assert-SimTalk "endFailure clears failed state" "not $Robot.Failed"
   Run-Until "00:00:31"
   Assert-SimTalk "all P1 repair workers return idle" ".Models.Factory51.P1.ServiceTeam.NumMU = 6"
 
   $failedAfter = Invoke-SimTalk "->boolean; return $Robot.Failed"
-  Write-Host "[factory51-repair] failed=$failedAfter|repairCount=$repairCount|serviceTeamIdle=$((Invoke-SimTalk '->integer; return .Models.Factory51.P1.ServiceTeam.NumMU'))"
+  Write-Host "[factory51-repair] failed=$failedAfter|repairCount=$repairCount|freeDistance=$travelDistance|enRoute=$enRouteCount|serviceTeamIdle=$((Invoke-SimTalk '->integer; return .Models.Factory51.P1.ServiceTeam.NumMU'))"
   Write-Host "RESULT: PASS"
   $exit = 0
 } catch {

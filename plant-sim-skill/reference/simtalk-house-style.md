@@ -243,10 +243,10 @@ fr.&M.Program := "<simtalk source>"                  -- set/get method source (&
 
 ## Reserved identifiers (silent killers)
 
-Do **NOT** name a var `root` (model root) or `ref` (reference keyword).
-`var root := ...` / `var ref := ...` silently breaks the **whole method** at
-compile — it returns `void` for every call, no error, and LoadModel won't flag it.
-Use `rootObj`/`rootFrame`, `ctrlRef`, etc. Tell-tale: a string-building method
+Do **NOT** name a var `root` (model root), `ref` (reference keyword), or `pos`.
+`var root := ...` / `var ref := ...` / `var pos := ...` silently breaks the
+**whole method** at compile — it returns `void` for every call, no error, and
+LoadModel won't flag it. Use `rootObj`/`rootFrame`, `ctrlRef`, `coords`, etc. Tell-tale: a string-building method
 suddenly returns ~nothing for ALL inputs.
 
 `result` is also special: it is the implicit return variable. `result := value`

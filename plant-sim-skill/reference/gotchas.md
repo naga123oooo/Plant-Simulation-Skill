@@ -9,10 +9,10 @@ anything "mysterious."
 `LoadModel` does NOT check method bodies. These all compile-break a method so it
 returns `void` for **every** call, with no error and no load failure:
 
-1. **Reserved/special var names.** `var root := ...` (model root) and `var ref := ...`
-   (reference keyword) silently kill the whole method. Use `rootObj` and `ctrlRef`.
-   `result` is the implicit return variable: `result := value` is valid, but
-   `var result:string` silently fails.
+1. **Reserved/special var names.** `var root := ...` (model root), `var ref := ...`
+   (reference keyword), and `var pos := ...` silently kill the whole method. Use
+   `rootObj`, `ctrlRef`, and `coords`. `result` is the implicit return variable:
+   `result := value` is valid, but `var result:string` silently fails.
 2. **Undeclared identifiers.** In particular, `for i := 1 to 10` fails unless
    `i` was declared earlier. Write `for var i := ...` for a loop-local counter,
    or declare `var i:integer` before the loop.
@@ -275,3 +275,23 @@ These plausible names don't exist — verify before use:
   the load.
 - Always `CloseModel`+`Quit`+`ReleaseComObject` in `finally`, or the Plant process
   lingers and locks the model folder.
+
+## Worker travel and job tests can produce false positives
+
+- A readback of `WorkersTravelMode = "Beam to workplace"` does not prove the Worker
+  beamed. If a connected FootPath graph remains, the Worker can still accumulate
+  `StatTraveledDistance`. Test Beam in a fresh evaluator copy without FootPath
+  connectors and require the same jobs plus zero walked distance.
+- `Move freely within area` is not a self-contained 2D setting. A minimal model can
+  load and show the string while dispatching no Worker. Require a saved 3D-capable
+  scene with reachable Workplaces and assert positive en-route count/distance.
+- `StatServicesWorkingCount` covers processing, not the entire Worker task catalog.
+  Setup, repair, and transport have dedicated counters. A C08-quality test requires
+  all four: Working, Setup, Repairing, and Transporting.
+- One continuously busy transport Worker can starve a repair request. Run a focused
+  repair scenario with the transport Importer disabled in memory, trigger
+  `startFailure(duration)` after Worker creation, and allow travel time before reading
+  repair statistics.
+- Reusing one loaded model for travel-mode comparisons can retain Worker instances or
+  statistics across resets. Use fresh model copies and, when necessary, fresh COM
+  processes for independent scenarios.

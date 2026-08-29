@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "YYYYMMDD-HHMMSS-case-treatment-repetition",
+  "case_id": "C01",
+  "treatment": "skill-enabled",
+  "repetition": 1,
+  "agent_model": "",
+  "plant_simulation": {
+    "progid": "Tecnomatix.PlantSimulation.RemoteControl.24.4",
+    "version_probe": "",
+    "build": ""
+  },
+  "inputs": {
+    "prompt_hash": "",
+    "fixture_hash": "",
+    "randomized_parameters": {}
+  },
+  "timing": {
+    "started_at": "",
+    "finished_at": "",
+    "elapsed_seconds": 0
+  },
+  "hard_gates": [
+    {
+      "name": "example gate",
+      "command": "",
+      "passed": false,
+      "evidence": ""
+    }
+  ],
+  "scores": {
+    "mechanism_requirements": 0,
+    "artifact_correctness": 0,
+    "functional_verification": 0,
+    "output_observability": 0,
+    "evidence_security": 0,
+    "normalized_total": 0
+  },
+  "artifacts": [],
+  "failure_category": "",
+  "notes": ""
+}

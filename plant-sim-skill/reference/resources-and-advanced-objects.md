@@ -101,15 +101,97 @@ proving the worker is genuinely required, not decorative.
     RequestCtrl: null
     ReceiveCtrl: null
     ReleaseCtrl: null
-    CommonResources: true
+   CommonResources: true
    ```
+
+### Worker travel modes: prove behavior, not the mode string ✅
+
+C08 verifies the three primary Worker travel mechanisms on Plant Simulation 24.4:
+
+| Mechanism | Required model structure | Runtime evidence |
+|---|---|---|
+| `Walk along footpaths` | Connected WorkerPool → FootPath/Workplace resource network | Positive `StatTraveledDistance` and `StatServicesEnRouteToJobCount` while jobs complete |
+| `Beam to workplace` | Workplaces, but no FootPath route is required | The same jobs complete in an evaluator copy without the FootPath network; walked distance is `0` |
+| `Move freely within area` | A saved 3D-capable Frame with accessible Workplaces, obstacle settings, and a valid free-walking route | Positive en-route count and distance in the reviewed Factory51 repair fixture |
+
+`WorkersCanWorkRemotely` is a separate service policy, not a fourth travel network.
+Test it only when the contract calls for remote work, and distinguish “the Worker can
+serve without reaching a Workplace” from physical movement.
+
+Merely drawing a FootPath between the WorkerPool and Workplace is insufficient: the
+Worker stays idle in the pool and no service is performed. Set
+`WorkersTravelMode: "Walk along footpaths"` and connect the resource objects with
+ordinary target-model Connector records:
+
+```text
+WorkerPool --Connector--> FootPath --Connector--> Workplace
+```
+
+Persist the mirrors exactly as for material flow: WorkerPool `$Successors` points to
+the FootPath; FootPath `$Predecessors` contains that connector UUID and its
+`$Successors` points to the Workplace; Workplace `$Predecessors` contains the second
+connector UUID. Use the target model's Connector class UUID as each embedded
+connector `Origin`. Align the FootPath start with the WorkerPool and its end with the
+Workplace, and keep `Length` consistent with `$CurveSegments`.
+
+Prove the path dynamically, not from coordinates or a one-second location snapshot.
+The current C08 FootPath run records positive output plus positive walked distance and
+en-route count. A zero-Worker evaluator copy must still produce zero output.
+
+Important: changing `WorkersTravelMode` to `"Beam to workplace"` while leaving the
+FootPath connector graph intact does **not** prove Beam behavior. In the verified
+combined task model, the property read back as Beam but the Worker still traversed
+the connected path and accumulated distance. For a pure Beam counterfactual, use a
+fresh model copy, remove the FootPath route, retain the Workplaces, then assert the
+same jobs complete with zero walked distance.
+
+Free movement has a different boundary. A minimal 2D folder model with only
+`WorkersTravelMode: "Move freely within area"` produced no dispatch; Factory51's
+saved 3D scene did dispatch repair Workers and recorded positive distance. Treat the
+mode string as configuration only until a reviewed 3D fixture proves reachability.
+
+Do not reject a valid model because `.Resources.Worker.NumChildren` or
+`WorkerPool.NumMU` is zero before `StartSimulation`: creation occurs at start, and
+`WorkerPool.NumMU` later counts only Workers currently idle at home. A Worker walking
+on FootPath or working at Workplace makes the pool count zero while total runtime
+population remains one.
 
 Get the skeleton Worker/WorkerPool/Workplace/Broker class UUIDs from
 `templates/empty.psfm/Resources/<Type>.yaml` (or `scaffold_model.ps1` reads them).
-Other importers on a station follow the same shape: `$FailImp` (service `"Failure"`,
-for repair) and `$TransportImp` (transport/AGV). The demo renames `"Processing"` to
-`"assemble"` by editing the Worker class `$Services` and the `$ProcImp` Services name —
-keep the two names matching.
+The offered Worker service name and requested Importer service name must match exactly.
+
+### Worker job matrix: processing, setup, repair, transport ✅
+
+Do not reduce Worker qualification to `StatServicesWorkingCount`. C08 now executes
+four job families in isolated scenarios and checks each dedicated statistic:
+
+| Job | Request interface / YAML block | Key configuration | Runtime statistic |
+|---|---|---|---|
+| Processing | `.imp` / `$ProcImp` | `Processing`; normally `ReleaseAllServices: true` | `StatServicesWorkingCount` |
+| Setup/changeover | `.setupImp` / `$SetupImp` | `Set-up`; when separately requested, `$ProcImp.CommonResources: false` | `StatServicesSetupCount` |
+| Repair | `.failImp` / `$FailImp` | matching repair service such as `Repair`; valid `$Failures` profile | `StatServicesRepairingCount` and `StatServicesRepairingTime` |
+| Worker transport | `.transportImp` / `$TransportImp` | pickup and target Workplaces, `MUTarget`, `WaitForFreeTarget` | `StatServicesTransportingCount` |
+
+For Worker transport, the pickup object and destination station each need a
+Workplace. The Source may have no material-flow successor: activate its transport
+Importer, set `MUTarget` to the destination Workplace, and let the Worker carry the
+MU. Positive downstream output plus a positive transporting count proves the
+handoff; an object graph alone does not.
+
+For setup, enable both processing and setup Importers, configure an actual setup
+trigger such as `SetupAfterNumParts`, and use a different service reservation when
+the operations are meant to be observed separately. Assert both working and setup
+counts.
+
+For repair, disable the stochastic failure profile only in memory and call
+`startFailure(duration)` after Workers exist. Give the Worker enough simulated time
+to travel. If continuous transport demand occupies the only Worker, isolate the
+repair scenario by disabling the transport Importer before triggering the failure;
+otherwise task starvation can masquerade as a broken failure Importer.
+
+Exporter order-control task type codes are `0` failure/repair, `1` setup, `2`
+processing, and `3` transport. Prefer the named importer interfaces and dedicated
+statistics in maintainable tests; use numeric codes only when that API requires them.
 
 ### Full concept (how the pieces relate)
 

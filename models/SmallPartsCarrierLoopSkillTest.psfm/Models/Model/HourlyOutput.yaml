@@ -1,6 +1,6 @@
 InternalClassType: DataTable
 Name: HourlyOutput
-Coordinate3D: [0.75,16,0]
+Coordinate3D: [0.75,11,0]
 Origin: fd5fbd6d-29be-4174-9f58-18c067b4d996
 UUID: 6de600e4-c255-4cab-b258-cc393ec5ca12
 Label: "Hourly Output Data"

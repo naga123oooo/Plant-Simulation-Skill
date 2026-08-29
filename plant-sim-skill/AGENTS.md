@@ -12,6 +12,8 @@ SimTalk and .psfm YAML, then validating behavior headlessly over COM.
 3. Use the portable COM harness in [scripts](scripts) for validation.
 4. Treat "model loads" as necessary but not sufficient proof.
 5. For skill maintenance work, use [ROADMAP.md](ROADMAP.md) as the work queue.
+6. For an uncovered object or API, follow [reference/help-knowledge-routing.md](reference/help-knowledge-routing.md); treat Help-derived facts as candidates until version-matched COM evidence exists.
+7. For a skill capability gate, generate isolated C01-C08/C14 tasks with [tests/admission-suite.md](tests/admission-suite.md); never expose its evaluator root to the tested agent.
 
 ## Non-Negotiable Rules
 
@@ -58,8 +60,11 @@ Plant Simulation versions.
 - Resource object notes: [reference/resources-and-advanced-objects.md](reference/resources-and-advanced-objects.md)
 - Failure patterns: [reference/gotchas.md](reference/gotchas.md)
 - Existing-model analysis: [reference/model-analysis.md](reference/model-analysis.md)
+- Statistics, experiments, and data: [reference/statistics-experiments-and-data.md](reference/statistics-experiments-and-data.md)
+- Help-derived topic routing: [reference/help-knowledge-routing.md](reference/help-knowledge-routing.md)
 - Python harness alternative: [python/README.md](python/README.md)
 - Skill growth plan: [ROADMAP.md](ROADMAP.md)
+- Runnable fast capability gate: [tests/admission-suite.md](tests/admission-suite.md)
 
 ## Environment Notes
 
