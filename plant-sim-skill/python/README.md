@@ -19,6 +19,10 @@ Drive Plant Simulation headless from Python via the RemoteControl COM interface 
 same automation the PowerShell scripts use, for when you want Python (multi-process
 orchestration, KPI analysis, comparing two models in one script).
 
+See the [Python COM operation guide](../reference/python-com/README.md) for task
+recipes and the Help and 24.4 type library inventory. Its evidence labels indicate
+which calls or parameter combinations still need runtime probes.
+
 ## Requirements
 
 - Windows + Plant Simulation installed (COM RemoteControl registered).
@@ -49,7 +53,10 @@ with PlantSim(trust_model=True) as ps:       # only for reviewed/local model cod
 ```
 
 Helpers: `st(code)` (raw SimTalk; value-returning code needs `->type;`), `int/real/str`
-(typed reads), `simulate(frame, end)` (returns True if it finished), `load`/`close`.
+(typed reads), `simulate(frame, end)` (resets an owned session and checks the horizon),
+`load`/`close`. See [session targeting](../reference/python-com/session.md) for
+the active COM attachment conditions and [live building and adjustment](../reference/python-com/feedback.md)
+for the worked example.
 
 Loading a model can execute embedded SimTalk or Python. Trust is opt-in in both the
 library and CLI; do not pass `trust_model=True`/`--trust-model` for an unreviewed model.

@@ -1,0 +1,18 @@
+{
+  "engine": "plant-simulation",
+  "prog_id": "Tecnomatix.PlantSimulation.RemoteControl.24.4",
+  "model": "../../models/ExampleModel.psfm",
+  "functional": [
+    {
+      "id": "drain_exists",
+      "simtalk": "->boolean; return existsObject(\".Models.Model.Drain\")",
+      "expected_regex": "^(?i:true)$"
+    }
+  ],
+  "simulation": {
+    "event_controller": ".Models.Model.EventController",
+    "end": "24:00:00",
+    "probes": [".Models.Model.Drain.StatNumIn"],
+    "assertions": [".Models.Model.Drain.StatNumIn > 0"]
+  }
+}

@@ -93,6 +93,10 @@ powershell -File scripts/run_sim.ps1 -Model "D:\path\to\Model.psfm\`$.spp" -End 
 
 ## How To Use The Skill With An Agent
 
+For the repository's modeling agent, see [agent/README.md](agent/README.md).
+It provides a Codex entry point for requirements, input data, model authoring,
+existing-model analysis, experiment design, and evidence-based reports.
+
 ### Claude Code
 
 Copy [plant-sim-skill/](plant-sim-skill/) to a skills directory:

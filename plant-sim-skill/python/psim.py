@@ -25,21 +25,37 @@ As a CLI:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
+import threading
 import time
+from contextlib import contextmanager
+from uuid import uuid4
 
 try:
     import win32com.client as win32
     import pythoncom
+    import win32process
 except ImportError:  # pragma: no cover - environment guard
     sys.stderr.write("pywin32 not installed. Run: py -m pip install pywin32\n")
     raise
 
 DEFAULT_PROGID = "Tecnomatix.PlantSimulation.RemoteControl.24.4"
+_PATH = re.compile(r"(?:\.[A-Za-z_][A-Za-z0-9_]*)+")
+_ACTIVATION_LOCK = threading.Lock()
+
+
+def simtalk_bool(value) -> bool:
+    """Read a boolean without treating void or an arbitrary string as false."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str) and value.strip().casefold() in {"true", "false"}:
+        return value.strip().casefold() == "true"
+    raise ValueError(f"Expected a SimTalk boolean, got {value!r}")
 
 
 class PlantSim:
-    """A headless Plant Simulation COM session."""
+    """A thread-bound Plant Simulation COM session."""
 
     def __init__(
         self,
@@ -47,30 +63,90 @@ class PlantSim:
         visible: bool = False,
         trust_model: bool = False,
     ):
-        self.rc = win32.Dispatch(progid)
-        # Suppress every interactive/graphical path so a load can't block.
-        self.rc.SetNoMessageBox(True)
-        self.rc.SetVisible(visible)
-        self.rc.SetSuppressStartOf3D(True)
-        self.rc.SetSuppressOpenGL(True)
-        if trust_model:
-            try:
-                self.rc.SetTrustModels(True)
-            except Exception:
-                pass
+        self._owner = threading.current_thread()
+        self._target = None
+        # Dispatch(ProgID) can connect to an already registered object.
+        with _ACTIVATION_LOCK:
+            previous_pids = set(win32process.EnumProcesses())
+            remote = win32.DispatchEx(progid)
+            pid = int(remote.GetCurrentProcessId())
+            if pid <= 0 or pid in previous_pids:
+                raise RuntimeError(f"COM activation did not return a new process (PID {pid})")
+        self._remote = remote
+        self._owned = True
+        try:
+            self.rc.SetNoMessageBox(True)
+            self.rc.SetVisible(visible)
+            self.rc.SetSuppressStartOf3D(True)
+            self.rc.SetSuppressOpenGL(True)
+            if trust_model:
+                try:
+                    self.rc.SetTrustModels(True)
+                except Exception:
+                    pass
+        except Exception:
+            self.close()
+            raise
+
+    @property
+    def rc(self):
+        if threading.current_thread() is not self._owner:
+            raise RuntimeError("Access the COM session from the thread that opened it")
+        if self._remote is None:
+            raise RuntimeError("COM session is closed")
+        return self._remote
+
+    @classmethod
+    def attach_active(
+        cls, expected_pid: int, marker: str, progid: str = DEFAULT_PROGID
+    ) -> "PlantSim":
+        """Borrow the registered active object only if PID and a unique model marker match."""
+        if expected_pid <= 0 or not _PATH.fullmatch(marker):
+            raise ValueError("A positive PID and a model marker with an absolute path are required")
+        try:
+            remote = win32.GetActiveObject(progid)
+        except pythoncom.com_error as exc:
+            raise RuntimeError(f"No accessible active COM object for {progid}: {exc}") from exc
+        session = cls.__new__(cls)
+        session._owner = threading.current_thread()
+        session._remote = remote
+        session._owned = False
+        session._target = (expected_pid, marker)
+        try:
+            session.verify_target(expected_pid, marker)
+        except Exception:
+            session.close()
+            raise
+        return session
+
+    def verify_target(self, expected_pid: int, marker: str) -> None:
+        """Confirm the process and a caller-known unique marker in the loaded model."""
+        if expected_pid <= 0 or not _PATH.fullmatch(marker):
+            raise ValueError("A positive PID and a model marker with an absolute path are required")
+        pid = int(self.rc.GetCurrentProcessId())
+        if pid != expected_pid:
+            raise RuntimeError(f"Unexpected Plant Simulation PID: expected {expected_pid}, got {pid}")
+        if not simtalk_bool(self.rc.ExecuteSimTalk(f'->boolean; return existsObject("{marker}")')):
+            raise RuntimeError(f"PID {pid} does not have the expected model marker {marker}")
 
     # --- lifecycle -------------------------------------------------------
     def load(self, model_spp: str) -> None:
-        """Open a model. `model_spp` is the `$.spp` sentinel inside the .psfm folder."""
+        """Open an .spp or the `$.spp` entry point of a folder model."""
+        if not self._owned:
+            raise RuntimeError("LoadModel is reserved for sessions created by this script")
         self.rc.LoadModel(model_spp)
 
     def close(self) -> None:
-        for fn in ("CloseModel", "Quit"):
-            try:
-                getattr(self.rc, fn)()
-            except Exception:
-                pass
-        self.rc = None
+        if threading.current_thread() is not self._owner:
+            raise RuntimeError("Close the COM session from the thread that opened it")
+        remote = self._remote
+        if remote is not None and self._owned:
+            for fn in ("CloseModel", "Quit"):
+                try:
+                    getattr(remote, fn)()
+                except Exception:
+                    pass
+        self._remote = None
 
     def __enter__(self) -> "PlantSim":
         return self
@@ -82,6 +158,8 @@ class PlantSim:
     def st(self, code: str):
         """Execute SimTalk and return its value. Value-returning code needs a
         declared return type, e.g. '->integer; return ...'."""
+        if self._target is not None:
+            self.verify_target(*self._target)
         return self.rc.ExecuteSimTalk(code)
 
     def int(self, path_expr: str) -> int:
@@ -93,26 +171,142 @@ class PlantSim:
     def str(self, path_expr: str) -> str:
         return "" + self.st(f"->string; return to_str({path_expr})")
 
+    @contextmanager
+    def temporary_frame(self, parent: str):
+        """Yield the path of a scratch Frame and verify its removal on exit.
+
+        Keep scratch objects inside the Frame. SimTalk can still access the
+        rest of the model, and changes outside the Frame are not reverted.
+        """
+        if not _PATH.fullmatch(parent):
+            raise ValueError("An absolute parent Frame path is required")
+        if self.rc.IsSimulationRunning():
+            raise RuntimeError("Stop the simulation before creating a temporary Frame")
+        if not simtalk_bool(self.st(f'->boolean; return existsObject("{parent}")')):
+            raise RuntimeError(f"Parent Frame is absent: {parent}")
+        if self.st(f"->string; return {parent}.InternalClassName") != "Network":
+            raise RuntimeError(f"Expected a Frame at {parent}")
+
+        name = f"AgentScratch_{uuid4().hex}"
+        frame = f"{parent}.{name}"
+        exists = f'->boolean; return existsObject("{frame}")'
+        if simtalk_bool(self.st(exists)):
+            raise RuntimeError(f"Temporary Frame name already exists: {frame}")
+        failure = None
+        try:
+            self.st(f'.MaterialFlow.Frame.derive({parent}, "{name}")')
+            if not simtalk_bool(self.st(exists)):
+                raise RuntimeError(f"Temporary Frame did not appear: {frame}")
+            if self.st(f"->string; return {frame}.InternalClassName") != "Network":
+                raise RuntimeError(f"Unexpected object at temporary Frame path: {frame}")
+            yield frame
+        except BaseException as exc:
+            failure = exc
+            raise
+        finally:
+            try:
+                if simtalk_bool(self.st(exists)):
+                    if self.st(f"->string; return {frame}.InternalClassName") != "Network":
+                        raise RuntimeError("Object at the scratch path is no longer a Frame")
+                    self.st(f"{frame}.deleteObject")
+                    if simtalk_bool(self.st(exists)):
+                        raise RuntimeError("Frame still exists after deletion")
+            except Exception as exc:
+                message = f"Could not confirm removal of temporary Frame {frame}: {exc}"
+                if failure is None:
+                    raise RuntimeError(message) from exc
+                failure.add_note(message)
+
+    def run_temporary_method(self, frame: str, body: str, *, return_type: str = "string"):
+        """Create, run and remove a temporary Method in the current COM model.
+
+        Supply a SimTalk body without a signature. Writes in the body are not
+        rolled back on error. Check the returned value against the task.
+        """
+        if not _PATH.fullmatch(frame) or not body.strip():
+            raise ValueError("An absolute Frame path and non-empty Method body are required")
+        if return_type not in {"string", "integer", "boolean"}:
+            raise ValueError("Temporary Methods must return a string, integer, or boolean")
+        if self.rc.IsSimulationRunning():
+            raise RuntimeError("Stop the simulation before editing the model")
+        if not simtalk_bool(self.st(f'->boolean; return existsObject("{frame}")')):
+            raise RuntimeError(f"Target Frame is absent: {frame}")
+        if self.st(f"->string; return {frame}.InternalClassName") != "Network":
+            raise RuntimeError(f"Expected a Frame at {frame}")
+
+        name = f"AgentTmp_{uuid4().hex}"
+        method = f"{frame}.{name}"
+        exists = f'->boolean; return existsObject("{method}")'
+        if simtalk_bool(self.st(exists)):
+            raise RuntimeError(f"Temporary Method name already exists: {method}")
+        source = f"->{return_type}\n{body.strip()}"
+        program = f"{frame}.&{name}.Program"
+        failure = None
+        stage = "derive"
+        try:
+            self.st(f'.InformationFlow.&Method.derive({frame}, "{name}")')
+            if not simtalk_bool(self.st(exists)):
+                raise RuntimeError("Method did not appear")
+            stage = "write and read back Program"
+            if self._target is not None:
+                self.verify_target(*self._target)
+            self.rc.SetValue(program, source)
+            if self.st(f"->string; return {program}") != source:
+                raise RuntimeError("Program readback differs")
+            stage = "execute"
+            # An integer/boolean wrapper can coerce a failed Method into 0/false.
+            # Test the rendered result with a string wrapper before converting.
+            observed = self.st(f"->string; return to_str({method})")
+            if not isinstance(observed, str) or not observed.strip():
+                raise RuntimeError("Method returned void or empty feedback")
+            if return_type == "integer":
+                return int(observed)
+            if return_type == "boolean":
+                return simtalk_bool(observed)
+            return observed
+        except Exception as exc:
+            failure = RuntimeError(f"{method} failed during {stage}: {exc}")
+            raise failure from exc
+        finally:
+            try:
+                if simtalk_bool(self.st(exists)):
+                    self.st(f"{frame}.&{name}.deleteObject")
+                    if simtalk_bool(self.st(exists)):
+                        raise RuntimeError("Method still exists after deletion")
+            except Exception as exc:
+                message = f"Could not confirm removal of temporary Method {method}: {exc}"
+                if failure is None:
+                    raise RuntimeError(message) from exc
+                failure.add_note(message)
+
     # --- simulation ------------------------------------------------------
     def simulate(self, frame: str, end: str = "24:00:00", max_wait_s: int = 600) -> bool:
-        """Run one simulation of `frame`'s EventController to `end` (a time string
-        like '24:00:00' or '1:00:00:00'). Returns True if it finished in time."""
+        """Reset and run an owned model. True means the requested horizon was reached."""
+        if not self._owned:
+            raise RuntimeError("simulate resets the model and is reserved for owned sessions")
+        if not _PATH.fullmatch(frame) or not re.fullmatch(r"(?:\d+:)?\d+:[0-5]\d:[0-5]\d", end):
+            raise ValueError("Expected an absolute frame path and an H:MM:SS or D:H:MM:SS end")
+        if max_wait_s <= 0:
+            raise ValueError("max_wait_s must be positive")
         ec = f"{frame}.EventController"
-        self.st(f'->boolean; {ec}.Realtime := false; {ec}.End := str_to_time("{end}"); return true')
-        # reset then run, so stats start clean
-        try:
-            self.rc.ResetSimulation(ec)
-        except Exception:
-            pass
-        # ResetSimulation can restore the model's RealTime default.
-        self.st(f"{ec}.RealTime := false")
+        if self.rc.IsSimulationRunning():
+            raise RuntimeError("Stop the current run before resetting the EventController")
+        self.rc.ResetSimulation(ec)
+        configured = self.st(
+            f'->boolean; {ec}.RealTime := false; {ec}.End := str_to_time("{end}"); '
+            f'return (not {ec}.RealTime) and ({ec}.End = str_to_time("{end}"))'
+        )
+        if not simtalk_bool(configured):
+            raise RuntimeError("EventController did not accept RealTime or End")
+        deadline = time.monotonic() + max_wait_s
         self.rc.StartSimulation(ec)
-        waited = 0.0
-        while self.rc.IsSimulationRunning() and waited < max_wait_s:
+        while self.rc.IsSimulationRunning():
+            if time.monotonic() >= deadline:
+                self.rc.StopSimulation()
+                return False
             time.sleep(0.5)
-            waited += 0.5
             pythoncom.PumpWaitingMessages()
-        return not self.rc.IsSimulationRunning()
+        return simtalk_bool(self.st(f'->boolean; return {ec}.SimTime >= str_to_time("{end}")'))
 
 
 # --- CLI -----------------------------------------------------------------

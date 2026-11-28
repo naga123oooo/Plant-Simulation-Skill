@@ -34,6 +34,7 @@ Read only the references needed for the task:
 | Design statistics, dashboards, experiments, or data exchange | [reference/statistics-experiments-and-data.md](reference/statistics-experiments-and-data.md) |
 | Research an uncovered object/API in the Help-derived knowledge base | [reference/help-knowledge-routing.md](reference/help-knowledge-routing.md) |
 | Drive or diagnose COM | [reference/com-testing.md](reference/com-testing.md) |
+| Inspect or control a live Plant Simulation model with Python COM | [reference/python-com/README.md](reference/python-com/README.md), then the workflow for the requested operation |
 | Assess or invoke Model Assistant tools | [reference/model-assistant-tools.md](reference/model-assistant-tools.md), then [reference/com-testing.md](reference/com-testing.md) |
 
 ## The golden rule (read this first)
